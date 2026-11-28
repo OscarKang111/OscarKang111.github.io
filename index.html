@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Junyi (Oscar) Kang - MS Mechanical Engineering student at UCLA. Projects in mechanism design, kinematics, vehicle dynamics and battery testing.">
+<meta property="og:title" content="Junyi (Oscar) Kang">
+<meta property="og:description" content="MS Mechanical Engineering @ UCLA · B.Eng. Vehicle Engineering @ Zhejiang University">
+<meta property="og:image" content="photo.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
+<style>html,body{margin:0}body{-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style><title>Junyi Kang</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: chunky bento grid of outlined tiles with hard offset shadows; single light look */
+:root {
+  color-scheme: light;
+  --paper: #f3efe6;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4740;
+  --ink-mute: #77736a;
+  --white: #ffffff;
+  --sun: #ffd84d;
+  --coral: #ff9b73;
+  --mint: #9be1d6;
+  --lilac: #c7b8ff;
+  --sky: #a8d8ff;
+  --leaf: #c5e88a;
+  --rose: #ffc2d6;
+  --pin: #e8423f;
+  --font: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); line-height: 1.5; }
+body.zh .en, body:not(.zh) .zh { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #4d7cff; outline-offset: 2px; }
+
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; }
+.logo { font-weight: 700; font-size: 18px; letter-spacing: -.3px; }
+.lang { display: flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; box-shadow: 3px 3px 0 var(--ink); background: var(--white); }
+.lang button { border: 0; background: transparent; font: 700 14px var(--font); padding: 7px 14px; cursor: pointer; color: var(--ink); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tile { border: 2px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); padding: 22px; position: relative; overflow: hidden; min-width: 0; transition: transform .15s, box-shadow .15s; background: var(--white); }
+.tile:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; }
+.r2 { grid-row: span 2; }
+.label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--ink-soft); }
+.zh .label { letter-spacing: 1px; }
+h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.02; letter-spacing: -1px; margin-top: 10px; text-wrap: balance; }
+h2 { font-size: 22px; line-height: 1.2; margin: 8px 0 6px; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 1.25; }
+p, li { font-size: 14.5px; color: var(--ink-soft); }
+.meta { font-size: 13px; color: var(--ink-mute); margin-top: 2px; }
+
+.intro { background: var(--sun); }
+.intro p { font-size: 16px; color: var(--ink); max-width: 460px; margin-top: 14px; }
+.wave { font-size: 38px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.intro-text { min-width: 0; }
+.portrait { position: relative; width: clamp(150px, 20vw, 220px); aspect-ratio: 4 / 5; max-width: 100%; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; transform: rotate(2.5deg); background: var(--coral); }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.portrait .tag { position: absolute; left: 10px; bottom: 10px; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); }
+.aka { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 700; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 12px; }
+.loc { background: var(--mint); }
+.loc { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.loc .big { font-size: 22px; font-weight: 700; margin-top: 2px; line-height: 1.2; }
+.loc-row + .loc-row { border-top: 2px dashed rgba(26,26,26,.25); padding-top: 14px; }
+.links { background: var(--ink); color: var(--white); display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.links .label { color: #bdb8ad; }
+.links a, .links button.copy { display: flex; align-items: center; gap: 8px; font: 700 15px var(--font); color: var(--white); text-decoration: none; background: none; border: 0; cursor: pointer; padding: 0; text-align: left; }
+.links a:hover, .links button.copy:hover { text-decoration: underline; }
+.links .addr { font-weight: 400; font-size: 12.5px; color: #d9d5cc; word-break: break-all; user-select: all; }
+.links svg { width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+
+.section-head { grid-column: span 4; display: flex; align-items: baseline; gap: 12px; margin-top: 18px; }
+.section-head h2 { font-size: 30px; margin: 0; }
+.section-head span { color: var(--ink-mute); font-size: 14px; }
+
+.edu1 { background: var(--sky); }
+.edu2 { background: var(--white); }
+.when { display: inline-block; font-size: 12.5px; font-weight: 700; background: var(--ink); color: var(--white); border-radius: 999px; padding: 3px 10px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chips span { font-size: 12.5px; background: rgba(255,255,255,.75); border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px; color: var(--ink); }
+.edu2 .chips span { background: var(--paper); }
+.honors { margin-top: 12px; display: grid; gap: 6px; }
+.honors li { list-style: none; font-size: 13.5px; display: flex; gap: 8px; }
+
+.proj ul { margin-top: 10px; padding-left: 18px; display: grid; gap: 6px; }
+.proj .emoji { position: absolute; right: 18px; top: 16px; font-size: 40px; }
+.proj h2 { padding-right: 54px; }
+.nums { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.nums b { font-size: 13px; background: var(--ink); color: var(--white); border-radius: 8px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.p1 { background: var(--lilac); } .p2 { background: var(--leaf); } .p3 { background: var(--sun); }
+.p4 { background: var(--white); } .p5 { background: var(--rose); }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 10px; background: var(--white); margin-top: 6px; }
+
+.pub { background: var(--white); }
+.pub .cite { font-size: 13.5px; color: var(--ink-soft); margin-top: 8px; }
+.pub .cite i { color: var(--ink); }
+.pub + .pub { background: var(--mint); }
+.doi { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; }
+
+.skills { background: var(--sky); }
+.skill-row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 2px dashed rgba(26,26,26,.2); align-items: start; }
+.skill-row:last-child { border-bottom: 0; }
+.skill-row h3 { font-size: 14px; }
+
+.hobby { background: var(--coral); }
+.hobby ul { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
+.hobby li { display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.7); border: 1.5px solid var(--ink); border-radius: 12px; padding: 9px 12px; color: var(--ink); font-size: 14.5px; }
+.hobby li span:first-child { font-size: 20px; }
+
+.travel { background: var(--white); }
+.map-box { margin-top: 12px; border: 2px solid var(--ink); border-radius: 16px; background: #dff1fb; height: 360px; position: relative; overflow: hidden; }
+#map { width: 100%; height: 100%; }
+.map-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-mute); font-size: 14px; padding: 20px; text-align: center; }
+.places { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.places span { font-size: 13.5px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 12px; background: var(--paper); }
+.places span::before { content: "📍 "; }
+.places span.home { background: var(--sun); }
+.places span.home::before { content: "🏠 "; }
+
+/* jsvectormap essentials */
+.jvm-container { touch-action: none; position: relative; overflow: hidden; height: 100%; width: 100%; }
+.jvm-tooltip { position: absolute; display: none; white-space: nowrap; background: var(--ink); color: var(--white); font: 700 13px var(--font); padding: 4px 10px; border-radius: 8px; pointer-events: none; z-index: 5; }
+.jvm-tooltip.active { display: block; }
+.jvm-zoom-btn { display: none; }
+
+footer { text-align: center; color: var(--ink-mute); font-size: 13px; margin-top: 36px; }
+
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s3, .s4, .section-head { grid-column: span 2; }
+  .r2 { grid-row: auto; }
+  .loc.s2, .links.s2 { grid-column: span 1; }
+}
+@media (max-width: 560px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .s2, .s3, .s4, .section-head { grid-column: span 1; }
+  .skill-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .portrait { order: -1; width: 150px; }
+  .map-box { height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><span class="en">Junyi (Oscar) Kang</span><span class="zh">康俊逸 · Oscar</span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true">EN</button>
+      <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+
+  <div class="bento">
+    <!-- Hero row -->
+    <div class="tile intro s4">
+      <div class="intro-text">
+      <div class="wave">👋</div>
+      <h1><span class="en">Hi, I'm<br>Oscar Kang</span><span class="zh">你好，<br>我是康俊逸</span></h1>
+      <span class="aka"><span class="en">Legal name: Junyi Kang · 康俊逸</span><span class="zh">英文名：Oscar Kang（Junyi Kang）</span></span>
+      <p class="en">MS Mechanical Engineering student at UCLA, with a B.Eng. in Vehicle Engineering from Zhejiang University. I work on mechanism design and kinematics, vehicle dynamics simulation, and battery testing.</p>
+      <p class="zh">UCLA 机械工程硕士在读，本科毕业于浙江大学车辆工程专业。关注机构设计与运动学、车辆动力学仿真和电池测试。</p>
+      </div>
+      <div class="portrait"><img src="photo.webp" alt="Portrait of Junyi (Oscar) Kang"><span class="tag">Oscar</span></div>
+    </div>
+    <div class="tile loc s2">
+      <div class="loc-row">
+        <div class="label"><span class="en">Based in</span><span class="zh">现在在</span></div>
+        <div class="big">📍 <span class="en">Los Angeles, CA</span><span class="zh">美国 洛杉矶</span></div>
+      </div>
+      <div class="loc-row">
+        <div class="label"><span class="en">Hometown</span><span class="zh">家乡</span></div>
+        <div class="big">🏠 <span class="en">Ningbo, Zhejiang, China</span><span class="zh">中国 浙江 宁波</span></div>
+      </div>
+    </div>
+    <div class="tile links s2">
+      <div class="label"><span class="en">Find me</span><span class="zh">联系我</span></div>
+      <a href="https://github.com/OscarKang111" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/junyi-kang-a99b09414/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+      <button type="button" class="copy" id="copy-email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2 .9v.3l8 5.2 8-5.2v-.3H4zm16 2.7-7.5 4.9a1 1 0 0 1-1 0L4 9.1V18h16V9.1z"/></svg><span id="copy-label"><span class="en">Copy email</span><span class="zh">复制邮箱</span></span></button>
+      <span class="addr">oscarbruin111@g.ucla.edu</span>
+    </div>
+
+    <!-- Education -->
+    <div class="section-head"><h2><span class="en">Education</span><span class="zh">教育背景</span></h2></div>
+    <div class="tile edu1 s2">
+      <div class="label">UCLA</div>
+      <h2><span class="en">University of California, Los Angeles</span><span class="zh">加州大学洛杉矶分校</span></h2>
+      <p><span class="en">M.S. in Mechanical Engineering</span><span class="zh">机械工程硕士</span></p>
+      <span class="when"><span class="en">Sep 2026 – Jun 2028 (expected)</span><span class="zh">2026.09 – 2028.06（预计）</span></span>
+      <div class="chips">
+        <span><span class="en">Kinematics of Robotic Systems</span><span class="zh">机器人运动学</span></span>
+        <span><span class="en">Intro to Mechanisms and Mechanical Systems</span><span class="zh">机构与机械系统导论</span></span>
+      </div>
+    </div>
+    <div class="tile edu2 s2">
+      <div class="label">ZJU</div>
+      <h2><span class="en">Zhejiang University</span><span class="zh">浙江大学</span></h2>
+      <p><span class="en">B.Eng. in Vehicle Engineering</span><span class="zh">车辆工程学士</span></p>
+      <span class="when"><span class="en">Sep 2022 – Jun 2026</span><span class="zh">2022.09 – 2026.06</span></span>
+      <ul class="honors">
+        <li>🏅 <span><span class="en">Second Class Scholarship (2024–2025)</span><span class="zh">浙江大学二等奖学金（2024–2025）</span></span></li>
+        <li>🏅 <span><span class="en">Third Class Scholarship (2022–2024)</span><span class="zh">浙江大学三等奖学金（2022–2024）</span></span></li>
+        <li>🏅 <span><span class="en">Yilida Yongling Liu Scholarship (2023–2024)</span><span class="zh">亿利达刘永龄奖学金（2023–2024）</span></span></li>
+      </ul>
+      <div class="chips">
+        <span><span class="en">Automotive Theory</span><span class="zh">汽车理论</span></span>
+        <span><span class="en">Engineering Thermodynamics</span><span class="zh">工程热力学</span></span>
+        <span><span class="en">Heat Transfer</span><span class="zh">传热学</span></span>
+        <span><span class="en">Engineering Fluid Mechanics</span><span class="zh">工程流体力学</span></span>
+        <span><span class="en">Theoretical Mechanics</span><span class="zh">理论力学</span></span>
+        <span><span class="en">Automatic Control Theory</span><span class="zh">自动控制理论</span></span>
+        <span><span class="en">Vehicle Noise and Vibration</span><span class="zh">车辆噪声与振动</span></span>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="section-head"><h2><span class="en">Projects &amp; Research</span><span class="zh">项目与研究经历</span></h2></div>
+
+    <div class="tile proj p1 s2">
+      <div class="emoji">🦿</div>
+      <div class="label">UCLA MAE C294B · <span class="en">Fall 2026</span><span class="zh">2026 秋</span></div>
+      <h2><span class="en">Horizontal-Platform Mechanism Design</span><span class="zh">水平平台多连杆机构设计</span></h2>
+      <span class="badge"><span class="en">Team project · In progress</span><span class="zh">团队项目 · 进行中</span></span>
+      <div class="nums"><b>≥ 850 mm</b><b>&lt; 4 mm</b><b>&lt; 1°</b></div>
+      <ul class="en">
+        <li>Designing a planar multi-link mechanism for ≥850 mm horizontal tabletop travel with &lt;4 mm vertical displacement and &lt;1° angular deviation.</li>
+        <li>Independently built MATLAB kinematic models to screen candidate geometries, find the feasible input-link rotation range, and verify joint trajectories and tabletop pose over the full cycle.</li>
+        <li>Creating a parametric SolidWorks model within an 850 mm × 1050 mm footprint, and computing input torque and motor requirements under sinusoidal motion.</li>
+      </ul>
+      <ul class="zh">
+        <li>设计并分析平面多连杆机构，目标水平行程不少于 850 mm，垂向位移控制在 4 mm 以内，角度偏差控制在 1° 以内。</li>
+        <li>独立完成 MATLAB 运动学分析，筛选候选机构尺寸，确定输入杆可行转角，并验证完整运动周期内的关节轨迹与平台位姿。</li>
+        <li>在 850 mm × 1050 mm 空间约束下建立参数化 SolidWorks 模型，并结合正弦运动计算输入扭矩与电机需求。</li>
+      </ul>
+    </div>
+
+    <div class="tile proj p2 s2">
+      <div class="emoji">🔋</div>
+      <div class="label"><span class="en">Undergraduate thesis · ZJU · Oct 2025 – Jun 2026</span><span class="zh">本科毕业论文 · 浙江大学 · 2025.10–2026.06</span></div>
+      <h2><span class="en">Aging of Semi-Solid-State Batteries</span><span class="zh">半固态电池老化特性实验研究</span></h2>
+      <span class="badge"><span class="en">Advisor: Prof. Rui Huang</span><span class="zh">指导教师：黄瑞教授</span></span>
+      <div class="nums"><b>12 Ah</b><b><span class="en">9 conditions</span><span class="zh">9 组工况</span></b><b>HPPC</b><b>EIS</b></div>
+      <ul class="en">
+        <li>Designed and ran a nine-condition cycling plan across three temperatures and three charge/discharge-rate combinations.</li>
+        <li>Independently ran capacity, discharge temperature-rise, HPPC, and EIS tests to track aging.</li>
+        <li>Fitted EIS data to an equivalent circuit in ZView, computed DC resistance from HPPC, and analyzed fade and temperature trends in Origin.</li>
+      </ul>
+      <ul class="zh">
+        <li>设计并执行 9 组循环老化工况，覆盖 3 个温度与 3 种充放电倍率组合。</li>
+        <li>独立完成容量、放电温升、HPPC 和 EIS 测试，跟踪电池老化过程。</li>
+        <li>使用 ZView 拟合 EIS 等效电路，依据 HPPC 计算直流内阻，用 Origin 分析容量衰减、阻抗变化和温升趋势。</li>
+      </ul>
+    </div>
+
+    <div class="tile proj p3 s2">
+      <div class="emoji">🏆</div>
+      <div class="label"><span class="en">Competition · ZJU · Feb – Aug 2025</span><span class="zh">竞赛 · 浙江大学 · 2025.02–2025.08</span></div>
+      <h2><span class="en">"Waste Heat Intelligent Control" System</span><span class="zh">余热智能控制系统</span></h2>
+      <span class="badge"><span class="en">National First Prize</span><span class="zh">全国一等奖</span></span>
+      <ul class="en">
+        <li>Wrote the project application and technical documentation covering system design, operating principles, and results.</li>
+        <li>Helped assemble the gel fuel supply mechanism. The team won National First Prize in the 18th National College Student Energy Conservation and Emission Reduction Competition.</li>
+      </ul>
+      <ul class="zh">
+        <li>负责项目申报书和技术材料撰写，整理系统设计、工作原理和实验结果。</li>
+        <li>协助装配凝胶燃料供给机构；团队获第十八届全国大学生节能减排社会实践与科技竞赛全国一等奖。</li>
+      </ul>
+      <p class="meta"><span class="en">Advisor: Prof. Yuqi Huang</span><span class="zh">指导教师：黄钰期教授</span></p>
+    </div>
+
+    <div class="tile proj p4 s2">
+      <div class="emoji">🚗</div>
+      <div class="label"><span class="en">Course project · ZJU · Sep – Dec 2024</span><span class="zh">汽车理论课程项目 · 2024.09–2024.12</span></div>
+      <h2><span class="en">Vehicle Dynamics Accident Reconstruction</span><span class="zh">车辆动力学事故重构</span></h2>
+      <span class="badge">CarSim · Simulink</span>
+      <div class="nums"><b>~130 km/h</b><b>μ = 0.25</b><b><span class="en">peak yaw</span><span class="zh">横摆峰值</span> 0.359 rad/s</b></div>
+      <ul class="en">
+        <li>Reconstructed a high-speed oversteer crash of a 3rd-gen VW Jetta, estimating initial speed from video scale and timing.</li>
+        <li>Reproduced rear-wheel lockup and spin on a low-friction, 1,000 m-radius curve with 35 MPa rear vs. 10 MPa front braking.</li>
+        <li>Built a 2-DOF lateral dynamics model in Simulink and showed that 60 km/h, 10 MPa braking, and 5° steering avoid the slide.</li>
+      </ul>
+      <ul class="zh">
+        <li>复现第三代大众捷达高速过度转向失控事故，通过视频尺度与时间信息估算初始车速。</li>
+        <li>在附着系数 0.25、半径 1000 m 的弯道上，施加后轮 35 MPa、前轮 10 MPa 制动压力，复现后轮抱死与甩尾。</li>
+        <li>在 Simulink 中建立二自由度横向动力学模型，并验证车速 60 km/h、制动 10 MPa、转向 5° 时车辆不再侧滑。</li>
+      </ul>
+    </div>
+
+    <div class="tile proj p5 s4">
+      <div class="emoji">♻️</div>
+      <div class="label"><span class="en">Remote research · Carnegie Mellon University · Jun – Aug 2025</span><span class="zh">远程研究 · 卡内基梅隆大学 · 2025.06–2025.08</span></div>
+      <h2><span class="en">Automotive Energy Recovery Systems</span><span class="zh">汽车能量回收系统研究</span></h2>
+      <span class="badge"><span class="en">Advisor: Prof. Diana Haidar</span><span class="zh">指导教师：Diana Haidar 教授</span></span>
+      <ul class="en">
+        <li>Compared five energy-recovery technologies (regenerative braking, flywheels, thermoelectrics, Rankine cycles, electric turbochargers), leading the electric-turbocharger part.</li>
+        <li>Synthesized engine-bench and heavy-duty highway results on exhaust-energy recovery and fuel economy, and co-authored a 25-page conference paper as an equal contributor.</li>
+      </ul>
+      <ul class="zh">
+        <li>对再生制动、机械飞轮、热电回收、朗肯循环和电动涡轮增压五类技术开展对比研究，重点负责电动涡轮增压方向。</li>
+        <li>综合发动机台架试验与重型车辆道路应用文献中的能量回收和燃油经济性结果，共同撰写 25 页会议论文，全体作者同等贡献。</li>
+      </ul>
+    </div>
+
+    <!-- Publications -->
+    <div class="section-head"><h2><span class="en">Publication &amp; Patent</span><span class="zh">论文与专利</span></h2></div>
+    <div class="tile pub s2">
+      <div class="label"><span class="en">Conference paper</span><span class="zh">会议论文</span></div>
+      <h3 style="margin-top:8px">Comparative Evaluation of Energy Recovery Systems for Enhanced Automotive Overall Efficiency</h3>
+      <p class="cite">Liu, J., Hu, C., Qiu, Q., <b>Kang, J.</b>, Peng, X. et al. <i>Proceedings of CONF-MCEE 2026</i>, pp. 79–103. <span class="en">All authors contributed equally.</span><span class="zh">全体作者同等贡献。</span></p>
+      <a class="doi" href="https://doi.org/10.54254/2755-2721/2026.KA27455" target="_blank" rel="noopener">DOI: 10.54254/2755-2721/2026.KA27455 ↗</a>
+    </div>
+    <div class="tile pub s2">
+      <div class="label"><span class="en">Patent application</span><span class="zh">发明专利申请</span></div>
+      <h3 style="margin-top:8px"><span class="en">Thermoelectric Power Generation Device for a Range-Extender Engine</span><span class="zh">增程器发动机温差发电装置</span></h3>
+      <p class="cite"><span class="en">Named co-inventor · CN 118920916 A · Published Nov 8, 2024. Developed from a team course project on engine waste-heat recovery.</span><span class="zh">共同发明人 · CN 118920916 A · 2024 年 11 月 8 日公开。来源于发动机余热回收课程团队项目。</span></p>
+    </div>
+
+    <!-- Skills + hobbies -->
+    <div class="section-head"><h2><span class="en">Skills &amp; Life</span><span class="zh">技能与生活</span></h2></div>
+    <div class="tile skills s2">
+      <div class="label"><span class="en">Skills</span><span class="zh">专业技能</span></div>
+      <div class="skill-row"><h3><span class="en">Programming</span><span class="zh">编程与工具</span></h3><p>Python, LabVIEW</p></div>
+      <div class="skill-row"><h3><span class="en">Testing &amp; analysis</span><span class="zh">实验与分析</span></h3><p><span class="en">Battery cycling, thermal-chamber testing, HPPC, EIS, DC resistance calculation, vehicle dynamics simulation</span><span class="zh">电池循环测试、恒温测试、HPPC、EIS、直流内阻计算、车辆动力学仿真</span></p></div>
+      <div class="skill-row"><h3><span class="en">Learning now</span><span class="zh">学习中</span></h3><p>ANSYS Mechanical</p></div>
+      <div class="skill-row"><h3><span class="en">Languages</span><span class="zh">语言</span></h3><p><span class="en">Chinese (native), English</span><span class="zh">中文（母语）、英语</span></p></div>
+    </div>
+    <div class="tile hobby s2">
+      <div class="label"><span class="en">Off the clock</span><span class="zh">个人爱好</span></div>
+      <ul>
+        <li><span>🎧</span><span><span class="en">K-pop on repeat</span><span class="zh">听 K-POP</span></span></li>
+        <li><span>📻</span><span><span class="en">Classic Cantopop and Mandopop hits</span><span class="zh">听港台金曲</span></span></li>
+        <li><span>✈️</span><span><span class="en">Traveling, with 6 cities pinned so far (plus home)</span><span class="zh">去旅行，目前打卡 6 座城市（不算家乡）</span></span></li>
+      </ul>
+    </div>
+
+    <div class="tile travel s4">
+      <div class="label"><span class="en">Travel map</span><span class="zh">旅行地图</span></div>
+      <h2><span class="en">Places I've been</span><span class="zh">我去过的地方</span></h2>
+      <div class="map-box">
+        <div class="map-fallback" id="map-fallback"><span class="en">Loading map…</span><span class="zh">地图加载中…</span></div>
+        <div id="map"></div>
+      </div>
+      <div class="places" id="places"></div>
+    </div>
+  </div>
+
+  <footer><span class="en">© 2026 Junyi (Oscar) Kang · Los Angeles</span><span class="zh">© 2026 康俊逸 · 洛杉矶</span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
+<script>
+const PLACES = [
+  { en: "Ningbo, China (hometown)", zh: "中国 浙江 宁波（家乡）", coords: [29.8683, 121.5440], home: true },
+  { en: "London, UK", zh: "英国 伦敦", coords: [51.5074, -0.1278] },
+  { en: "Los Angeles, USA", zh: "美国 洛杉矶", coords: [34.0522, -118.2437] },
+  { en: "San Francisco, USA", zh: "美国 旧金山", coords: [37.7749, -122.4194] },
+  { en: "Las Vegas, USA", zh: "美国 拉斯维加斯", coords: [36.1699, -115.1398] },
+  { en: "Ho Chi Minh City, Vietnam", zh: "越南 胡志明市", coords: [10.8231, 106.6297] },
+  { en: "Hanoi, Vietnam", zh: "越南 河内", coords: [21.0278, 105.8342] }
+];
+let lang = "en";
+
+function renderPlaces() {
+  document.getElementById("places").innerHTML = PLACES.map(p => `<span class="${p.home ? "home" : ""}">${p[lang]}</span>`).join("");
+}
+
+function setLang(l) {
+  lang = l;
+  document.body.classList.toggle("zh", l === "zh");
+  document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  document.getElementById("btn-en").setAttribute("aria-pressed", l === "en");
+  document.getElementById("btn-zh").setAttribute("aria-pressed", l === "zh");
+  renderPlaces();
+  try { localStorage.setItem("jk-lang", l); } catch (e) {}
+}
+document.getElementById("btn-en").onclick = () => setLang("en");
+document.getElementById("btn-zh").onclick = () => setLang("zh");
+let saved = null;
+try { saved = localStorage.getItem("jk-lang"); } catch (e) {}
+setLang(saved === "zh" ? "zh" : "en");
+
+document.getElementById("copy-email").addEventListener("click", () => {
+  const label = document.getElementById("copy-label");
+  const original = label.innerHTML;
+  const done = () => { label.innerHTML = '<span class="en">Copied</span><span class="zh">已复制</span>'; setTimeout(() => label.innerHTML = original, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText("oscarbruin111@g.ucla.edu").then(done).catch(selectAddr);
+  } else selectAddr();
+  function selectAddr() {
+    const r = document.createRange(); r.selectNodeContents(document.querySelector(".addr"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+});
+
+try {
+  new jsVectorMap({
+    selector: "#map",
+    map: "world",
+    zoomButtons: false,
+    zoomOnScroll: false,
+    backgroundColor: "transparent",
+    regionStyle: {
+      initial: { fill: "#f3efe6", stroke: "#1a1a1a", strokeWidth: 0.4, fillOpacity: 1 },
+      hover: { fill: "#ffd84d", fillOpacity: 1, cursor: "default" }
+    },
+    markers: PLACES.map(p => p.home
+      ? { name: p.en, coords: p.coords, style: { fill: "#ffd84d", stroke: "#1a1a1a", strokeWidth: 2, r: 8 } }
+      : { name: p.en, coords: p.coords }),
+    markerStyle: {
+      initial: { fill: "#e8423f", stroke: "#1a1a1a", strokeWidth: 2, r: 7 },
+      hover: { fill: "#ffd84d", stroke: "#1a1a1a", strokeWidth: 2, cursor: "pointer" }
+    },
+    onMarkerTooltipShow(event, tooltip, index) { tooltip.text("📍 " + PLACES[index][lang]); },
+    onRegionTooltipShow(event) { event.preventDefault(); }
+  });
+  document.getElementById("map-fallback").hidden = true;
+} catch (e) {
+  document.getElementById("map-fallback").innerHTML = '<span class="en">The map could not load. The pinned cities are listed below.</span><span class="zh">地图没能加载，去过的城市列在下面。</span>';
+}
+</script>
+
+</body>
+</html>
