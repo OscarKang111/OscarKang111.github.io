@@ -131,3 +131,13 @@ $$('[data-confetti]').forEach(b => b.addEventListener('click', () => {
   confetti(r.left + r.width / 2, r.top + r.height / 2);
 }));
 }
+
+/* click a project figure to see it full size */
+document.addEventListener("click", e => {
+  const img = e.target.closest(".gallery img, .fig img");
+  if (!img) return;
+  const d = document.createElement("dialog"); d.className = "zoom";
+  d.innerHTML = `<img src="${img.currentSrc || img.src}" alt="${img.alt.replace(/"/g, "&quot;")}">`;
+  d.addEventListener("click", () => d.close()); d.addEventListener("close", () => d.remove());
+  document.body.append(d); d.showModal();
+});

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizontal-platform mechanism · Oscar Kang</title>
+<meta name="description" content="UCLA MAE C294B team project: a six-link mechanism that moves a tabletop 854.5 mm while staying level.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pill" href="../../" data-magnetic><span class="en">← Home</span><span class="zh">← 返回主页</span></a>
+    <div class="tools">
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false" data-magnetic><span>☀️</span></button>
+      <div class="lang" role="group" aria-label="Language" data-magnetic>
+        <button type="button" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+  <div class="bento">
+
+    <div class="tile p1 s4 hero" data-noreveal style="view-transition-name:vt-platform">
+      <div class="label">UCLA MAE C294B · <span class="en">Sep – Dec 2026</span><span class="zh">2026.09–2026.12</span></div>
+      <h1><span class="en">Horizontal-Platform Multi-Link Mechanism</span><span class="zh">水平平台多连杆机构设计</span></h1>
+      <div><span class="badge"><span class="en">7-person team · Team lead · Completed</span><span class="zh">7 人团队 · 队长 · 已完成</span></span> <span class="badge"><span class="en">Synthesis · vector loops · MATLAB · SolidWorks</span><span class="zh">机构综合 · 矢量环分析 · MATLAB · SolidWorks</span></span></div>
+      <div class="nums"><b><span class="en">Stroke</span><span class="zh">行程</span> <span data-count="854.5">854.5</span> mm</b><b><span class="en">Vertical</span><span class="zh">竖向波动</span> <span data-count="3.61">3.61</span> mm</b><b><span class="en">Tilt</span><span class="zh">台面转角</span> ≈ 0°</b><b>844 × 1043 mm</b></div>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">The brief</span><span class="zh">任务与设计要求</span></div>
+      <h2><span class="en">Move a tabletop far, flat and level</span><span class="zh">让台面走得远、走得平、不倾斜</span></h2>
+      <p><span class="en">Design a planar linkage that carries a tabletop along a long horizontal stroke using a single rotary motor and pin joints only.</span><span class="zh">设计一个平面连杆机构：只用一台旋转电机和销轴铰链，带着台面做长距离水平移动。</span></p>
+      <table class="req">
+        <tr><th><span class="en">Requirement</span><span class="zh">要求</span></th><th><span class="en">Limit</span><span class="zh">指标</span></th></tr>
+        <tr><td><span class="en">Horizontal stroke</span><span class="zh">水平行程</span></td><td>&gt; 850 mm</td></tr>
+        <tr><td><span class="en">Vertical change of tabletop centre of mass</span><span class="zh">台面质心竖向波动</span></td><td>&lt; 4 mm</td></tr>
+        <tr><td><span class="en">Tabletop tilt</span><span class="zh">台面转角</span></td><td>&lt; 1°</td></tr>
+        <tr><td><span class="en">Folded envelope (at least one position)</span><span class="zh">收拢尺寸（至少一个位置）</span></td><td>850 × 1050 mm</td></tr>
+        <tr><td><span class="en">No link above the tabletop</span><span class="zh">任何连杆不得高于台面</span></td><td><span class="en">always</span><span class="zh">全程</span></td></tr>
+      </table>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">My CAD model</span><span class="zh">我建的 CAD 模型</span></div>
+      <figure class="fig"><img src="img/cad.jpg" alt="Planar SolidWorks model of the six-link mechanism inside an 850 by 1050 mm box" loading="lazy"><figcaption><span class="en">SolidWorks model folded inside the 850 × 1050 mm box: 844 mm wide, 1043 mm tall. The red mark is the tabletop's centre of mass.</span><span class="zh">SolidWorks 模型收拢后放进 850 × 1050 mm 框内：宽 844 mm、高 1043 mm。红圈处是台面质心。</span></figcaption></figure>
+    </div>
+
+    <div class="tile s4">
+      <div class="label"><span class="en">My role</span><span class="zh">我的角色和贡献</span></div>
+      <ul class="roles">
+        <li><span class="tag lead"><span class="en">Lead</span><span class="zh">队长</span></span><span><span class="en">Set up the technical framework, split the work into 7 tasks, assigned them, set deadlines for each stage and kept the final report on schedule.</span><span class="zh">搭建项目整体技术框架，把任务拆成 7 个子任务分配给组员，制定各阶段截止日期，推动团队按期提交最终报告。</span></span></li>
+        <li><span class="tag lead"><span class="en">Led</span><span class="zh">负责</span></span><span><span class="en">Mechanism synthesis: vector-loop analysis, pure-translation condition, proportions and every link dimension.</span><span class="zh">机构综合：矢量环分析、纯平移条件推导、比例选择，确定全部连杆尺寸。</span></span></li>
+        <li><span class="tag lead"><span class="en">Led</span><span class="zh">负责</span></span><span><span class="en">SolidWorks model and dimensioned part drawings for all links.</span><span class="zh">SolidWorks 整机建模和全部零件工程图。</span></span></li>
+        <li><span class="tag lead"><span class="en">Wrote</span><span class="zh">编写</span></span><span><span class="en">A MATLAB size-search program that checked the later tasks were feasible and found the smallest workable size.</span><span class="zh">MATLAB 尺寸搜索程序，验证后续任务可行，并找出满足要求的最小尺寸。</span></span></li>
+        <li><span class="tag team"><span class="en">Team</span><span class="zh">团队完成</span></span><span><span class="en">Input-angle range, horizontal and vertical displacement plots, tabletop-rotation check, motor torque analysis, and report compilation, each done by a teammate.</span><span class="zh">输入角范围、水平和竖向位移曲线、台面转角验证、电机扭矩分析和报告汇编，由各位队友分别完成。</span></span></li>
+      </ul>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">Mechanism synthesis</span><span class="zh">机构综合</span></div>
+      <h2><span class="en">A Chebyshev linkage plus a half-size loop</span><span class="zh">切比雪夫直线机构 + 半尺寸平行环</span></h2>
+      <p><span class="en">The main four-bar uses the classic Chebyshev straight-line proportions 4 : 5 : 2 : 5, whose coupler midpoint moves almost in a straight line.</span><span class="zh">主四杆采用经典切比雪夫直线机构比例 4 : 5 : 2 : 5，连杆中点的轨迹接近直线。</span></p>
+      <p><span class="en">A second loop runs through the tabletop (link 6) and link 5. Writing both vector loops and collecting terms shows the tabletop stays parallel to the ground for every input angle only if:</span><span class="zh">台面（杆 6）和杆 5 组成第二个矢量环。把两个矢量环联立整理后可以得到：台面在任何输入角下都与地面平行的条件是</span></p>
+      <div class="formula">R₆ = ½R₁ ,  R₅ = −½R₂ ,  k = ½</div>
+      <p><span class="en">So link 6 is half of the ground link and link 5 half of the input link. The tabletop translates without rotating, and its centre of mass follows the midpoint of link 3 exactly.</span><span class="zh">也就是杆 6 取地杆的一半、杆 5 取输入杆的一半。这样台面只平移不转动，台面质心的运动和杆 3 中点完全一致。</span></p>
+      <div class="formula">u = 101 mm → r₁ 808 · r₂ 1010 · r₃ 404 · r₄ 1010 · r₅ 505 · r₆ 404</div>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">MATLAB size search</span><span class="zh">MATLAB 尺寸搜索程序</span></div>
+      <h2><span class="en">How small can it be and still work?</span><span class="zh">最小能做到多大还满足要求？</span></h2>
+      <ol class="steps">
+        <li><span><b><span class="en">Shrink every link together</span><span class="zh">所有杆长按比例联动</span></b><span class="en">Start from r₁ = 850 mm and step the overall size down by 1 mm, rebuilding all link lengths from the fixed ratios.</span><span class="zh">从 r₁ = 850 mm 开始，每次整体缩小 1 mm，按固定比例重新计算全部杆长。</span></span></li>
+        <li><span><b><span class="en">Sweep the input angle</span><span class="zh">扫描输入角</span></b><span class="en">For each size, scan θ₂ from 0° to 180° in 0.1° steps.</span><span class="zh">对每个尺寸，输入角 θ₂ 从 0° 到 180°，以 0.1° 为步长扫描。</span></span></li>
+        <li><span><b><span class="en">Solve both loops</span><span class="zh">求解两个矢量环</span></b><span class="en">Newton–Raphson at every step, seeded with the previous pose so the solution stays on the same assembly branch.</span><span class="zh">每一步用 Newton–Raphson 迭代，以上一个位姿的解作初值，保证始终在同一装配分支上。</span></span></li>
+        <li><span><b><span class="en">Find the best window</span><span class="zh">找出最佳工作区间</span></b><span class="en">Pick the longest stroke whose vertical change stays under 4 mm, then keep the smallest size that still reaches 850 mm.</span><span class="zh">筛选竖向波动小于 4 mm 的最大行程区间，再保留仍能达到 850 mm 行程的最小尺寸，作为最终选型依据。</span></span></li>
+      </ol>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">Verification · team</span><span class="zh">验证曲线 · 团队完成</span></div>
+      <figure class="fig"><img src="img/horizontal.jpg" alt="Plot of horizontal displacement versus input angle, crossing the 850 mm line" loading="lazy"><figcaption><span class="en">Horizontal displacement vs θ₂: the curve passes the 850 mm line (dashed) within the working range.</span><span class="zh">水平位移随 θ₂ 变化：曲线在工作区间内越过 850 mm 虚线。</span></figcaption></figure>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Verification · team</span><span class="zh">验证曲线 · 团队完成</span></div>
+      <figure class="fig"><img src="img/vertical.jpg" alt="Plot of vertical displacement versus input angle within plus or minus 4 mm" loading="lazy"><figcaption><span class="en">Vertical displacement of the tabletop centre of mass: it peaks at 3.61 mm at the end of the stroke, inside the ±4 mm limit.</span><span class="zh">台面质心竖向位移：最大 3.61 mm，出现在行程末端，在 ±4 mm 限值内。</span></figcaption></figure>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">My part drawing</span><span class="zh">我画的零件图</span></div>
+      <figure class="fig"><img src="img/link6-drawing.jpg" alt="Engineering drawing of link 6, the U-shaped tabletop" loading="lazy"><figcaption><span class="en">Link 6, the U-shaped tabletop: 434 × 225 mm, pivots 404 mm apart.</span><span class="zh">杆 6（U 形台面）：外形 434 × 225 mm，两孔间距 404 mm。</span></figcaption></figure>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Final design</span><span class="zh">最终设计</span></div>
+      <table class="req">
+        <tr><th><span class="en">Item</span><span class="zh">项目</span></th><th><span class="en">Required</span><span class="zh">要求</span></th><th><span class="en">Achieved</span><span class="zh">实现</span></th></tr>
+        <tr><td><span class="en">Stroke</span><span class="zh">水平行程</span></td><td>&gt; 850 mm</td><td class="ok">854.5 mm</td></tr>
+        <tr><td><span class="en">Vertical change</span><span class="zh">竖向波动</span></td><td>&lt; 4 mm</td><td class="ok">3.61 mm</td></tr>
+        <tr><td><span class="en">Tilt</span><span class="zh">台面转角</span></td><td>&lt; 1°</td><td class="ok">≈ 0°</td></tr>
+        <tr><td><span class="en">Envelope</span><span class="zh">收拢尺寸</span></td><td>850 × 1050</td><td class="ok">844 × 1043</td></tr>
+        <tr><td><span class="en">Motor swing</span><span class="zh">电机摆角</span></td><td>—</td><td>36.88° – 96.70°</td></tr>
+        <tr><td><span class="en">Peak torque (team)</span><span class="zh">峰值扭矩（团队）</span></td><td>—</td><td>6.34 N·m</td></tr>
+      </table>
+      <p class="meta" style="margin-top:10px"><span class="en">Torque: three cycles of sinusoidal input, computed by a teammate with Lagrange's equation.</span><span class="zh">扭矩为三周期正弦驱动下的结果，由队友用拉格朗日方程计算。</span></p>
+    </div>
+
+    <div class="tile s4">
+      <div class="label"><span class="en">Takeaways</span><span class="zh">结论与体会</span></div>
+      <ul class="list">
+        <li>📐 <span><span class="en">The tabletop is exactly level by geometry; the measured 10⁻¹⁴° is only round-off.</span><span class="zh">台面水平是几何上严格成立的，MATLAB 算出的 10⁻¹⁴° 只是数值舍入误差。</span></span></li>
+        <li>⚠️ <span><span class="en">Margins are thin: 4.5 mm on the stroke and 0.39 mm on the vertical limit, and the stroke starts only about 0.01° from the toggle position. Tolerances and hard stops would matter on real hardware.</span><span class="zh">余量很小：行程只多 4.5 mm，竖向只差 0.39 mm 到上限，起点离死点只有约 0.01°。做实物时公差控制和机械限位都很关键。</span></span></li>
+        <li>🏋️ <span><span class="en">At 1°/s, gravity dominates the motor torque, so a counterweight or spring on the input link could shrink the motor.</span><span class="zh">1°/s 的低速下扭矩主要来自重力，在输入杆上加配重或弹簧可以减小所需电机。</span></span></li>
+      </ul>
+    </div>
+    <div class="tile edu1 s4" data-href="../../ucla/">
+      <div class="label"><span class="en">Part of</span><span class="zh">所属</span></div>
+      <h2>🎓 <span class="en">UCLA · M.S. Mechanical Engineering</span><span class="zh">UCLA · 机械工程硕士</span></h2>
+      <a class="more" href="../../ucla/" aria-label="UCLA">→</a>
+    </div>
+  </div>
+  <footer><span class="en">© 2026 Junyi (Oscar) Kang</span><span class="zh">© 2026 康俊逸</span></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

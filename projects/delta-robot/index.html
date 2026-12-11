@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delta robot for drawing · Oscar Kang</title>
+<meta name="description" content="UCLA MAE C263A team project: a 4-DOF Delta parallel robot that writes text, with kinematics, trajectory generation and MATLAB simulation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pill" href="../../" data-magnetic><span class="en">← Home</span><span class="zh">← 返回主页</span></a>
+    <div class="tools">
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false" data-magnetic><span>☀️</span></button>
+      <div class="lang" role="group" aria-label="Language" data-magnetic>
+        <button type="button" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+  <div class="bento">
+
+    <div class="tile p6 s4 hero" data-noreveal style="view-transition-name:vt-delta">
+      <div class="label">UCLA MAE C263A · <span class="en">Sep – Dec 2026</span><span class="zh">2026.09–2026.12</span></div>
+      <h1><span class="en">Delta Parallel Robot for Drawing: Design and Control</span><span class="zh">绘图用 Delta 并联机器人设计与控制</span></h1>
+      <div><span class="badge"><span class="en">6-person team · Completed</span><span class="zh">6 人团队 · 已完成</span></span> <span class="badge"><span class="en">My part: kinematics, trajectory code, MATLAB simulation</span><span class="zh">我负责：运动学推导、轨迹生成代码、MATLAB 仿真可视化</span></span></div>
+      <div class="nums"><b><span data-count="4">4</span> DOF</b><b><span class="en">3 + 1 motors</span><span class="zh">3 + 1 台电机</span></b><b>± <span data-count="85">85</span>°</b><b>CSV → <span class="en">robot</span><span class="zh">实物</span></b></div>
+      <a class="pill" style="margin-top:14px;width:fit-content" href="https://github.com/PVT-LF/MAE-263A" target="_blank" rel="noopener" data-magnetic>GitHub · MAE-263A ↗</a>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">The brief</span><span class="zh">任务与设计要求</span></div>
+      <h2><span class="en">Build a robot that writes with a pen</span><span class="zh">做一台能拿笔写字的机器人</span></h2>
+      <p><span class="en">The course asked each team to design a robot manipulator with a set of identical motors. We chose writing text on paper and turned the motors into a modified Delta robot.</span><span class="zh">课程要求用一组规格相同的电机设计一台机械臂。我们选择的任务是用笔在纸上写字，构型选了改进型 Delta 并联机器人。</span></p>
+      <p><span class="en">Three base motors share the load and move the end effector in X, Y and Z; it cannot tilt. A fourth motor on the end effector turns the pen about the Z axis, so the robot can write on any vertical sheet inside its workspace.</span><span class="zh">3 台基座电机共同分担负载，驱动末端在 X、Y、Z 方向平移，末端不会倾斜；末端的第 4 台电机让笔绕 Z 轴转动，所以工作空间内任意朝向的竖直纸面都能写。</span></p>
+      <p><span class="en">Why Delta: with equal motors, a serial arm is limited by its first joint, which carries every motor after it. In a Delta robot all three motors sit on the base and work together, and the moving part stays light.</span><span class="zh">为什么选 Delta：电机都一样大时，串联机械臂的第一个关节要扛住后面所有电机，会成为瓶颈；Delta 的三台电机都装在基座上一起出力，运动部分也很轻。</span></p>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">The robot</span><span class="zh">整机</span></div>
+      <figure class="fig"><img src="img/robot.jpg" alt="Assembled Delta robot with blue 3D-printed parts and carbon-fiber rods" loading="lazy"><figcaption><span class="en">3D-printed PLA parts and carbon-fiber rods; a blue board holds the paper. Photo from the team report.</span><span class="zh">3D 打印 PLA 零件 + 碳纤维杆，蓝色立板用来夹纸。图片来自团队报告。</span></figcaption></figure>
+    </div>
+
+    <div class="tile s4">
+      <div class="label"><span class="en">My role</span><span class="zh">我的角色和贡献</span></div>
+      <ul class="roles">
+        <li><span class="tag lead"><span class="en">Led</span><span class="zh">负责</span></span><span><span class="en">Forward and inverse kinematics of the closed-chain parallel mechanism.</span><span class="zh">推导闭链并联机构的正、逆运动学。</span></span></li>
+        <li><span class="tag lead"><span class="en">Led</span><span class="zh">负责</span></span><span><span class="en">MATLAB trajectory-generation code: custom text → writing path → timed motor angles.</span><span class="zh">编写 MATLAB 轨迹生成代码：自定义文字 → 书写路径 → 带时间戳的电机角度。</span></span></li>
+        <li><span class="tag lead"><span class="en">Led</span><span class="zh">负责</span></span><span><span class="en">MATLAB simulation and visualization, with MP4 previews of the motion and the writing path.</span><span class="zh">开发 MATLAB 仿真可视化，生成 MP4 动画预览机器人运动和书写路径。</span></span></li>
+        <li><span class="tag help"><span class="en">Helped</span><span class="zh">协助</span></span><span><span class="en">Assembly and writing tests, per-motor zero calibration, and analysis of how vibration and manufacturing tolerances affect accuracy.</span><span class="zh">组装与书写试验，逐台电机零位标定，分析振动和制造公差对书写精度的影响。</span></span></li>
+        <li><span class="tag team"><span class="en">Team</span><span class="zh">团队完成</span></span><span><span class="en">Mechanical design and fabrication, static force analysis, presentation and report.</span><span class="zh">机械结构设计与制造、静力分析、展示和报告。</span></span></li>
+      </ul>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">Forward kinematics</span><span class="zh">正运动学</span></div>
+      <h2><span class="en">Motor angles → pen tip</span><span class="zh">电机转角 → 笔尖位置</span></h2>
+      <ol class="steps">
+        <li><span><b><span class="en">One sphere per leg</span><span class="zh">每条支链一个球面</span></b><span class="en">Each lower arm has a fixed length, so the end effector lies on a sphere around that leg's (shifted) elbow point.</span><span class="zh">下臂长度固定，末端一定落在以该支链（平移后的）肘点为球心的球面上。</span></span></li>
+        <li><span><b><span class="en">Loop closure for all three legs</span><span class="zh">三条支链联立环路闭合约束</span></b><span class="en">Subtracting leg 1 from legs 2 and 3 cancels the squared terms, so x and y become linear in z.</span><span class="zh">用第 2、3 条减去第 1 条，平方项消掉，x、y 变成 z 的线性函数。</span></span></li>
+        <li><span><b><span class="en">A quadratic in z</span><span class="zh">解关于 z 的一元二次方程</span></b><span class="en">Substituting back gives az² + bz + c = 0. The end effector is always below the base, so the negative root is kept.</span><span class="zh">代回得到 az² + bz + c = 0。末端始终在基座下方，所以取负根。</span></span></li>
+        <li><span><b><span class="en">Add the pen</span><span class="zh">加上笔的偏移</span></b><span class="en">A last transform from the end-effector plate to the pen tip gives the tool position.</span><span class="zh">最后从末端平台变换到笔尖，得到工具坐标。</span></span></li>
+      </ol>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Inverse kinematics</span><span class="zh">逆运动学</span></div>
+      <h2><span class="en">Pen tip → motor angles</span><span class="zh">笔尖位置 → 电机转角</span></h2>
+      <ol class="steps">
+        <li><span><b><span class="en">Pen tip → plate</span><span class="zh">笔尖 → 末端平台</span></b><span class="en">The pen meets the wall at a right angle, which fixes θ₄ and therefore the plate position.</span><span class="zh">假设笔垂直接触纸面，θ₄ 就唯一确定，末端平台位置也随之确定。</span></span></li>
+        <li><span><b><span class="en">Into each leg frame</span><span class="zh">转到各支链坐标系</span></b><span class="en">Rotate by φ = 0°, 120°, −120°; each leg then gives U·cosθ + V·sinθ + W = 0.</span><span class="zh">分别旋转 φ = 0°、120°、−120°，每条支链得到 U·cosθ + V·sinθ + W = 0。</span></span></li>
+        <li><span><b><span class="en">Tangent half-angle</span><span class="zh">半角正切代换</span></b><span class="en">With t = tan(θ/2) the equation becomes a quadratic in t, so θ = 2·atan(t).</span><span class="zh">令 t = tan(θ/2)，方程变成关于 t 的一元二次方程，θ = 2·atan(t)。</span></span></li>
+        <li><span><b><span class="en">Pick the outward elbow</span><span class="zh">选外肘构型</span></b><span class="en">The other root needs about 160° at the centre of the workspace, far past the ±85° joint limit, so the negative root is used for all legs.</span><span class="zh">另一个根在工作空间中心约为 160°，远超 ±85° 关节限位，所以三条支链都取负根。</span></span></li>
+      </ol>
+    </div>
+    <div class="tile s4">
+      <div class="label"><span class="en">Frames used in the derivation</span><span class="zh">推导用的坐标系</span></div>
+      <figure class="fig"><img src="img/kinematics-sketch.jpg" alt="Leg 1 side view and simplified 3D sketch of the Delta robot with frame labels" loading="lazy"><figcaption><span class="en">Left: side view of leg 1. Right: simplified 3D sketch with base side m and plate side e. Figures from the team report.</span><span class="zh">左：第 1 条支链侧视图；右：简化三维示意，m 为基座三角形边长，e 为末端三角形边长。图片来自团队报告。</span></figcaption></figure>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">Trajectory generation (MATLAB)</span><span class="zh">轨迹生成程序（MATLAB）</span></div>
+      <h2><span class="en">From a word to a motor file</span><span class="zh">从一个单词到电机指令文件</span></h2>
+      <ol class="steps">
+        <li><span><b><span class="en">Type any text</span><span class="zh">输入任意文字</span></b><span class="en">Single-stroke letters or hollow outlines. Hollow letters are split into straight edges; the pen lifts and lands again at the same corner.</span><span class="zh">支持单笔画字和空心字。空心字拆成直线段，笔在拐角抬起后再落回同一点继续写。</span></span></li>
+        <li><span><b><span class="en">Place it on the wall</span><span class="zh">放到纸面上</span></b><span class="en">Letters are scaled and positioned on the chosen wall; X–Y–Z points are sampled along the path.</span><span class="zh">文字按比例缩放、放到选定的墙面上，沿路径采样 X–Y–Z 点。</span></span></li>
+        <li><span><b><span class="en">Plan the speed</span><span class="zh">规划速度</span></b><span class="en">Accelerate and decelerate, slow down on curves, and stretch the timing when needed to stay inside the motor limits.</span><span class="zh">考虑加减速、曲线处降速，必要时延长时间，保证不超过电机限制。</span></span></li>
+        <li><span><b><span class="en">Write the CSV</span><span class="zh">输出 CSV</span></b><span class="en">Inverse kinematics turns every point into four motor angles with a timestamp. Repeated stationary samples are cut to start and end points to keep the file small.</span><span class="zh">逆解把每个点变成带时间戳的 4 个电机角度。连续静止的采样只保留首尾，压缩文件大小。</span></span></li>
+      </ol>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Simulation and visualization</span><span class="zh">仿真可视化</span></div>
+      <h2><span class="en">Check it before the robot moves</span><span class="zh">上机之前先在电脑里跑一遍</span></h2>
+      <ul class="list">
+        <li>🎬 <span><span class="en">Animates every link through the planned motor angles and exports an MP4 of the robot writing the word.</span><span class="zh">按规划好的电机角度驱动所有连杆运动，导出机器人写字过程的 MP4 动画。</span></span></li>
+        <li>🔁 <span><span class="en">Runs forward kinematics on the output to confirm the pen tip lands where the path says.</span><span class="zh">对输出结果再跑一遍正运动学，确认笔尖落在规划路径上。</span></span></li>
+        <li>🚦 <span><span class="en">Flags unreachable points, joint-limit violations and moves that break the speed or acceleration limits.</span><span class="zh">检查路径是否可达、关节是否超限、速度和加速度是否超出设定。</span></span></li>
+        <li>⚙️ <span><span class="en">Robot dimensions, pen length, mounting offset, writing height and wall angle live in one config file.</span><span class="zh">机器人尺寸、笔长、安装偏置、书写高度和墙面角度都放在一个配置文件里，方便修改。</span></span></li>
+      </ul>
+      <p class="meta" style="margin-top:12px"><span class="en">The simulation assumes rigid links and perfect joints; the real robot does not match exactly.</span><span class="zh">仿真假设连杆刚性、关节理想，实物不会完全一致。</span></p>
+    </div>
+
+    <div class="tile s4">
+      <div class="label"><span class="en">On the real robot</span><span class="zh">实物书写</span></div>
+      <h2><span class="en">From the first wobbly line to “HI”</span><span class="zh">从第一条歪线到写出 “HI”</span></h2>
+      <div class="gallery">
+        <figure><img src="img/first_tests_line_2.jpg" alt="First test: the robot drawing a straight line" loading="lazy"><figcaption><span class="en">First test: a straight line</span><span class="zh">首次测试：画直线</span></figcaption></figure>
+        <figure><img src="img/first_tests_curved_2.jpg" alt="First test: the robot writing curved text" loading="lazy"><figcaption><span class="en">First test: curved text</span><span class="zh">首次测试：曲线文字</span></figcaption></figure>
+        <figure class="wide"><img src="img/demo_slow_2.jpg" alt="Robot writing the letter H in hollow outline" loading="lazy"><figcaption><span class="en">Final demo, slow: hollow “H”</span><span class="zh">最终演示（慢速）：空心字 “H”</span></figcaption></figure>
+        <figure class="wide"><img src="img/demo_slow_4.jpg" alt="Close-up of the finished word HI" loading="lazy"><figcaption><span class="en">Final demo, slow: “HI” finished</span><span class="zh">最终演示（慢速）：写完 “HI”</span></figcaption></figure>
+        <figure class="wide"><img src="img/writing-comparison.jpg" alt="Three sheets each showing HI written by the robot" loading="lazy"><figcaption><span class="en">Three runs side by side (fast mode)</span><span class="zh">三次书写结果对比（快速）</span></figcaption></figure>
+      </div>
+      <p class="meta" style="margin-top:10px"><span class="en">Stills taken from the team's demo videos. Tap a picture to enlarge it.</span><span class="zh">截图来自团队演示视频。点图片可以放大。</span></p>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">Results</span><span class="zh">结果</span></div>
+      <ul class="list">
+        <li>✍️ <span><span class="en">The robot writes custom text consistently, from the generated CSV straight to the motors.</span><span class="zh">生成的 CSV 直接驱动实物，可以稳定写出自定义文字。</span></span></li>
+        <li>💪 <span><span class="en">Worst-case static torque 0.145 N·m against a 2.5 N·m motor limit (team analysis).</span><span class="zh">最不利工况静力矩 0.145 N·m，远低于电机 2.5 N·m 上限（团队分析）。</span></span></li>
+        <li>〰️ <span><span class="en">Faster writing adds vibration from the motor hub and shows up in the strokes.</span><span class="zh">写得越快，电机座振动越明显，笔画也会抖。</span></span></li>
+        <li>📏 <span><span class="en">Hand-cut rods and mismatched horn holes meant every motor needed its own zero calibration.</span><span class="zh">碳纤维杆手工切割、舵盘孔位不一致，每台电机都要单独标定零位。</span></span></li>
+      </ul>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">What I would improve</span><span class="zh">可以改进的地方</span></div>
+      <ul class="list">
+        <li>🔩 <span><span class="en">Tighter tolerances and machined parts instead of 3D-printed PLA for a stiffer structure.</span><span class="zh">提高加工精度，用机加工件代替 3D 打印 PLA，提升刚度。</span></span></li>
+        <li>🎯 <span><span class="en">Proper calibration with a laser tracker or optical CMM to correct part-to-part variation.</span><span class="zh">用激光跟踪仪或光学三坐标做标定，修正零件误差。</span></span></li>
+        <li>🌀 <span><span class="en">Speed control along the path instead of discrete position commands, so joints stop pausing at every point.</span><span class="zh">沿路径用速度控制代替离散位置指令，避免关节在每个点短暂停顿。</span></span></li>
+      </ul>
+    </div>
+
+    <div class="tile s2" data-href="https://github.com/PVT-LF/MAE-263A">
+      <div class="label"><span class="en">Code</span><span class="zh">代码</span></div>
+      <h2>💻 GitHub · MAE-263A</h2>
+      <p><span class="en">Kinematics, trajectory generation and simulation code for the team project.</span><span class="zh">团队项目的运动学、轨迹生成和仿真代码。</span></p>
+      <a class="more" href="https://github.com/PVT-LF/MAE-263A" target="_blank" rel="noopener" aria-label="GitHub repository">↗</a>
+    </div>
+    <div class="tile edu1 s2" data-href="../../ucla/">
+      <div class="label"><span class="en">Part of</span><span class="zh">所属</span></div>
+      <h2>🎓 <span class="en">UCLA · M.S. Mechanical Engineering</span><span class="zh">UCLA · 机械工程硕士</span></h2>
+      <a class="more" href="../../ucla/" aria-label="UCLA">→</a>
+    </div>
+  </div>
+  <footer><span class="en">© 2026 Junyi (Oscar) Kang</span><span class="zh">© 2026 康俊逸</span></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

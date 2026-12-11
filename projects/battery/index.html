@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Semi-solid-state battery aging · Oscar Kang</title>
-<meta name="description" content="Undergraduate thesis at Zhejiang University on aging of 12 Ah semi-solid-state batteries: test plan, methods and tools.">
+<meta name="description" content="Undergraduate thesis at Zhejiang University: cycle-aging experiments on 12 Ah semi-solid-state batteries, with capacity fade, impedance (HPPC, EIS) and heat generation.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔋</text></svg>">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,35 +26,169 @@
   <div class="bento">
 
     <div class="tile p2 s4 hero" data-noreveal style="view-transition-name:vt-battery">
-      <div class="label"><span class="en">Undergraduate thesis · ZJU · Oct 2025 – Jun 2026</span><span class="zh">本科毕业论文 · 浙江大学 · 2025.10–2026.06</span></div>
-      <h1><span class="en">Aging of Semi-Solid-State Batteries</span><span class="zh">半固态电池老化特性实验研究</span></h1>
-      <div><span class="badge"><span class="en">Advisor: Prof. Rui Huang</span><span class="zh">指导教师：黄瑞教授</span></span></div>
-      <div class="nums"><b><span data-count="12">12</span> Ah</b><b><span class="en"><span data-count="9">9</span> conditions</span><span class="zh"><span data-count="9">9</span> 组工况</span></b><b>HPPC</b><b>EIS</b></div>
+      <div class="label"><span class="en">Undergraduate thesis · ZJU College of Energy Engineering · Oct 2025 – Jun 2026</span><span class="zh">本科毕业论文 · 浙江大学能源工程学院 · 2025.10–2026.06</span></div>
+      <h1><span class="en">Aging of Semi-Solid-State Batteries</span><span class="zh">半固态电池老化特性试验研究</span></h1>
+      <div><span class="badge"><span class="en">Advisors: Prof. Rui Huang, Junxuan Chen</span><span class="zh">指导教师：黄瑞教授、陈俊玄老师</span></span> <span class="badge"><span class="en">Experiments, data analysis and writing done independently</span><span class="zh">实验、数据分析和论文独立完成</span></span></div>
+      <div class="nums"><b><span data-count="12">12</span> Ah</b><b><span class="en"><span data-count="9">9</span> cells</span><span class="zh"><span data-count="9">9</span> 块电芯</span></b><b><span class="en"><span data-count="400">400</span> cycles</span><span class="zh"><span data-count="400">400</span> 次循环</span></b><b>3 × 3 <span class="en">conditions</span><span class="zh">工况</span></b><b><span class="en">temp. rise</span><span class="zh">温升</span> &lt; <span data-count="1.5">1.5</span> ℃</b></div>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">Why this battery</span><span class="zh">为什么研究它</span></div>
+      <h2><span class="en">Almost solid, but not quite</span><span class="zh">几乎是固态，但还留了一点液体</span></h2>
+      <p><span class="en">A semi-solid-state cell keeps less than 10 wt% liquid electrolyte inside a solid electrolyte network. The little liquid wets the interfaces; the solid skeleton adds safety and suppresses dendrites, and it still fits existing production lines.</span><span class="zh">半固态电池在固态电解质骨架里只保留不到 10 wt% 的液态电解质。少量液体负责润湿界面，固态骨架提升安全性、抑制枝晶，而且能沿用现有的大部分产线。</span></p>
+      <p><span class="en">The cell studied here is a 12 Ah high-nickel / silicon-carbon pouch cell. When I started, there was almost no public data on how such cells age under different temperatures and C-rates, and their basic impedance and heat behaviour was still unclear, which holds back battery-management design.</span><span class="zh">研究对象是一款 12 Ah 高镍正极、硅碳负极的软包电池。开题时，这类电池在不同温度和倍率下怎么老化几乎没有公开数据，它的阻抗和放电产热特性也不清楚，这直接制约了电池管理系统（BMS）的开发。</span></p>
     </div>
     <div class="tile s2">
-      <div class="label"><span class="en">Test plan</span><span class="zh">测试方案</span></div>
-      <h2><span class="en">3 temperatures × 3 rate combinations</span><span class="zh">3 个温度 × 3 种倍率组合</span></h2>
-      <div class="matrix"><div class="h"></div><div class="h"><span class="en">Rate A</span><span class="zh">倍率 A</span></div><div class="h"><span class="en">Rate B</span><span class="zh">倍率 B</span></div><div class="h"><span class="en">Rate C</span><span class="zh">倍率 C</span></div><div class="h"><span class="en">Temp 1</span><span class="zh">温度 1</span></div><div class="c">✓</div><div class="c">✓</div><div class="c">✓</div><div class="h"><span class="en">Temp 2</span><span class="zh">温度 2</span></div><div class="c">✓</div><div class="c">✓</div><div class="c">✓</div><div class="h"><span class="en">Temp 3</span><span class="zh">温度 3</span></div><div class="c">✓</div><div class="c">✓</div><div class="c">✓</div></div>
-      <p class="meta" style="margin-top:10px"><span class="en">Exact temperatures and charge/discharge rates to be added.</span><span class="zh">具体温度和充放电倍率待补充。</span></p>
+      <div class="label"><span class="en">Three questions</span><span class="zh">三个研究问题</span></div>
+      <ol class="steps">
+        <li><span><b><span class="en">Capacity</span><span class="zh">容量</span></b><span class="en">How fast does capacity fade at 0, 25 and 45 ℃ and three charge/discharge rates?</span><span class="zh">在 0、25、45 ℃ 和三种充放电倍率下，容量衰减有多快、规律是什么？</span></span></li>
+        <li><span><b><span class="en">Impedance</span><span class="zh">阻抗</span></b><span class="en">Which resistance drives the change as the cell ages, and where should we measure it?</span><span class="zh">老化过程中是哪部分内阻在变化？应该在什么电压下测量？</span></span></li>
+        <li><span><b><span class="en">Heat</span><span class="zh">产热</span></b><span class="en">How does surface temperature behave during a standard discharge, and is it tied to the impedance?</span><span class="zh">标准放电时表面温度怎么变化？和阻抗有没有关系？</span></span></li>
+      </ol>
+      <figure class="fig"><img src="img/cells.jpg" alt="Three labelled semi-solid pouch cells" loading="lazy"><figcaption><span class="en">Some of the cells used, labelled #1–#3 for the 0 ℃ group.</span><span class="zh">研究中使用的部分电池，图中为 0 ℃ 组的 #1–#3。</span></figcaption></figure>
     </div>
+
+    <div class="tile s4" id="aging-lab">
+      <div class="label"><span class="en">Interactive · capacity fade</span><span class="zh">可交互 · 容量衰减</span></div>
+      <h2><span class="en">Age nine batteries yourself</span><span class="zh">自己“老化”这 9 块电池</span></h2>
+      <p class="meta"><span class="en">Drag the slider to run the cycles. Tap a cell in the 3 × 3 matrix to show or hide its curve. Data: fade at each reference test (0, 150, 250, 350, 400 cycles); between tests the line is straight.</span><span class="zh">拖动滑块推进循环次数；点矩阵里的电池可以显示或隐藏对应曲线。数据为每次参考性能测试（0、150、250、350、400 次循环）测得的容量衰退率，两次测试之间按直线连接。</span></p>
+      <div class="lab">
+        <div>
+          <div class="cellgrid" id="cellgrid"></div>
+          <div class="ctl" style="margin-top:12px"><button type="button" class="chip-btn" id="lab-all"><span class="en">Show all</span><span class="zh">全部显示</span></button><button type="button" class="chip-btn" id="lab-45"><span class="en">Only 45 ℃</span><span class="zh">只看 45 ℃</span></button></div>
+        </div>
+        <div>
+          <svg class="chart" id="fade-chart" viewBox="0 0 640 300" role="img" aria-label="Capacity fade versus cycle number for nine cells"></svg>
+          <div class="ctl"><button type="button" class="chip-btn" id="lab-play">▶ <span class="en">Play</span><span class="zh">播放</span></button><input type="range" id="cyc" min="0" max="400" step="5" value="400" aria-label="Cycle number"><output id="cyc-out"></output></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">What the curves say</span><span class="zh">曲线说明了什么</span></div>
+      <div class="flips">
+        <div class="flip" style="--c:var(--sky)" tabindex="0"><div class="in"><div class="face"><span class="big">0 ℃</span><b><span class="en">Tough in the cold</span><span class="zh">耐寒</span></b><span class="hint"><span class="en">Tap to flip</span><span class="zh">点一下翻面</span></span></div><div class="face back"><b>2.12 – 2.78 %</b><span><span class="en">after 400 cycles. No early “cliff” like liquid cells, which can lose 20% in 50 cycles at 0 ℃.</span><span class="zh">400 次循环后的衰退率。没有液态电池在 0 ℃ 下常见的“大跳水”（50 次循环就可能掉 20%）。</span></span></div></div></div>
+        <div class="flip" style="--c:var(--mint)" tabindex="0"><div class="in"><div class="face"><span class="big">25 ℃</span><b><span class="en">Barely moves</span><span class="zh">几乎不衰减</span></b><span class="hint"><span class="en">Tap to flip</span><span class="zh">点一下翻面</span></span></div><div class="face back"><b>1.83 – 1.99 %</b><span><span class="en">after 400 cycles. Rate hardly matters: the three groups differ by less than 0.2%.</span><span class="zh">400 次循环后的衰退率。倍率影响很小，三组相差不到 0.2%。</span></span></div></div></div>
+        <div class="flip" style="--c:var(--rose)" tabindex="0"><div class="in"><div class="face"><span class="big">45 ℃</span><b><span class="en">Speeds up</span><span class="zh">加速衰减</span></b><span class="hint"><span class="en">Tap to flip</span><span class="zh">点一下翻面</span></span></div><div class="face back"><b>9.58 – 18.31 %</b><span><span class="en">Fade turns steep after ~250 cycles. Likely cause: heat eats the small liquid reserve, interfaces dry out and lose contact.</span><span class="zh">约 250 次后明显变陡。推测是高温副反应消耗掉本就很少的液态电解质，界面干涸、接触失效。</span></span></div></div></div>
+      </div>
+      <p style="margin-top:12px"><span class="en">A surprise at 45 ℃: the fastest cycling (2C4D) faded least. It finished its cycles sooner and then rested at low charge while slower groups caught up, and side reactions are slower at low state of charge. The best rate depends on the temperature.</span><span class="zh">45 ℃ 有个反直觉的结果：倍率最高的 2C4D 反而衰减最少。它更快跑完循环，之后在低电量状态静置等其他组，而低 SOC 下副反应更慢。也就是说，不同温度下的最佳充放电倍率不同。</span></p>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Before the test · consistency check</span><span class="zh">正式实验前 · 一致性筛选</span></div>
+      <h2><span class="en">Pick 9 twins out of 18</span><span class="zh">从 18 块里挑 9 块“双胞胎”</span></h2>
+      <p><span class="en">All 18 cells were cycled at 25 ℃ first. The nine closest to the nominal 12 000 mAh (green) were kept, all within −0.11% to +0.71%, so later differences come from the test conditions, not the cells.</span><span class="zh">先在 25 ℃ 下给 18 块电池测一遍容量，保留最接近标称 12 000 mAh 的 9 块（绿色），偏差都在 −0.11% 到 +0.71% 之间，确保后面的差异来自实验条件而不是电池个体。</span></p>
+      <div class="bars" id="bars" aria-label="Initial capacity of 18 cells"></div>
+      <p class="meta" style="margin-top:8px"><span class="en">Hover a bar to see its capacity. Bars start at 11 900 mAh to make the spread visible.</span><span class="zh">鼠标移到柱子上可看容量。纵轴从 11 900 mAh 起，方便看出差异。</span></p>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">Test bench</span><span class="zh">实验台架</span></div>
+      <figure class="fig"><img src="img/bench.jpg" alt="Battery testers, incubators and a PC in the lab" loading="lazy"><figcaption><span class="en">Two battery testers, three incubators (0 / 25 / 45 ℃), an EIS analyser and a temperature logger, all run from one PC.</span><span class="zh">两台电池测试仪、三台恒温培养箱（0 / 25 / 45 ℃）、EIS 测试仪和温度采集仪，由一台上位机统一控制。</span></figcaption></figure>
+      <figure class="fig"><img src="img/bench-schematic.jpg" alt="Schematic of the test system" loading="lazy"><figcaption><span class="en">How the instruments connect to the nine cells.</span><span class="zh">测试系统结构示意：各仪器与 9 块电池的连接。</span></figcaption></figure>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Test loop</span><span class="zh">测试流程</span></div>
+      <h2><span class="en">Age, measure, repeat</span><span class="zh">老化、测量、再老化</span></h2>
+      <ol class="flow">
+        <li><span class="en">Capacity + temperature rise</span><span class="zh">容量与温升测试</span> <small>25 ℃ · 0.5C</small></li>
+        <li>HPPC <small><span class="en">10 s pulses → DC resistance</span><span class="zh">10 s 脉冲 → 直流内阻</span></small></li>
+        <li>EIS <small>0.1 Hz – 10 kHz · ZView</small></li>
+        <li class="loop">🔁 <span class="en">Cycle N times at 0 / 25 / 45 ℃ (CC-CV charge, CC discharge)</span><span class="zh">在 0 / 25 / 45 ℃ 循环 N 次（恒流恒压充电、恒流放电）</span></li>
+        <li class="q">SOH ≤ 80 % ?</li>
+        <li><small><span class="en">No → back to the tests. Yes, or 400 cycles reached → final HPPC + EIS and stop.</span><span class="zh">否 → 回到测试；是或已满 400 次 → 最后做一次 HPPC + EIS，结束。</span></small></li>
+      </ol>
+      <p class="meta" style="margin-top:10px"><span class="en">Reference tests at 150, 250, 350 and 400 cycles: sparse early, dense late, to catch the knee without disturbing the aging.</span><span class="zh">参考性能测试安排在第 150、250、350、400 次循环：前疏后密，既少打扰老化过程，又能抓住后期的拐点。</span></p>
+      <figure class="fig"><img src="img/thermocouple.jpg" alt="Pouch cells in an incubator with thermocouples taped to their centre" loading="lazy"><figcaption><span class="en">T-type thermocouples taped crosswise at the centre of each cell.</span><span class="zh">T 型热电偶用绝缘胶带十字交叉贴在电池正面中心。</span></figcaption></figure>
+    </div>
+
+    <div class="tile s4">
+      <div class="label"><span class="en">Interactive · where to measure impedance</span><span class="zh">可交互 · 在哪个电压下测阻抗</span></div>
+      <h2><span class="en">Slide the cell voltage</span><span class="zh">拖动电池电压看看</span></h2>
+      <div class="vbar" id="vbar"><div class="z1" style="flex:0.55"><span class="en">diffusion surge</span><span class="zh">扩散电阻激增</span></div><div class="z2" style="flex:0.4"><span class="en">best window</span><span class="zh">最佳观测窗口</span></div><div class="z3" style="flex:0.5"><span class="en">aging hidden</span><span class="zh">老化差异被掩盖</span></div><span class="vknob" id="vknob"></span></div>
+      <div class="ctl"><span>2.75 V</span><input type="range" id="volt" min="2.75" max="4.2" step="0.01" value="3.5" aria-label="Cell voltage"><span>4.2 V</span><output id="volt-out"></output></div>
+      <div class="vread" id="vread"></div>
+      <p class="meta" style="margin-top:10px"><span class="en">Zone limits from the thesis: E<sub>L</sub> = 3.3 V (generalised diffusion threshold) and 3.7 V (where curves of differently aged cells stop overlapping). All EIS tests were run after releasing 6 Ah, at 3.65–3.75 V.</span><span class="zh">分区来自论文：E<sub>L</sub> = 3.3 V（广义扩散临界电压），3.7 V 以下不同老化工况的曲线开始分层。所有 EIS 测试都在放出 6 Ah 后进行，此时电压在 3.65–3.75 V。</span></p>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">Equivalent circuit</span><span class="zh">等效电路</span></div>
+      <h2><span class="en">Tap a part of the model</span><span class="zh">点电路元件看含义</span></h2>
+      <svg class="ecm" id="ecm" viewBox="0 0 520 170" role="img" aria-label="Second-order RC equivalent circuit">
+        <line x1="10" y1="60" x2="60" y2="60"/>
+        <g class="part" data-k="r0"><rect x="60" y="45" width="70" height="30" rx="4"/><text x="95" y="65" text-anchor="middle">R0</text></g>
+        <line x1="130" y1="60" x2="170" y2="60"/><line x1="170" y1="20" x2="170" y2="110"/><line x1="170" y1="20" x2="200" y2="20"/><line x1="170" y1="110" x2="200" y2="110"/>
+        <g class="part" data-k="r1"><rect x="200" y="5" width="70" height="30" rx="4"/><text x="235" y="25" text-anchor="middle">R1</text></g>
+        <g class="part" data-k="cpe"><rect x="200" y="95" width="70" height="30" rx="4"/><text x="235" y="115" text-anchor="middle">CPE1</text></g>
+        <line x1="270" y1="20" x2="300" y2="20"/><line x1="270" y1="110" x2="300" y2="110"/><line x1="300" y1="20" x2="300" y2="110"/><line x1="300" y1="60" x2="340" y2="60"/>
+        <g class="part" data-k="r2"><rect x="340" y="45" width="70" height="30" rx="4"/><text x="375" y="65" text-anchor="middle">R2</text></g>
+        <line x1="410" y1="60" x2="510" y2="60"/>
+        <text x="10" y="160"><span class="en">tap R0, R1, CPE1 or R2</span><span class="zh">点 R0、R1、CPE1 或 R2</span></text>
+      </svg>
+      <div class="vread" id="ecm-read"></div>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Impedance results · cells #7 and #8 (45 ℃)</span><span class="zh">阻抗结果 · 45 ℃ 组 #7、#8</span></div>
+      <ul class="list">
+        <li>🧱 <span><span class="en">Ohmic resistance R0 stays tiny, 0.73–0.95 mΩ; for the most-aged cell (#8, 18.31% fade) it rose only 8.23%.</span><span class="zh">欧姆内阻 R0 很小，一直在 0.73–0.95 mΩ；老化最深的 #8（衰退 18.31%）也只上升了 8.23%。</span></span></li>
+        <li>🔀 <span><span class="en">Above E<sub>L</sub>, the change in resistance is driven by the interface term R1, mainly charge transfer.</span><span class="zh">电压高于 E<sub>L</sub> 时，内阻变化由界面综合电阻 R1 主导，其中主要是电荷转移电阻。</span></span></li>
+        <li>📉 <span><span class="en">DC resistance from HPPC rose only 2.41% (#7) and 3.02% (#8) from new to late life, far below the ~50% typical of liquid cells. Good for the cell, but it means resistance alone is a weak health signal for a BMS.</span><span class="zh">HPPC 直流内阻从新电池到寿命中后期只上升 2.41%（#7）和 3.02%（#8），远低于液态电池常见的约 50%。对电池是好事，但也说明单靠内阻很难给 BMS 估算健康状态。</span></span></li>
+      </ul>
+      <div class="gallery" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <figure class="wide"><img src="img/eis-7.jpg" alt="Nyquist plots of cell 7 over 400 cycles" loading="lazy" style="aspect-ratio:4/3;object-fit:contain;background:#fff"><figcaption><span class="en">EIS of #7 over 400 cycles</span><span class="zh">#7 电池 400 次循环中的阻抗谱</span></figcaption></figure>
+        <figure><img src="img/r1-voltage.jpg" alt="R1 versus test-point voltage for cells 7, 8 and 9" loading="lazy" style="aspect-ratio:4/3;object-fit:contain;background:#fff"><figcaption><span class="en">R1 vs test voltage: curves split below 3.70 V</span><span class="zh">R1 随测试电压变化：3.70 V 以下开始分层</span></figcaption></figure>
+        <figure><img src="img/dcir.jpg" alt="DC internal resistance versus cycle number for cells 7 and 8" loading="lazy" style="aspect-ratio:4/3;object-fit:contain;background:#fff"><figcaption><span class="en">DC resistance: non-monotonic early on</span><span class="zh">直流内阻：老化初期非单调波动</span></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tile s4">
+      <div class="label"><span class="en">Interactive · heat and resistance</span><span class="zh">可交互 · 产热与阻抗</span></div>
+      <h2><span class="en">Two curves, one V shape</span><span class="zh">两条曲线，同一个“对勾”</span></h2>
+      <p><span class="en">For cell #8, the plateau temperature rise ΔT<sub>pt</sub> during a 0.5C discharge and the combined resistance R* = R0 + R1 both dip first and then climb, with their minimum at almost the same point. Hover or tap the points.</span><span class="zh">#8 电池在 0.5C 标准放电中的平台温差 ΔT<sub>pt</sub>，和综合微观电阻 R* = R0 + R1，都是先降后升，最低点几乎在同一处。把鼠标移到点上或点一下查看数值。</span></p>
+      <svg class="chart" id="v-chart" viewBox="0 0 640 260" role="img" aria-label="Combined resistance and plateau temperature rise versus capacity fade for cell 8"></svg>
+      <div class="legend"><span><i style="background:#7048e8"></i>R* (mΩ)</span><span><i style="background:#f08c00"></i>ΔT<sub>pt</sub> (℃)</span></div>
+      <div class="vread" id="v-read"><span class="en">Pick a point on the chart.</span><span class="zh">在图上选一个点。</span></div>
+    </div>
+
+    <div class="tile s2">
+      <div class="label"><span class="en">Discharge temperature · #8</span><span class="zh">放电温升 · #8</span></div>
+      <figure class="fig"><img src="img/temp-8.jpg" alt="Surface temperature during standard discharge for cell 8 at five aging stages" loading="lazy"><figcaption><span class="en">Five aging stages of #8. Dashed lines mark each plateau temperature T<sub>pt</sub>.</span><span class="zh">#8 电池五个老化阶段的放电温度，虚线是各自的平台温度 T<sub>pt</sub>。</span></figcaption></figure>
+      <ol class="steps">
+        <li><span><b><span class="en">Flat, even dips</span><span class="zh">先平稳，甚至略降</span></b><span class="en">Charge-transfer resistance falls as voltage drops early in discharge.</span><span class="zh">放电前期电荷转移电阻随电压下降而减小。</span></span></li>
+        <li><span><b><span class="en">Rises to a plateau T<sub>pt</sub></span><span class="zh">升到平台温度 T<sub>pt</sub></span></b><span class="en">Heat is set by R*; diffusion is still easy.</span><span class="zh">此时产热由 R* 决定，扩散还很顺畅。</span></span></li>
+        <li><span><b><span class="en">Jumps near the end</span><span class="zh">末段跳升</span></b><span class="en">Below about 3.3 V diffusion resistance surges. The plateau ended at 3.291 V on average across all ages, so E<sub>L</sub> = 3.3 V.</span><span class="zh">电压跌破约 3.3 V 后扩散电阻激增。各老化阶段平台结束电压平均为 3.291 V，据此定出 E<sub>L</sub> = 3.3 V。</span></span></li>
+      </ol>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Why it matters</span><span class="zh">工程意义</span></div>
+      <h2><span class="en">Read resistance from heat</span><span class="zh">以热测阻、以热估寿</span></h2>
+      <ul class="list">
+        <li>🌡️ <span><span class="en">Even at end of life, every cell stayed under 1.5 ℃ of temperature rise in a standard discharge; liquid cells often rise several to over ten degrees.</span><span class="zh">即使到寿命末期，所有电池在标准放电中的温升都不到 1.5 ℃；液态电池常见几度到十几度。</span></span></li>
+        <li>💡 <span><span class="en">Measuring impedance on a car needs costly AC injection. A BMS already has temperature sensors, so ΔT<sub>pt</sub> could serve as a cheap health indicator once mapped with current, SOC and ambient temperature.</span><span class="zh">在车上测交流阻抗需要昂贵的激励硬件。BMS 本来就有温度传感器，把 ΔT<sub>pt</sub> 结合电流、SOC 和环境温度建立映射后，就能当作低成本的健康因子。</span></span></li>
+        <li>🚨 <span><span class="en">Below E<sub>L</sub> a pack can form local hot spots under high power. A BMS could warn based on voltage approaching E<sub>L</sub> instead of a fixed temperature limit.</span><span class="zh">电压低于 E<sub>L</sub> 时大功率输出容易形成局部热点。BMS 可以在电压逼近 E<sub>L</sub> 时提前干预，而不是只看固定的温度阈值。</span></span></li>
+        <li>🔋 <span><span class="en">Match rate to climate: use fast-charge self-heating in the cold; keep cycling short and charge low in the heat.</span><span class="zh">倍率要和温度匹配：寒冷时可利用快充自加热；高温下缩短工作时间、保持较低电量。</span></span></li>
+      </ul>
+    </div>
+
     <div class="tile s2">
       <div class="label"><span class="en">What I did</span><span class="zh">我做了什么</span></div>
       <ol class="steps">
-        <li><span><b><span class="en">Designed the cycling plan</span><span class="zh">设计循环工况</span></b><span class="en">Nine aging conditions across temperature and rate.</span><span class="zh">覆盖温度与倍率的 9 组老化工况。</span></span></li>
-        <li><span><b><span class="en">Tracked capacity and heat</span><span class="zh">跟踪容量与温升</span></b><span class="en">Capacity and discharge temperature-rise tests.</span><span class="zh">容量测试和放电温升测试。</span></span></li>
-        <li><span><b>HPPC → <span class="en">DC resistance</span><span class="zh">直流内阻</span></b><span class="en">Computed DC resistance from pulse tests.</span><span class="zh">依据 HPPC 脉冲计算直流内阻。</span></span></li>
-        <li><span><b>EIS → ZView</b><span class="en">Fitted impedance spectra to an equivalent circuit.</span><span class="zh">用 ZView 拟合等效电路。</span></span></li>
-        <li><span><b>Origin</b><span class="en">Analyzed capacity fade, impedance and temperature trends.</span><span class="zh">分析容量衰减、阻抗变化和温升趋势。</span></span></li>
+        <li><span><b><span class="en">Built the bench and test plan</span><span class="zh">搭台架、定方案</span></b><span class="en">3 × 3 matrix of temperature and rate, limited by cell specs and the 50 A tester.</span><span class="zh">依据电芯规格和 50 A 测试仪量程设计 3 × 3 温度 × 倍率矩阵。</span></span></li>
+        <li><span><b><span class="en">Ran 400 cycles of tests</span><span class="zh">跑完 400 次循环和全部测试</span></b><span class="en">Capacity, temperature rise, HPPC and EIS at every reference point, many of them late at night.</span><span class="zh">每个节点做容量、温升、HPPC 和 EIS 测试，不少是深夜在实验室完成的。</span></span></li>
+        <li><span><b><span class="en">Analysed the data</span><span class="zh">分析数据</span></b><span class="en">ZView fits of the equivalent circuit (error under 5%), DC resistance from HPPC, trends in Origin.</span><span class="zh">用 ZView 拟合等效电路（误差小于 5%），由 HPPC 计算直流内阻，在 Origin 中分析趋势。</span></span></li>
+        <li><span><b><span class="en">Proposed E<sub>L</sub> and ΔT<sub>pt</sub></span><span class="zh">提出 E<sub>L</sub> 与 ΔT<sub>pt</sub></span></b><span class="en">Two simple parameters linking impedance and heat for battery management.</span><span class="zh">两个把阻抗和产热联系起来、可用于电池管理的参数。</span></span></li>
       </ol>
     </div>
-    <div class="tile s2" style="padding:0;border:0;box-shadow:none;background:none">
-      <div class="pending"><div class="ico">🚧</div><strong><span class="en">Result curves</span><span class="zh">结果曲线</span></strong>
-      <p><span class="en">Capacity fade and impedance plots will go here.</span><span class="zh">这里之后会放容量衰减和阻抗变化曲线。</span></p></div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Limits and next steps</span><span class="zh">不足与展望</span></div>
+      <ul class="list">
+        <li>⏳ <span><span class="en">The 0 ℃ and 25 ℃ groups did not reach end of life within the project, so their aging mechanisms are not fully covered.</span><span class="zh">0 ℃ 和 25 ℃ 组没能在课题周期内跑到寿命终点，低温和常温的衰减机理数据还不够。</span></span></li>
+        <li>📆 <span><span class="en">Calendar aging was not separated from cycle aging.</span><span class="zh">没有把日历老化和循环老化分开。</span></span></li>
+        <li>🔬 <span><span class="en">Splitting R1 into film and charge-transfer parts needs DRT analysis or post-mortem SEM / XRD.</span><span class="zh">要把 R1 拆成膜电阻和电荷转移电阻，需要 DRT 分析或 SEM、XRD 等拆解分析。</span></span></li>
+        <li>📈 <span><span class="en">Temperature was logged once a minute; swollen 45 ℃ cells loosened the thermocouple contact. Faster logging and thermal paste would help.</span><span class="zh">温度每分钟只采一次；45 ℃ 组电池外皮鼓起，热电偶贴合变差。以后应提高采样频率、涂导热介质。</span></span></li>
+        <li>🚗 <span><span class="en">E<sub>L</sub> and ΔT<sub>pt</sub> still need to be turned into on-board algorithms and validated in a real BMS.</span><span class="zh">E<sub>L</sub> 和 ΔT<sub>pt</sub> 还需要变成在线算法，在实车 BMS 上验证。</span></span></li>
+      </ul>
     </div>
-    <div class="tile s2" style="padding:0;border:0;box-shadow:none;background:none">
-      <div class="pending"><div class="ico">🚧</div><strong><span class="en">Lab photos</span><span class="zh">实验照片</span></strong>
-      <p><span class="en">Photos of the test bench will go here.</span><span class="zh">这里之后会放测试台架的照片。</span></p></div>
-    </div>
+
     <div class="tile edu2 s4" data-href="../../zju/">
       <div class="label"><span class="en">Part of</span><span class="zh">所属</span></div>
       <h2>🎓 <span class="en">Zhejiang University · B.Eng. thesis</span><span class="zh">浙江大学 · 本科毕业论文</span></h2>
@@ -64,5 +198,6 @@
   <footer><span class="en">© 2026 Junyi (Oscar) Kang</span><span class="zh">© 2026 康俊逸</span></footer>
 </div>
 <script src="../../assets/site.js"></script>
+<script src="thesis.js"></script>
 </body>
 </html>

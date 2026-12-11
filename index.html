@@ -97,39 +97,61 @@
     <!-- Projects -->
     <div class="section-head"><h2><span class="en">Projects &amp; Research</span><span class="zh">项目与研究经历</span></h2></div>
 
-    <div class="tile proj p1 s2">
-      <div class="emoji">🦿</div>
-      <div class="label">UCLA MAE C294B · <span class="en">Fall 2026</span><span class="zh">2026 秋</span></div>
-      <h2><span class="en">Horizontal-Platform Mechanism Design</span><span class="zh">水平平台多连杆机构设计</span></h2>
-      <span class="badge"><span class="en">Team project · In progress</span><span class="zh">团队项目 · 进行中</span></span>
-      <div class="nums"><b>≥ <span data-count="850">850</span> mm</b><b>&lt; <span data-count="4">4</span> mm</b><b>&lt; <span data-count="1">1</span>°</b></div>
+    <div class="tile proj p6 s2" data-href="projects/delta-robot/" style="view-transition-name:vt-delta">
+      <div class="emoji">✍️</div>
+      <div class="label">UCLA MAE C263A · <span class="en">Sep – Dec 2026</span><span class="zh">2026.09–2026.12</span></div>
+      <h2><span class="en">Delta Parallel Robot for Drawing</span><span class="zh">绘图用 Delta 并联机器人设计与控制</span></h2>
+      <span class="badge"><span class="en">6-person team · Kinematics, trajectory code, MATLAB simulation · Completed</span><span class="zh">6 人团队 · 负责运动学推导、轨迹生成代码、MATLAB 仿真可视化 · 已完成</span></span>
+      <div class="nums"><b><span data-count="4">4</span> DOF</b><b>± <span data-count="85">85</span>°</b><b>CSV → <span class="en">4 motors</span><span class="zh">4 台电机</span></b></div>
       <ul class="en">
-        <li>Designing a planar multi-link mechanism for ≥850 mm horizontal tabletop travel with &lt;4 mm vertical displacement and &lt;1° angular deviation.</li>
-        <li>Independently built MATLAB kinematic models to screen candidate geometries, find the feasible input-link rotation range, and verify joint trajectories and tabletop pose over the full cycle.</li>
-        <li>Creating a parametric SolidWorks model within an 850 mm × 1050 mm footprint, and computing input torque and motor requirements under sinusoidal motion.</li>
+        <li>Derived forward and inverse kinematics of the closed-chain parallel mechanism: loop-closure constraints of all three legs for the forward solution, tangent half-angle substitution for motor angles, and the outward-elbow branch chosen from the ±85° joint limits.</li>
+        <li>Wrote the MATLAB trajectory generator: custom text (single-stroke or hollow) becomes a writing path with acceleration, curve slow-down and motor limits, exported through inverse kinematics as a timestamped 4-motor CSV that drives the robot; built the simulation that renders MP4 previews.</li>
+        <li>Helped assemble and test the 4-DOF modified Delta robot (3D-printed PLA and carbon-fiber rods), calibrated each motor's zero, and analyzed how vibration and tolerances affect writing accuracy.</li>
       </ul>
       <ul class="zh">
-        <li>设计并分析平面多连杆机构，目标水平行程不少于 850 mm，垂向位移控制在 4 mm 以内，角度偏差控制在 1° 以内。</li>
-        <li>独立完成 MATLAB 运动学分析，筛选候选机构尺寸，确定输入杆可行转角，并验证完整运动周期内的关节轨迹与平台位姿。</li>
-        <li>在 850 mm × 1050 mm 空间约束下建立参数化 SolidWorks 模型，并结合正弦运动计算输入扭矩与电机需求。</li>
+        <li>负责推导闭链并联机构的正、逆运动学：正解联立三条支链的环路闭合约束求末端位置，逆解采用半角正切代换求电机转角，并依据 ±85° 关节限位选取外肘构型解。</li>
+        <li>负责编写 MATLAB 轨迹生成代码：将自定义文字（单笔画或空心字）转换为书写路径，规划时考虑加减速与曲线降速并满足电机限制，经逆解输出含时间戳的 4 电机角度 CSV 直接驱动实物；开发仿真可视化，生成 MP4 动画预览。</li>
+        <li>协助 4 自由度改进型 Delta 机器人（3D 打印 PLA 件与碳纤维杆结构）的组装与书写试验，参与逐台电机零位标定，分析振动与制造公差对书写精度的影响。</li>
       </ul>
+      <a class="more" href="projects/delta-robot/" aria-label="Delta robot project details">→</a>
+    </div>
+
+    <div class="tile proj p1 s2" data-href="projects/platform-linkage/" style="view-transition-name:vt-platform">
+      <div class="emoji">📐</div>
+      <div class="label">UCLA MAE C294B · <span class="en">Sep – Dec 2026</span><span class="zh">2026.09–2026.12</span></div>
+      <h2><span class="en">Horizontal-Platform Multi-Link Mechanism</span><span class="zh">水平平台多连杆机构设计</span></h2>
+      <span class="badge"><span class="en">7-person team · Team lead · Completed</span><span class="zh">7 人团队 · 队长 · 已完成</span></span>
+      <div class="nums"><b><span data-count="854.5">854.5</span> mm</b><b><span data-count="3.61">3.61</span> mm</b><b>≈ 0°</b></div>
+      <ul class="en">
+        <li>Team lead: set up the technical framework, split the project into 7 tasks, assigned them and set stage deadlines so the final report went in on time.</li>
+        <li>Led mechanism synthesis: a Chebyshev straight-line four-bar (4:5:2:5) plus a half-size parallel loop (R₆ = ½R₁, R₅ = −½R₂) derived by vector-loop analysis keeps the tabletop in pure translation; sized every link, built the SolidWorks model and part drawings; folds to 844 × 1043 mm inside the 850 × 1050 mm envelope.</li>
+        <li>Wrote a MATLAB size-search program (Newton–Raphson on both vector loops, 0.1° steps) to find the smallest design meeting the limits. Final design: 854.5 mm stroke, 3.61 mm vertical change, ≈0° tilt.</li>
+      </ul>
+      <ul class="zh">
+        <li>担任队长：搭建项目整体技术框架，将任务拆分为 7 个子任务并分配给组员，制定各阶段截止日期，推动团队按期提交最终报告。</li>
+        <li>负责机构综合：以切比雪夫直线机构（4:5:2:5）为主四杆，通过矢量环分析导出半尺寸平行环条件（R₆ = ½R₁、R₅ = −½R₂），使台面全行程纯平移；确定全部连杆尺寸，完成 SolidWorks 建模与零件工程图，整机收拢 844 × 1043 mm，满足 850 × 1050 mm 约束。</li>
+        <li>编写 MATLAB 尺寸搜索程序（Newton–Raphson 迭代两个矢量环，0.1° 步长）找出满足要求的最小尺寸。最终实现水平行程 854.5 mm、竖向波动 3.61 mm、台面转角 ≈0°。</li>
+      </ul>
+      <a class="more" href="projects/platform-linkage/" aria-label="Platform mechanism project details">→</a>
     </div>
 
     <div class="tile proj p2 s2" data-href="projects/battery/" style="view-transition-name:vt-battery">
       <div class="emoji">🔋</div>
       <div class="label"><span class="en">Undergraduate thesis · ZJU · Oct 2025 – Jun 2026</span><span class="zh">本科毕业论文 · 浙江大学 · 2025.10–2026.06</span></div>
-      <h2><span class="en">Aging of Semi-Solid-State Batteries</span><span class="zh">半固态电池老化特性实验研究</span></h2>
-      <span class="badge"><span class="en">Advisor: Prof. Rui Huang</span><span class="zh">指导教师：黄瑞教授</span></span>
-      <div class="nums"><b><span data-count="12">12</span> Ah</b><b><span class="en"><span data-count="9">9</span> conditions</span><span class="zh"><span data-count="9">9</span> 组工况</span></b><b>HPPC</b><b>EIS</b></div>
+      <h2><span class="en">Aging of Semi-Solid-State Batteries</span><span class="zh">半固态电池老化特性试验研究</span></h2>
+      <span class="badge"><span class="en">Advisors: Prof. Rui Huang, Junxuan Chen</span><span class="zh">指导教师：黄瑞教授、陈俊玄老师</span></span>
+      <div class="nums"><b><span data-count="12">12</span> Ah</b><b><span class="en"><span data-count="9">9</span> conditions</span><span class="zh"><span data-count="9">9</span> 组工况</span></b><b><span class="en"><span data-count="400">400</span> cycles</span><span class="zh"><span data-count="400">400</span> 次循环</span></b><b>E<sub>L</sub> = 3.3 V</b></div>
       <ul class="en">
         <li>Designed and ran a nine-condition cycling plan across three temperatures and three charge/discharge-rate combinations.</li>
         <li>Independently ran capacity, discharge temperature-rise, HPPC, and EIS tests to track aging.</li>
         <li>Fitted EIS data to an equivalent circuit in ZView, computed DC resistance from HPPC, and analyzed fade and temperature trends in Origin.</li>
+        <li>Found the cells tough at 0 ℃ and stable at 25 ℃ (&lt; 3% fade after 400 cycles) but fast-aging at 45 ℃ (9.6–18.3%), and linked plateau temperature rise to impedance as a low-cost health indicator.</li>
       </ul>
       <ul class="zh">
         <li>设计并执行 9 组循环老化工况，覆盖 3 个温度与 3 种充放电倍率组合。</li>
         <li>独立完成容量、放电温升、HPPC 和 EIS 测试，跟踪电池老化过程。</li>
         <li>使用 ZView 拟合 EIS 等效电路，依据 HPPC 计算直流内阻，用 Origin 分析容量衰减、阻抗变化和温升趋势。</li>
+        <li>发现电池耐低温、常温稳定（400 次循环衰退 &lt; 3%），但 45 ℃ 下衰减快（9.6–18.3%）；建立平台温升与阻抗的联系，可作为低成本健康因子。</li>
       </ul>
       <a class="more" href="projects/battery/" aria-label="Battery aging project details">→</a>
     </div>
@@ -168,7 +190,7 @@
       </ul>
     </div>
 
-    <div class="tile proj p5 s4">
+    <div class="tile proj p5 s2">
       <div class="emoji">♻️</div>
       <div class="label"><span class="en">Remote research · Carnegie Mellon University · Jun – Aug 2025</span><span class="zh">远程研究 · 卡内基梅隆大学 · 2025.06–2025.08</span></div>
       <h2><span class="en">Automotive Energy Recovery Systems</span><span class="zh">汽车能量回收系统研究</span></h2>
@@ -202,6 +224,7 @@
     <div class="tile skills s2">
       <div class="label"><span class="en">Skills</span><span class="zh">专业技能</span></div>
       <div class="skill-row"><h3><span class="en">Programming</span><span class="zh">编程与工具</span></h3><p>Python, LabVIEW</p></div>
+      <div class="skill-row"><h3><span class="en">AI tools</span><span class="zh">AI 工具</span></h3><p><span class="en">Proficient with ChatGPT and Claude</span><span class="zh">熟练运用 ChatGPT、Claude</span></p></div>
       <div class="skill-row"><h3><span class="en">Testing &amp; analysis</span><span class="zh">实验与分析</span></h3><p><span class="en">Battery cycling, thermal-chamber testing, HPPC, EIS, DC resistance calculation, vehicle dynamics simulation</span><span class="zh">电池循环测试、恒温测试、HPPC、EIS、直流内阻计算、车辆动力学仿真</span></p></div>
       <div class="skill-row"><h3><span class="en">Learning now</span><span class="zh">学习中</span></h3><p>ANSYS Mechanical</p></div>
       <div class="skill-row"><h3><span class="en">Languages</span><span class="zh">语言</span></h3><p><span class="en">Chinese (native), English</span><span class="zh">中文（母语）、英语</span></p></div>
