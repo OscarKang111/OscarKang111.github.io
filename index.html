@@ -1,262 +1,328 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hearts2Hearts 唱片架</title>
-<meta name="claude:search" content="A fan-made Hearts2Hearts discography shown as a 3D record shelf. Albums stand on a curved shelf; choose one with the arrows or the release timeline, click the cover to slide the vinyl out, and open it to see the full tracklist. Pastel covers are drawn in code, like browsing a small record shop.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Junyi (Oscar) Kang - MS Mechanical Engineering student at UCLA. Interested in robotics and precision machinery, semiconductor equipment, product testing and reliability, and advanced manufacturing.">
+<meta property="og:title" content="Junyi (Oscar) Kang">
+<meta property="og:description" content="MS Mechanical Engineering @ UCLA · B.Eng. Vehicle Engineering @ Zhejiang University">
+<meta property="og:image" content="photo.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>">
+<title>Junyi Kang</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: bright, sweet, a little giddy, like a fan's record corner
-   IDEA: a record-shop shelf where each release is a sleeve you pull a disc from
-   PICTURE: a curved 3D shelf of sleeves, the chosen one facing out with its vinyl sliding free
-   COLOUR and TYPE: white ground, ink plum, heart pink accent; each sleeve brings its own colours; Outfit + system CJK
-   LAYOUT: slim header, shelf as the first screen, now-playing caption, release timeline at the foot */
-:root{color-scheme:light dark;--bg:light-dark(#fff8fa,#17121d);--ink:light-dark(#2a1b33,#f7eef5);--mute:light-dark(#8a7690,#a897ad);--line:light-dark(#efdde6,#35283d);--acc:#ff4f8b;--card:light-dark(#fff,#211a28);--W:300px;--T:44px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(4vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
-.brand svg{width:30px;height:26px}
-.note{font-size:13px;color:var(--mute)}
-main{flex:1;display:flex;flex-direction:column;justify-content:center}
-.stage{position:relative;height:calc(var(--W) + 110px);perspective:1500px;perspective-origin:50% 22%;overflow:hidden;touch-action:pan-y;user-select:none}
-.floor{position:absolute;left:50%;top:calc(var(--W) + 40px);width:1800px;margin-left:-900px;height:520px;transform-origin:50% 0;transform:rotateX(90deg);background:radial-gradient(ellipse 50% 60% at 50% 0,light-dark(#f3dce6,#2c2133),transparent 72%)}
-.lip{position:absolute;left:0;right:0;top:calc(var(--W) + 40px);height:12px;background:linear-gradient(light-dark(#f4e2ea,#30243a),light-dark(#e6c7d5,#241b2c));box-shadow:0 10px 24px light-dark(#e9c6d655,#0008)}
-.rec{position:absolute;left:50%;top:40px;width:var(--W);height:var(--W);margin-left:calc(var(--W)/-2);transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
-.f{position:absolute;backface-visibility:hidden;overflow:hidden}
-.front,.back{inset:0}
-.front{transform:translateZ(calc(var(--T)/2));box-shadow:inset 0 0 0 1px #0001}
-.back{transform:rotateY(180deg) translateZ(calc(var(--T)/2))}
-.side{width:var(--T);height:var(--W);left:calc((var(--W) - var(--T))/2);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0;filter:brightness(.93)}
-.sl{transform:rotateY(-90deg) translateZ(calc(var(--W)/2))}
-.sr{transform:rotateY(90deg) translateZ(calc(var(--W)/2))}
-.top{width:var(--W);height:var(--T);top:calc((var(--W) - var(--T))/2);transform:rotateX(90deg) translateZ(calc(var(--W)/2));filter:brightness(1.08)}
-.side b{writing-mode:vertical-rl;font-size:calc(var(--T)*.36);font-weight:800;white-space:nowrap;letter-spacing:.02em}
-.side i{writing-mode:vertical-rl;font-style:normal;font-size:11px;opacity:.75}
-.side s{width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.9;flex:none}
-.art{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ct{position:absolute;inset:0;padding:7% 8%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
-.ct small{font-size:calc(var(--W)*.04);font-weight:600;opacity:.85}
-.ct strong{display:block;font-size:calc(var(--W)*.1);line-height:1.02;font-weight:800;letter-spacing:-.01em}
-.ct span{font-size:calc(var(--W)*.035);opacity:.8;display:flex;justify-content:space-between}
-.disc{position:absolute;top:4%;left:4%;width:92%;height:92%;border-radius:50%;transform:translateZ(calc(var(--T)/2 - 4px));transition:transform .9s cubic-bezier(.3,.7,.2,1);background:radial-gradient(circle,transparent 0 31%,#0000 31%),repeating-radial-gradient(circle,#1b1620 0 1.2px,#2a2430 1.2px 2.4px);box-shadow:0 6px 20px #0005}
-.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#fff0 0 20%,#fff2 25%,#fff0 32% 70%,#fff1 75%,#fff0 82%)}
-.disc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--lab) radial-gradient(circle,var(--bg) 0 5%,transparent 5.5%);box-shadow:inset 0 0 0 3px #fff6}
-.rec.on .front{cursor:pointer}
-.rec.out .disc{transform:translateZ(calc(var(--T)/2 - 4px)) translateX(58%) rotate(200deg)}
-.rec:not(.on){cursor:pointer}
-.caption{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:12px;max-width:640px;width:100%;margin:6px auto 0;padding:0 16px;text-align:center}
-.caption h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.1;font-weight:800}
-.caption p{margin:2px 0 0;color:var(--mute);font-size:15px}
-.caption .k{color:var(--acc);font-weight:600;font-size:14px;margin:0 0 2px}
-.nav{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;display:grid;place-items:center;transition:background .2s,color .2s}
-.nav:hover{background:var(--ink);color:var(--bg)}
-.hint{margin:10px 0 0;font-size:13px;color:var(--mute)}
-.open{margin-top:12px;border:0;background:var(--acc);color:#fff;border-radius:999px;padding:11px 22px;font-weight:600;min-height:44px}
-.tl{position:relative;margin:22px max(4vw,16px) 8px;height:74px}
-.ticks{position:absolute;left:0;right:0;top:14px;height:26px;border-bottom:1px solid var(--line)}
-.ticks i{position:absolute;bottom:0;width:1px;background:var(--line)}
-.tl .yr{position:absolute;top:46px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
-.pin{position:absolute;top:0;width:28px;height:44px;margin-left:-14px;border:0;background:none;padding:0}
-.pin::before{content:"";position:absolute;left:13px;top:12px;width:2px;height:28px;background:var(--ink);opacity:.35;transition:opacity .2s}
-.pin::after{content:"";position:absolute;left:7px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line);transition:transform .25s}
-.pin.on::after{transform:scale(1.35);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
-.pin.on::before{opacity:1;background:var(--acc)}
-footer{padding:14px max(4vw,16px) 22px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-/* detail */
-.det{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;display:none;opacity:0;transition:opacity .45s}
-.det.show{display:block}.det.vis{opacity:1}
-.det::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60% 70% at 78% 45%,var(--tint),transparent 70%);opacity:.35;pointer-events:none}
-.dgrid{position:relative;max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center;min-height:100vh}
-.back-btn{grid-column:1/-1;justify-self:start;align-self:start;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:44px}
-.dtx .k{color:var(--acc);font-weight:600;margin:0}
-.dtx .ar{margin:14px 0 0;font-size:17px;font-weight:600}
-.dtx h1{margin:0 0 6px;font-size:clamp(40px,6vw,80px);line-height:1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-.dtx .meta{color:var(--mute);margin:0 0 18px}
-ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-ol li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:8px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:17px}
-ol li em{font-style:normal;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
-ol li u{text-decoration:none;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);white-space:nowrap}
-.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
-.acts button,.acts a{border-radius:999px;padding:11px 22px;min-height:44px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.acts button{border:0;background:var(--ink);color:var(--bg)}
-.acts a{border:1px solid var(--line);color:var(--ink);background:var(--card)}
-.dart{position:relative;justify-self:center;width:min(380px,52vw);aspect-ratio:1;margin-right:min(170px,22vw)}
-.dcov{position:absolute;inset:0;z-index:2;box-shadow:0 30px 60px -20px #0006;transform-origin:0 0;overflow:hidden;--W:min(380px,52vw)}
-.ddisc{position:absolute;inset:3%;border-radius:50%;transition:transform 1s cubic-bezier(.3,.7,.2,1) .25s;background:repeating-radial-gradient(circle,#1b1620 0 1.4px,#2b2531 1.4px 2.8px);box-shadow:0 20px 40px -10px #0007}
-.det.vis .ddisc{transform:translateX(45%)}
-.ddisc .spin{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#fff0 0 20%,#fff2 25%,#fff0 32% 70%,#fff1 75%,#fff0 82%)}
-.ddisc .lab{position:absolute;inset:33%;border-radius:50%;background:var(--lab);display:grid;place-items:center;text-align:center;font-size:clamp(9px,1.2vw,12px);font-weight:600;color:#fff;padding:8%;line-height:1.2}
-.ddisc .lab::after{content:"";position:absolute;width:7%;height:7%;border-radius:50%;background:var(--bg)}
-.play .ddisc .rot{animation:spin 1.8s linear infinite}
-.rot{position:absolute;inset:0;border-radius:50%}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:760px){.dgrid{grid-template-columns:minmax(0,1fr);align-items:start}.dart{order:-1;grid-row:2;width:min(250px,56vw);margin:8px auto 0;transform:translateX(-18%)}.dcov{--W:min(250px,56vw)}.back-btn{grid-row:1}}
-.tl .yr.first{transform:none}
-@media(max-width:600px){.caption{grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}.nav{width:44px;height:44px}.tl .yr.m{display:none}}
-@media(prefers-reduced-motion:reduce){.rec,.disc,.ddisc{transition-duration:.01s}.play .ddisc .rot{animation:none}.det{transition:none}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header>
-  <div class="brand"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M7 4C3 4 1 7 1 10c0 6 7 10 9 12 2-2 9-6 9-12 0-3-2-6-6-6-2 0-3 1-3 2 0-1-1-2-3-2z" fill="#ff4f8b"/><path d="M17 6c-2 0-3 1-3 2l0 0c1 1 1 2 1 3 0 5-4 9-6 11 2 1 3 2 4 3 2-2 15-7 15-15 0-3-2-5-5-5-2 0-3 1-3 2 0-1-1-1-3-1z" fill="#ffb3cb"/></svg>Hearts2Hearts 唱片架</div>
-  <div class="note">粉丝自制歌单 · 非官方</div>
-</header>
-<main>
-  <div class="stage" id="stage" aria-label="唱片架，用左右方向键切换专辑">
-    <div class="floor"></div><div class="lip"></div>
-  </div>
-  <div class="caption">
-    <button class="nav" id="prev" aria-label="上一张">←</button>
-    <div id="cap" aria-live="polite"></div>
-    <button class="nav" id="next" aria-label="下一张">→</button>
-  </div>
-  <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
-</main>
-<footer><span>曲目信息整理自公开资料，如有出入以官方为准。封面为原创插画，并非官方设计。</span><span>← → 切换 · Enter 打开</span></footer>
 
-<section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
-  <div class="dgrid">
-    <button class="back-btn" id="close">← 回到唱片架</button>
-    <div class="dtx">
-      <p class="k" id="dk"></p>
-      <p class="ar">Hearts2Hearts</p>
-      <h1 id="dt"></h1>
-      <p class="meta" id="dm"></p>
-      <ol id="dl"></ol>
-      <div class="acts"><button id="play">▶ 转动唱片</button><a id="am" href="#" target="_blank" rel="noopener">在 Apple Music 收听 ↗</a></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><span class="en">Junyi (Oscar) Kang</span><span class="zh">康俊逸 · Oscar</span></div>
+    <div class="tools">
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false" data-magnetic><span>☀️</span></button>
+      <div class="lang" role="group" aria-label="Language" data-magnetic>
+        <button type="button" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+      </div>
     </div>
-    <div class="dart" id="dart"><div class="ddisc"><div class="rot"><div class="spin"></div><div class="lab" id="dlab"></div></div></div><div class="dcov" id="dcov"></div></div>
   </div>
-</section>
 
+  <div class="bento">
+    <!-- Hero row -->
+    <div class="tile intro s4">
+      <div class="intro-text">
+      <button type="button" class="wave" id="wave" data-confetti aria-label="Wave hello">👋</button>
+      <h1><span class="en">Hi, I'm<br>Oscar Kang</span><span class="zh">你好，<br>我是康俊逸</span></h1>
+      <span class="aka"><span class="en">Legal name: Junyi Kang · 康俊逸</span><span class="zh">英文名：Oscar Kang（Junyi Kang）</span></span>
+      <p class="en">MS Mechanical Engineering student at UCLA, with a B.Eng. in Vehicle Engineering from Zhejiang University. I am interested in robotics and precision machinery, semiconductor equipment, product testing and reliability, and advanced manufacturing.</p>
+      <p class="zh">UCLA 机械工程硕士在读，本科毕业于浙江大学车辆工程专业。关注机器人与精密机械、半导体设备、产品测试与可靠性，以及先进制造技术。</p>
+      </div>
+      <div class="portrait"><img src="photo.webp" alt="Portrait of Junyi (Oscar) Kang"><span class="tag">Oscar</span></div>
+    </div>
+    <div class="tile loc s2">
+      <a class="loc-row" href="la/" style="view-transition-name:vt-la">
+        <div class="label"><span class="en">Based in</span><span class="zh">现在在</span></div>
+        <div class="big">📍 <span class="en">Los Angeles, CA</span><span class="zh">美国 洛杉矶</span></div>
+      </a>
+      <a class="loc-row" href="ningbo/" style="view-transition-name:vt-ningbo">
+        <div class="label"><span class="en">Hometown</span><span class="zh">家乡</span></div>
+        <div class="big">🏠 <span class="en">Ningbo, Zhejiang, China</span><span class="zh">中国 浙江 宁波</span></div>
+      </a>
+    </div>
+    <div class="tile links s2">
+      <div class="label"><span class="en">Find me</span><span class="zh">联系我</span></div>
+      <a href="https://github.com/OscarKang111" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/junyi-kang-a99b09414/" target="_blank" rel="noopener" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+      <button type="button" class="copy" id="copy-email" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2 .9v.3l8 5.2 8-5.2v-.3H4zm16 2.7-7.5 4.9a1 1 0 0 1-1 0L4 9.1V18h16V9.1z"/></svg><span id="copy-label"><span class="en">Copy email</span><span class="zh">复制邮箱</span></span></button>
+      <span class="addr">oscarbruin111@g.ucla.edu</span>
+    </div>
+
+    <!-- Education -->
+    <div class="section-head"><h2><span class="en">Education</span><span class="zh">教育背景</span></h2></div>
+    <div class="tile edu1 s2" data-href="ucla/" style="view-transition-name:vt-ucla">
+      <div class="label">UCLA</div>
+      <h2><span class="en">University of California, Los Angeles</span><span class="zh">加州大学洛杉矶分校</span></h2>
+      <p><span class="en">M.S. in Mechanical Engineering</span><span class="zh">机械工程硕士</span></p>
+      <span class="when"><span class="en">Sep 2026 – Jun 2028 (expected)</span><span class="zh">2026.09 – 2028.06（预计）</span></span>
+      <div class="chips">
+        <button type="button" data-course data-school="UCLA"><span class="en">Kinematics of Robotic Systems</span><span class="zh">机器人运动学</span></button>
+        <button type="button" data-course data-school="UCLA"><span class="en">Intro to Mechanisms and Mechanical Systems</span><span class="zh">机构与机械系统导论</span></button>
+      </div>
+      <a class="more" href="ucla/" aria-label="UCLA details">→</a>
+    </div>
+    <div class="tile edu2 s2" data-href="zju/" style="view-transition-name:vt-zju">
+      <div class="label">ZJU</div>
+      <h2><span class="en">Zhejiang University</span><span class="zh">浙江大学</span></h2>
+      <p><span class="en">B.Eng. in Vehicle Engineering</span><span class="zh">车辆工程学士</span></p>
+      <span class="when"><span class="en">Sep 2022 – Jun 2026</span><span class="zh">2022.09 – 2026.06</span></span>
+      <ul class="honors">
+        <li>🏅 <span><span class="en">Second Class Scholarship (2024–2025)</span><span class="zh">浙江大学二等奖学金（2024–2025）</span></span></li>
+        <li>🏅 <span><span class="en">Third Class Scholarship (2022–2024)</span><span class="zh">浙江大学三等奖学金（2022–2024）</span></span></li>
+        <li>🏅 <span><span class="en">Yilida Yongling Liu Scholarship (2023–2024)</span><span class="zh">亿利达刘永龄奖学金（2023–2024）</span></span></li>
+      </ul>
+      <div class="chips">
+        <button type="button" data-course data-school="Zhejiang University"><span class="en">Automotive Theory</span><span class="zh">汽车理论</span></button>
+        <button type="button" data-course data-school="Zhejiang University"><span class="en">Engineering Thermodynamics</span><span class="zh">工程热力学</span></button>
+        <button type="button" data-course data-school="Zhejiang University"><span class="en">Heat Transfer</span><span class="zh">传热学</span></button>
+        <button type="button" data-course data-school="Zhejiang University"><span class="en">Engineering Fluid Mechanics</span><span class="zh">工程流体力学</span></button>
+        <button type="button" data-course data-school="Zhejiang University"><span class="en">Theoretical Mechanics</span><span class="zh">理论力学</span></button>
+        <button type="button" data-course data-school="Zhejiang University"><span class="en">Automatic Control Theory</span><span class="zh">自动控制理论</span></button>
+        <button type="button" data-course data-school="Zhejiang University"><span class="en">Vehicle Noise and Vibration</span><span class="zh">车辆噪声与振动</span></button>
+      </div>
+      <a class="more" href="zju/" aria-label="Zhejiang University details">→</a>
+    </div>
+
+    <!-- Projects -->
+    <div class="section-head"><h2><span class="en">Projects &amp; Research</span><span class="zh">项目与研究经历</span></h2></div>
+
+    <div class="tile proj p1 s2">
+      <div class="emoji">🦿</div>
+      <div class="label">UCLA MAE C294B · <span class="en">Fall 2026</span><span class="zh">2026 秋</span></div>
+      <h2><span class="en">Horizontal-Platform Mechanism Design</span><span class="zh">水平平台多连杆机构设计</span></h2>
+      <span class="badge"><span class="en">Team project · In progress</span><span class="zh">团队项目 · 进行中</span></span>
+      <div class="nums"><b>≥ <span data-count="850">850</span> mm</b><b>&lt; <span data-count="4">4</span> mm</b><b>&lt; <span data-count="1">1</span>°</b></div>
+      <ul class="en">
+        <li>Designing a planar multi-link mechanism for ≥850 mm horizontal tabletop travel with &lt;4 mm vertical displacement and &lt;1° angular deviation.</li>
+        <li>Independently built MATLAB kinematic models to screen candidate geometries, find the feasible input-link rotation range, and verify joint trajectories and tabletop pose over the full cycle.</li>
+        <li>Creating a parametric SolidWorks model within an 850 mm × 1050 mm footprint, and computing input torque and motor requirements under sinusoidal motion.</li>
+      </ul>
+      <ul class="zh">
+        <li>设计并分析平面多连杆机构，目标水平行程不少于 850 mm，垂向位移控制在 4 mm 以内，角度偏差控制在 1° 以内。</li>
+        <li>独立完成 MATLAB 运动学分析，筛选候选机构尺寸，确定输入杆可行转角，并验证完整运动周期内的关节轨迹与平台位姿。</li>
+        <li>在 850 mm × 1050 mm 空间约束下建立参数化 SolidWorks 模型，并结合正弦运动计算输入扭矩与电机需求。</li>
+      </ul>
+    </div>
+
+    <div class="tile proj p2 s2" data-href="projects/battery/" style="view-transition-name:vt-battery">
+      <div class="emoji">🔋</div>
+      <div class="label"><span class="en">Undergraduate thesis · ZJU · Oct 2025 – Jun 2026</span><span class="zh">本科毕业论文 · 浙江大学 · 2025.10–2026.06</span></div>
+      <h2><span class="en">Aging of Semi-Solid-State Batteries</span><span class="zh">半固态电池老化特性实验研究</span></h2>
+      <span class="badge"><span class="en">Advisor: Prof. Rui Huang</span><span class="zh">指导教师：黄瑞教授</span></span>
+      <div class="nums"><b><span data-count="12">12</span> Ah</b><b><span class="en"><span data-count="9">9</span> conditions</span><span class="zh"><span data-count="9">9</span> 组工况</span></b><b>HPPC</b><b>EIS</b></div>
+      <ul class="en">
+        <li>Designed and ran a nine-condition cycling plan across three temperatures and three charge/discharge-rate combinations.</li>
+        <li>Independently ran capacity, discharge temperature-rise, HPPC, and EIS tests to track aging.</li>
+        <li>Fitted EIS data to an equivalent circuit in ZView, computed DC resistance from HPPC, and analyzed fade and temperature trends in Origin.</li>
+      </ul>
+      <ul class="zh">
+        <li>设计并执行 9 组循环老化工况，覆盖 3 个温度与 3 种充放电倍率组合。</li>
+        <li>独立完成容量、放电温升、HPPC 和 EIS 测试，跟踪电池老化过程。</li>
+        <li>使用 ZView 拟合 EIS 等效电路，依据 HPPC 计算直流内阻，用 Origin 分析容量衰减、阻抗变化和温升趋势。</li>
+      </ul>
+      <a class="more" href="projects/battery/" aria-label="Battery aging project details">→</a>
+    </div>
+
+    <div class="tile proj p3 s2">
+      <div class="emoji">🏆</div>
+      <div class="label"><span class="en">Competition · ZJU · Feb – Aug 2025</span><span class="zh">竞赛 · 浙江大学 · 2025.02–2025.08</span></div>
+      <h2><span class="en">"Waste Heat Intelligent Control" System</span><span class="zh">余热智能控制系统</span></h2>
+      <span class="badge"><span class="en">National First Prize</span><span class="zh">全国一等奖</span></span>
+      <ul class="en">
+        <li>Wrote the project application and technical documentation covering system design, operating principles, and results.</li>
+        <li>Helped assemble the gel fuel supply mechanism. The team won National First Prize in the 18th National College Student Energy Conservation and Emission Reduction Competition.</li>
+      </ul>
+      <ul class="zh">
+        <li>负责项目申报书和技术材料撰写，整理系统设计、工作原理和实验结果。</li>
+        <li>协助装配凝胶燃料供给机构；团队获第十八届全国大学生节能减排社会实践与科技竞赛全国一等奖。</li>
+      </ul>
+      <p class="meta"><span class="en">Advisor: Prof. Yuqi Huang</span><span class="zh">指导教师：黄钰期教授</span></p>
+    </div>
+
+    <div class="tile proj p4 s2">
+      <div class="emoji">🚗</div>
+      <div class="label"><span class="en">Course project · ZJU · Sep – Dec 2024</span><span class="zh">汽车理论课程项目 · 2024.09–2024.12</span></div>
+      <h2><span class="en">Vehicle Dynamics Accident Reconstruction</span><span class="zh">车辆动力学事故重构</span></h2>
+      <span class="badge">CarSim · Simulink</span>
+      <div class="nums"><b>~<span data-count="130">130</span> km/h</b><b>μ = <span data-count="0.25">0.25</span></b><b><span class="en">peak yaw</span><span class="zh">横摆峰值</span> <span data-count="0.359">0.359</span> rad/s</b></div>
+      <ul class="en">
+        <li>Reconstructed a high-speed oversteer crash of a 3rd-gen VW Jetta, estimating initial speed from video scale and timing.</li>
+        <li>Reproduced rear-wheel lockup and spin on a low-friction, 1,000 m-radius curve with 35 MPa rear vs. 10 MPa front braking.</li>
+        <li>Built a 2-DOF lateral dynamics model in Simulink and showed that 60 km/h, 10 MPa braking, and 5° steering avoid the slide.</li>
+      </ul>
+      <ul class="zh">
+        <li>复现第三代大众捷达高速过度转向失控事故，通过视频尺度与时间信息估算初始车速。</li>
+        <li>在附着系数 0.25、半径 1000 m 的弯道上，施加后轮 35 MPa、前轮 10 MPa 制动压力，复现后轮抱死与甩尾。</li>
+        <li>在 Simulink 中建立二自由度横向动力学模型，并验证车速 60 km/h、制动 10 MPa、转向 5° 时车辆不再侧滑。</li>
+      </ul>
+    </div>
+
+    <div class="tile proj p5 s4">
+      <div class="emoji">♻️</div>
+      <div class="label"><span class="en">Remote research · Carnegie Mellon University · Jun – Aug 2025</span><span class="zh">远程研究 · 卡内基梅隆大学 · 2025.06–2025.08</span></div>
+      <h2><span class="en">Automotive Energy Recovery Systems</span><span class="zh">汽车能量回收系统研究</span></h2>
+      <span class="badge"><span class="en">Advisor: Prof. Diana Haidar</span><span class="zh">指导教师：Diana Haidar 教授</span></span>
+      <ul class="en">
+        <li>Compared five energy-recovery technologies (regenerative braking, flywheels, thermoelectrics, Rankine cycles, electric turbochargers), leading the electric-turbocharger part.</li>
+        <li>Synthesized engine-bench and heavy-duty highway results on exhaust-energy recovery and fuel economy, and co-authored a 25-page conference paper as an equal contributor.</li>
+      </ul>
+      <ul class="zh">
+        <li>对再生制动、机械飞轮、热电回收、朗肯循环和电动涡轮增压五类技术开展对比研究，重点负责电动涡轮增压方向。</li>
+        <li>综合发动机台架试验与重型车辆道路应用文献中的能量回收和燃油经济性结果，共同撰写 25 页会议论文，全体作者同等贡献。</li>
+      </ul>
+    </div>
+
+    <!-- Publications -->
+    <div class="section-head"><h2><span class="en">Publication &amp; Patent</span><span class="zh">论文与专利</span></h2></div>
+    <div class="tile pub s2">
+      <div class="label"><span class="en">Conference paper</span><span class="zh">会议论文</span></div>
+      <h3 style="margin-top:8px">Comparative Evaluation of Energy Recovery Systems for Enhanced Automotive Overall Efficiency</h3>
+      <p class="cite">Liu, J., Hu, C., Qiu, Q., <b>Kang, J.</b>, Peng, X. et al. <i>Proceedings of CONF-MCEE 2026</i>, pp. 79–103. <span class="en">All authors contributed equally.</span><span class="zh">全体作者同等贡献。</span></p>
+      <a class="doi" href="https://doi.org/10.54254/2755-2721/2026.KA27455" target="_blank" rel="noopener">DOI: 10.54254/2755-2721/2026.KA27455 ↗</a>
+    </div>
+    <div class="tile pub s2">
+      <div class="label"><span class="en">Patent application</span><span class="zh">发明专利申请</span></div>
+      <h3 style="margin-top:8px"><span class="en">Thermoelectric Power Generation Device for a Range-Extender Engine</span><span class="zh">增程器发动机温差发电装置</span></h3>
+      <p class="cite"><span class="en">Named co-inventor · CN 118920916 A · Published Nov 8, 2024. Developed from a team course project on engine waste-heat recovery.</span><span class="zh">共同发明人 · CN 118920916 A · 2024 年 11 月 8 日公开。来源于发动机余热回收课程团队项目。</span></p>
+    </div>
+
+    <!-- Skills + hobbies -->
+    <div class="section-head"><h2><span class="en">Skills &amp; Life</span><span class="zh">技能与生活</span></h2></div>
+    <div class="tile skills s2">
+      <div class="label"><span class="en">Skills</span><span class="zh">专业技能</span></div>
+      <div class="skill-row"><h3><span class="en">Programming</span><span class="zh">编程与工具</span></h3><p>Python, LabVIEW</p></div>
+      <div class="skill-row"><h3><span class="en">Testing &amp; analysis</span><span class="zh">实验与分析</span></h3><p><span class="en">Battery cycling, thermal-chamber testing, HPPC, EIS, DC resistance calculation, vehicle dynamics simulation</span><span class="zh">电池循环测试、恒温测试、HPPC、EIS、直流内阻计算、车辆动力学仿真</span></p></div>
+      <div class="skill-row"><h3><span class="en">Learning now</span><span class="zh">学习中</span></h3><p>ANSYS Mechanical</p></div>
+      <div class="skill-row"><h3><span class="en">Languages</span><span class="zh">语言</span></h3><p><span class="en">Chinese (native), English</span><span class="zh">中文（母语）、英语</span></p></div>
+    </div>
+    <div class="tile hobby s2">
+      <div class="label"><span class="en">Off the clock</span><span class="zh">个人爱好</span></div>
+      <ul>
+        <li><a href="kpop/"><span>🎧</span><span><span class="en">K-pop on repeat</span><span class="zh">听 K-POP</span></span></a></li>
+        <li><a href="cantopop/"><span>📻</span><span><span class="en">Classic Cantopop and Mandopop hits</span><span class="zh">听港台金曲</span></span></a></li>
+        <li><a href="#travel"><span>✈️</span><span><span class="en">Traveling, with 6 cities pinned so far (plus home)</span><span class="zh">去旅行，目前打卡 6 座城市（不算家乡）</span></span></a></li>
+      </ul>
+    </div>
+
+    <div class="tile travel s4 no-tilt" id="travel">
+      <div class="label"><span class="en">Travel map</span><span class="zh">旅行地图</span></div>
+      <h2><span class="en">Places I've been</span><span class="zh">我去过的地方</span></h2>
+      <div class="map-box">
+        <div class="map-fallback" id="map-fallback"><span class="en">Loading map…</span><span class="zh">地图加载中…</span></div>
+        <div id="map"></div>
+      </div>
+      <div class="places" id="places"></div>
+    </div>
+  </div>
+
+  <footer><span class="en">© 2026 Junyi (Oscar) Kang · Los Angeles</span><span class="zh">© 2026 康俊逸 · 洛杉矶</span></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
+<script src="assets/site.js"></script>
 <script>
 {
-const A=[
- {id:'the-chase',t:'The Chase',k:'单曲专辑',d:'2025-02-24',bg:'#ffd0df',b2:'#ff6f9f',fg:'#3a1530',tr:[['The Chase','主打'],['Butterflies','']],am:'https://music.apple.com/search?term=Hearts2Hearts%20The%20Chase'},
- {id:'style',t:'STYLE',k:'数字单曲',d:'2025-06-18',bg:'#cfe5ff',b2:'#3f82ff',fg:'#0f2347',tr:[['STYLE','']],am:'https://music.apple.com/search?term=Hearts2Hearts%20STYLE'},
- {id:'pretty-please',t:'Pretty Please',k:'数字单曲',d:'2025-09-24',bg:'#ebdcff',b2:'#a173ff',fg:'#2a1747',tr:[['Pretty Please','']],am:'https://music.apple.com/search?term=Hearts2Hearts%20Pretty%20Please'},
- {id:'focus',t:'FOCUS',k:'第 1 张迷你专辑',d:'2025-10-20',bg:'#123a4a',b2:'#6fe0d0',fg:'#f2fffc',tr:[['FOCUS','主打'],['Apple Pie',''],['Pretty Please','先发单曲'],['Flutter',''],['Blue Moon',''],['STYLE','先发单曲']],am:'https://music.apple.com/album/1841828519'},
- {id:'rude',t:'RUDE!',k:'数字单曲',d:'2026-02-20',bg:'#ff3d3d',b2:'#1d0b0b',fg:'#fff',tr:[['RUDE!','']],am:'https://music.apple.com/search?term=Hearts2Hearts%20RUDE'},
- {id:'lemon-tang',t:'Lemon Tang',k:'第 2 张迷你专辑',d:'2026-06-22',bg:'#fff27a',b2:'#8fdc5c',fg:'#2d3a0c',tr:[['Lemon Tang','主打'],['15-LOVE',''],['처음투성이 (Baby Steps)',''],['heart emoji',''],['Secret Recipe',''],['RUDE!','先发单曲']],am:'https://music.apple.com/album/6779521284'},
- {id:'moonride',t:'Moonride',k:'数字单曲',d:'2026-09-09',bg:'#1b1d4a',b2:'#ffd98a',fg:'#fff6e0',tr:[['Moonride','']],am:'https://music.apple.com/search?term=Hearts2Hearts%20Moonride'}
+const PLACES = [
+  { en: "Ningbo, China (hometown)", zh: "中国 浙江 宁波（家乡）", coords: [29.8683, 121.5440], home: true, href: "ningbo/" },
+  { en: "London, UK", zh: "英国 伦敦", coords: [51.5074, -0.1278], href: "travel/#london" },
+  { en: "Los Angeles, USA", zh: "美国 洛杉矶", coords: [34.0522, -118.2437], href: "la/" },
+  { en: "San Francisco, USA", zh: "美国 旧金山", coords: [37.7749, -122.4194], href: "travel/#san-francisco" },
+  { en: "Las Vegas, USA", zh: "美国 拉斯维加斯", coords: [36.1699, -115.1398], href: "travel/#las-vegas" },
+  { en: "Ho Chi Minh City, Vietnam", zh: "越南 胡志明市", coords: [10.8231, 106.6297], href: "travel/#ho-chi-minh-city" },
+  { en: "Hanoi, Vietnam", zh: "越南 河内", coords: [21.0278, 105.8342], href: "travel/#hanoi" }
 ];
-const HP='M0 .3C0-.08.48-.12.5.22.52-.12 1-.08 1 .3 1 .62.62.8.5 1 .38.8 0 .62 0 .3z';
-const H=(x,y,s,f,o='')=>`<path d="${HP}" transform="translate(${x-s/2} ${y-s/2}) scale(${s})" fill="${f}" ${o}/>`;
-let gid=0;
-const ART={
- 'the-chase':a=>{const g='g'+(++gid);let s='';for(let i=0;i<9;i++){const y=14+i*9.5,x=(i*37)%30;s+=`<rect x="${x}" y="${y}" width="${30+(i*13)%34}" height="1.8" rx=".9" fill="#fff" opacity=".55"/>`}
-  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.bg}"/><stop offset="1" stop-color="${a.b2}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${g})"/>${s}${H(36,60,17,a.b2,'opacity=".85"')}${H(66,56,30,'#fff')}<circle cx="80" cy="30" r="3" fill="#fff"/>`},
- 'style':a=>{let s='';for(let r=-2;r<10;r++)for(let c=-2;c<10;c++)if((r+c)%2)s+=`<rect x="${c*14}" y="${r*14}" width="14" height="14" fill="#fff" opacity=".7"/>`;
-  return `<rect width="100" height="100" fill="${a.bg}"/><g transform="rotate(-14 50 50)">${s}</g><circle cx="54" cy="58" r="23" fill="${a.b2}"/><path d="M54 40 58 54 72 58 58 62 54 76 50 62 36 58 50 54z" fill="#fff"/>`},
- 'pretty-please':a=>{let s='';for(let r=0;r<6;r++)for(let c=0;c<6;c++)s+=H(c*18+(r%2?9:0)+4,r*18+6,6,'#fff','opacity=".55"');
-  return `<rect width="100" height="100" fill="${a.bg}"/>${s}${H(52,60,46,a.b2)}<path d="M52 40 38 32v14zM52 40 66 32v14z" fill="#fff"/><circle cx="52" cy="40" r="4" fill="#fff"/>`},
- 'focus':a=>{let s='';[44,36,28,20].forEach((r,i)=>s+=`<circle cx="56" cy="56" r="${r}" fill="none" stroke="${a.b2}" stroke-width="${i%2?1:2.4}" opacity="${.35+i*.15}"/>`);
-  return `<rect width="100" height="100" fill="${a.bg}"/>${s}<path d="M56 4v104M4 56h104" stroke="${a.b2}" stroke-width=".6" opacity=".6"/>${H(56,56,15,'#ff6fa0')}`},
- 'rude':a=>`<rect width="100" height="100" fill="${a.bg}"/><path d="M-5 70 18 48 34 66 52 36 70 58 88 30 110 50" fill="none" stroke="${a.b2}" stroke-width="9" stroke-linejoin="miter"/><path d="M-5 84 18 62 34 80 52 50 70 72 88 44 110 64" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="74" y="74" width="7" height="12" rx="1" fill="${a.b2}" transform="rotate(12 77 80)"/><circle cx="76" cy="92" r="3.4" fill="${a.b2}"/>`,
- 'lemon-tang':a=>{let s='';for(let i=0;i<8;i++)s+=`<path d="M62 62 ${62+28*Math.cos(i*Math.PI/4+.2)} ${62+28*Math.sin(i*Math.PI/4+.2)} A28 28 0 0 1 ${62+28*Math.cos((i+1)*Math.PI/4-.2)} ${62+28*Math.sin((i+1)*Math.PI/4-.2)}z" fill="#ffe23d"/>`;
-  return `<rect width="100" height="100" fill="${a.bg}"/><circle cx="20" cy="76" r="9" fill="${a.b2}" opacity=".7"/><circle cx="28" cy="58" r="4" fill="${a.b2}" opacity=".6"/><circle cx="14" cy="50" r="2.5" fill="${a.b2}"/><circle cx="62" cy="62" r="36" fill="#f6d000"/><circle cx="62" cy="62" r="32" fill="#fffbe2"/>${s}<circle cx="62" cy="62" r="4" fill="#fffbe2"/>`},
- 'moonride':a=>{let s='';for(let i=0;i<22;i++)s+=`<circle cx="${(i*41)%100}" cy="${(i*23)%52}" r="${i%3?.5:.9}" fill="#fff" opacity=".8"/>`;
-  return `<rect width="100" height="100" fill="${a.bg}"/>${s}<circle cx="70" cy="28" r="14" fill="${a.b2}"/><circle cx="76" cy="23" r="12" fill="${a.bg}"/><path d="M0 78C20 62 40 70 60 66s30-8 40-4v38H0z" fill="#2d3070"/><path d="M0 88C30 76 60 84 100 72v28H0z" fill="#3a3e8a"/><path d="M8 100C30 90 60 86 96 76" stroke="${a.b2}" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>`}
-};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const yr=d=>d.replace(/-/g,'.');
-const cover=a=>`<svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[a.id](a)}</svg><div class="ct" style="color:${a.fg}"><div><small>Hearts2Hearts</small><strong>${esc(a.t)}</strong></div><span><b>${esc(a.k)}</b><b>${yr(a.d)}</b></span></div>`;
-const spine=(a,c)=>`<div class="f side ${c}" style="background:${a.bg};color:${a.fg}"><i>H2H</i><b>${esc(a.t)}</b><s style="color:${a.b2}"></s></div>`;
-
-const stage=document.getElementById('stage');
-stage.insertAdjacentHTML('beforeend',A.map((a,i)=>`<div class="rec" data-i="${i}" style="--lab:${a.b2}"><div class="disc"></div><div class="f back" style="background:${a.b2}"></div>${spine(a,'sl')}${spine(a,'sr')}<div class="f top" style="background:${a.bg}"></div><div class="f front" role="button" tabindex="-1" aria-label="${esc(a.t)}">${cover(a)}</div></div>`).join(''));
-const recs=[...stage.querySelectorAll('.rec')];
-let cur=A.length-2,out=false;
-
-function size(){const w=Math.min(300,Math.max(170,innerWidth*.5),innerHeight*.42);document.documentElement.style.setProperty('--W',w+'px');document.documentElement.style.setProperty('--T',Math.round(w*.15)+'px');layout()}
-function layout(){
- const W=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--W')),T=W*.15;
- recs.forEach((r,i)=>{const d=i-cur,a=Math.abs(d),s=Math.sign(d);let x=0,z=70,ry=0;
-  if(d){x=s*(W/2+34+(a-.5)*(T+8));z=-a*a*9-30;ry=s*(84-a*2)}
-  r.style.transform=`translate3d(${x}px,0,${z}px) rotateY(${ry}deg)`;r.style.zIndex=50-a;
-  r.classList.toggle('on',!d);r.classList.toggle('out',!d&&out)});
- const a=A[cur];
- document.getElementById('cap').innerHTML=`<p class="k">${esc(a.k)} · ${yr(a.d)}</p><h2>${esc(a.t)}</h2><p>${a.tr.length} 首曲目</p><button class="open" id="openb">${out?'打开专辑':'抽出黑胶'}</button><p class="hint">${out?'再点一次封面，打开专辑':'点封面，黑胶会从封套里滑出来'}</p>`;
- document.getElementById('openb').onclick=act;
- pins.forEach((p,i)=>{p.classList.toggle('on',i===cur);p.setAttribute('aria-current',i===cur)});
+const lang = () => window.site.lang;
+function renderPlaces() {
+  document.getElementById("places").innerHTML = PLACES.map(p => `<a class="${p.home ? "home" : ""}" href="${p.href}">${p[lang()]}</a>`).join("");
 }
-function go(i){i=Math.max(0,Math.min(A.length-1,i));if(i===cur)return;cur=i;out=false;layout()}
-function act(){if(!out){out=true;layout()}else openD()}
+renderPlaces();
+addEventListener("langchange", renderPlaces);
 
-/* timeline */
-const t0=new Date(2025,0,1),t1=new Date(2026,11,31),span=t1-t0;
-const pct=d=>((new Date(d+'T12:00')-t0)/span*100);
-let tk='';for(let m=0;m<=24;m++){const p=m/24*100;tk+=`<i style="left:${p}%;height:${m%12===0?26:m%3===0?14:7}px"></i>`}
-document.getElementById('ticks').innerHTML=tk;
-const tl=document.getElementById('tl');
-const lab=[['2025',0,'first'],['4 月',3/24,'m'],['7 月',6/24,'m'],['10 月',9/24,'m'],['2026',.5,''],['4 月',15/24,'m'],['7 月',18/24,'m'],['10 月',21/24,'m']];
-tl.insertAdjacentHTML('beforeend',lab.map(([t,p,c])=>`<span class="yr ${c}" style="left:${p*100}%">${t}</span>`).join('')+A.map((a,i)=>`<button class="pin" style="left:${pct(a.d)}%;--c:${a.b2}" data-i="${i}" aria-label="${esc(a.t)}，${yr(a.d)}"></button>`).join(''));
-const pins=[...tl.querySelectorAll('.pin')];
-pins.forEach(p=>p.onclick=()=>go(+p.dataset.i));
-
-/* shelf input */
-let px=null,moved=false;
-stage.addEventListener('pointerdown',e=>{px=e.clientX;moved=false});
-stage.addEventListener('pointerup',e=>{if(px===null)return;const dx=e.clientX-px;px=null;if(Math.abs(dx)>40){moved=true;go(cur+(dx<0?1:-1))}});
-stage.addEventListener('click',e=>{if(moved)return;const r=e.target.closest('.rec');if(!r)return;const i=+r.dataset.i;i===cur?act():go(i)});
-document.getElementById('prev').onclick=()=>go(cur-1);
-document.getElementById('next').onclick=()=>go(cur+1);
-
-/* detail */
-const det=document.getElementById('det'),dcov=document.getElementById('dcov');
-let isOpen=false;
-function fill(a){
- det.style.setProperty('--tint',a.b2);det.style.setProperty('--lab',a.b2);
- document.getElementById('dk').textContent=`${a.k} · ${yr(a.d)}`;
- document.getElementById('dt').textContent=a.t;
- document.getElementById('dm').textContent=`${a.tr.length} 首曲目 · 发行于 ${yr(a.d)}`;
- document.getElementById('dl').innerHTML=a.tr.map((t,i)=>`<li><em>${String(i+1).padStart(2,'0')}</em><span>${esc(t[0])}</span>${t[1]?`<u>${esc(t[1])}</u>`:'<span></span>'}</li>`).join('');
- document.getElementById('dlab').textContent=a.t;
- document.getElementById('am').href=a.am;
- dcov.innerHTML=cover(a);det.classList.remove('play');document.getElementById('play').textContent='▶ 转动唱片';
-}
-function flip(from,to,rev,done){
- const s=from.width/to.width;
- dcov.style.transition='none';
- dcov.style.transform=rev?'none':`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${s})`;
- dcov.getBoundingClientRect();
- dcov.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';
- dcov.style.transform=rev?`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${s})`:'none';
- setTimeout(done||(()=>{}),620);
-}
-function openD(){
- if(isOpen)return;isOpen=true;const a=A[cur];fill(a);
- const from=recs[cur].querySelector('.front').getBoundingClientRect();
- det.classList.add('show');det.scrollTop=0;
- requestAnimationFrame(()=>{det.classList.add('vis');flip(from,dcov.getBoundingClientRect(),false)});
- if(location.hash!=='#'+a.id)history.replaceState(null,'','#'+a.id);
- document.getElementById('close').focus({preventScroll:true});
-}
-function closeD(){
- if(!isOpen)return;isOpen=false;
- const from=recs[cur].querySelector('.front').getBoundingClientRect();
- flip(from,dcov.getBoundingClientRect(),true,()=>{det.classList.remove('show');dcov.style.transform='none'});
- det.classList.remove('vis');
- if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-}
-document.getElementById('close').onclick=closeD;
-document.getElementById('play').onclick=()=>{const p=det.classList.toggle('play');document.getElementById('play').textContent=p?'❚❚ 停下唱片':'▶ 转动唱片'};
-addEventListener('keydown',e=>{
- if(isOpen){if(e.key==='Escape')closeD();return}
- if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='Enter'&&!e.target.closest('button,a'))act();
+document.getElementById("copy-email").addEventListener("click", () => {
+  const label = document.getElementById("copy-label");
+  const original = label.innerHTML;
+  const done = () => { label.innerHTML = '<span class="en">Copied</span><span class="zh">已复制</span>'; setTimeout(() => label.innerHTML = original, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText("oscarbruin111@g.ucla.edu").then(done).catch(selectAddr);
+  } else selectAddr();
+  function selectAddr() {
+    const r = document.createRange(); r.selectNodeContents(document.querySelector(".addr"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
 });
-function fromHash(){const i=A.findIndex(a=>'#'+a.id===location.hash);if(i<0){if(isOpen)closeD();return}cur=i;out=true;layout();setTimeout(openD,400)}
-addEventListener('hashchange',fromHash);
-const ro=new ResizeObserver(size);ro.observe(document.body);
-size();
-if(location.hash)fromHash();
+
+/* flight routes from home to every city, and a pushpin stuck into each place (needle tip on the spot) */
+const NS = "http://www.w3.org/2000/svg";
+const box = document.querySelector(".map-box");
+const tip = document.createElement("div"); tip.className = "pin-tip"; box.append(tip);
+function drawRoutes() {
+  const markers = [...document.querySelectorAll("#map .jvm-marker")];
+  if (markers.length !== PLACES.length) return;
+  const layer = markers[0].parentNode, svg = layer.parentNode;
+  svg.querySelectorAll(".fx, .pins").forEach(g => g.remove());
+  const fx = document.createElementNS(NS, "g"); fx.setAttribute("class", "fx");
+  const pins = document.createElementNS(NS, "g"); pins.setAttribute("class", "pins");
+  const pt = m => [+m.getAttribute("cx"), +m.getAttribute("cy")];
+  const [hx, hy] = pt(markers[PLACES.findIndex(p => p.home)]);
+  markers.forEach((m, i) => {
+    const [x, y] = pt(m), p = PLACES[i];
+    if (!p.home) {
+      const d = Math.hypot(x - hx, y - hy), path = `M${hx} ${hy} Q${(hx + x) / 2} ${(hy + y) / 2 - d * .35} ${x} ${y}`;
+      fx.insertAdjacentHTML("beforeend",
+        `<path class="route" d="${path}"/><circle class="pulse" cx="${x}" cy="${y}" r="4" style="animation-delay:${i * .3}s"/>` +
+        `<circle class="plane" r="2.6"><animateMotion dur="${2.4 + d / 260}s" repeatCount="indefinite" path="${path}" begin="${i * .4}s"/></circle>`);
+    }
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("transform", `translate(${x} ${y})`);
+    g.innerHTML = `<g class="pin${p.home ? " home" : ""}" style="animation-delay:${.2 + i * .12}s"><ellipse class="hole" cx="0" cy="0" rx="3.2" ry="1.3"/><g class="top"><line class="needle" x1="0" y1="0" x2="0" y2="-15"/><circle class="head" cx="0" cy="-21" r="7"/><circle class="shine" cx="-2.3" cy="-23.4" r="2"/></g></g>`;
+    const pin = g.firstChild;
+    pin.addEventListener("click", () => { location.href = p.href; });
+    pin.addEventListener("pointerenter", () => {
+      const r = pin.querySelector(".head").getBoundingClientRect(), b = box.getBoundingClientRect();
+      tip.textContent = (p.home ? "🏠 " : "📍 ") + p[lang()];
+      tip.style.left = (r.left + r.width / 2 - b.left) + "px"; tip.style.top = (r.top - b.top - 8) + "px";
+      tip.classList.add("on");
+    });
+    pin.addEventListener("pointerleave", () => tip.classList.remove("on"));
+    pins.append(g);
+  });
+  svg.insertBefore(fx, layer);
+  svg.append(pins);
+}
+
+try {
+  new jsVectorMap({
+    selector: "#map",
+    map: "world",
+    zoomButtons: false,
+    zoomOnScroll: false,
+    backgroundColor: "transparent",
+    markers: PLACES.map(p => ({ name: p.en, coords: p.coords })),
+    markerStyle: { initial: { fill: "transparent", stroke: "transparent", strokeWidth: 0, r: 1 }, hover: { fill: "transparent" } },
+    onMarkerTooltipShow(event) { event.preventDefault(); },
+    onRegionTooltipShow(event) { event.preventDefault(); }
+  });
+  document.getElementById("map-fallback").hidden = true;
+  let rt; const redraw = () => { clearTimeout(rt); rt = setTimeout(drawRoutes, 120); };
+  const mapResize = new ResizeObserver(redraw); mapResize.observe(box);
+  addEventListener("resize", redraw);
+} catch (e) {
+  document.getElementById("map-fallback").innerHTML = '<span class="en">The map could not load. The pinned cities are listed below.</span><span class="zh">地图没能加载，去过的城市列在下面。</span>';
+}
 }
 </script>
+
 </body>
 </html>
