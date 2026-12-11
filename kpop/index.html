@@ -76,14 +76,14 @@ footer{text-align:center;color:var(--ink-mute);font-size:13px;margin-top:40px}
   <nav class="az" id="az" aria-label="A to Z"></nav>
   <div id="list"></div>
 
-  <footer><span class="en">Fan-made pages, not official. Cover art is original illustration.</span><span class="zh">粉丝自制页面，非官方。封面为原创插画。</span></footer>
+  <footer><span class="en">Fan-made pages, not official. Album covers belong to their labels.</span><span class="zh">粉丝自制页面，非官方。专辑封面版权归原唱片公司所有。</span></footer>
 </div>
 
 <script>
 {
 const ARTISTS=[
  {n:'NewJeans',ko:'뉴진스',href:'newjeans/',debut:2022,co:'ADOR',count:6,bg:'#a8d8ff',disc:'#2f5fa8',icon:'👖'},
- {n:'Hearts2Hearts',ko:'하츠투하츠',href:'hearts2hearts/',debut:2025,co:'SM Entertainment',count:7,bg:'#ffc2d6',disc:'#ff4f8b',icon:'💞'}
+ {n:'Hearts2Hearts',ko:'하츠투하츠',href:'hearts2hearts/',debut:2025,co:'SM Entertainment',count:6,bg:'#ffc2d6',disc:'#ff4f8b',icon:'💞'}
 ].sort((a,b)=>a.n.localeCompare(b.n,'en',{sensitivity:'base'}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const groups={};ARTISTS.forEach(a=>{const L=a.n[0].toUpperCase();(groups[L]=groups[L]||[]).push(a)});

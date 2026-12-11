@@ -25,7 +25,7 @@
   </div>
   <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
 </main>
-<footer><span>收录正式发行的专辑与单曲，曲目信息整理自公开资料，如有出入以官方为准。封面为原创插画，并非官方设计。</span><span>← → 切换 · Enter 打开</span></footer>
+<footer><span>收录正式发行的专辑与单曲，曲目信息整理自公开资料，如有出入以官方为准。专辑封面版权归原唱片公司所有，仅作粉丝收藏展示。</span><span>← → 切换 · Enter 打开</span></footer>
 
 <section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
   <div class="dgrid">
@@ -42,14 +42,14 @@
 <script>
 const AM=q=>'https://music.apple.com/search?term='+encodeURIComponent('NewJeans '+q);
 window.SHELF={
- artist:'NewJeans',short:'NJ',start:2,
+ artist:'NewJeans',short:'NJ',start:3,
  albums:[
-  {id:'new-jeans',t:'New Jeans',k:'第 1 张迷你专辑',d:'2022-08-01',bg:'#bcd6ff',b2:'#2f5fa8',fg:'#0e1f3d',tr:[['Attention','主打'],['Hype Boy','主打'],['Cookie','主打'],['Hurt','']],am:AM('New Jeans EP')},
-  {id:'omg',t:'OMG',k:'单曲专辑',d:'2023-01-02',bg:'#ffd6e8',b2:'#ff5fa2',fg:'#4a1030',tr:[['OMG','主打'],['Ditto','先发单曲']],am:AM('OMG')},
-  {id:'get-up',t:'Get Up',k:'第 2 张迷你专辑',d:'2023-07-21',bg:'#bfe9ff',b2:'#2fa8f0',fg:'#0b2b44',tr:[['New Jeans',''],['Super Shy','主打'],['ETA','主打'],['Cool With You','主打'],['Get Up',''],['ASAP','']],am:AM('Get Up')},
-  {id:'gods',t:'GODS',k:'合作单曲',d:'2023-10-04',bg:'#1c1a16',b2:'#e9c46a',fg:'#fff3d6',tr:[['GODS','']],am:AM('GODS')},
-  {id:'how-sweet',t:'How Sweet',k:'单曲专辑',d:'2024-05-24',bg:'#3b2420',b2:'#ff8fc0',fg:'#ffeaf2',tr:[['How Sweet','主打'],['Bubble Gum','先发单曲']],am:AM('How Sweet')},
-  {id:'supernatural',t:'Supernatural',k:'日本单曲',d:'2024-06-21',bg:'#20123d',b2:'#9fd7ff',fg:'#f2ecff',tr:[['Supernatural','主打'],['Right Now','']],am:AM('Supernatural')}
+  {id:'new-jeans',t:'New Jeans',k:'第 1 张迷你专辑',d:'2022-08-01',img:'covers/new-jeans.jpg',bg:'#a6a9c9',b2:'#4d5491',fg:'#1a1d3d',tr:[['Attention','主打'],['Hype Boy','主打'],['Cookie','主打'],['Hurt','']],am:AM('New Jeans EP')},
+  {id:'ditto',t:'Ditto',k:'先行单曲',d:'2022-12-19',img:'covers/ditto.jpg',bg:'#b3243c',b2:'#ffc7d1',fg:'#fff',tr:[['Ditto','主打']],am:AM('Ditto')},
+  {id:'omg',t:'OMG',k:'单曲专辑',d:'2023-01-02',img:'covers/omg.jpg',bg:'#424242',b2:'#bdbdbd',fg:'#fff',tr:[['OMG','主打'],['Ditto','先发单曲']],am:AM('OMG')},
+  {id:'get-up',t:'Get Up',k:'第 2 张迷你专辑',d:'2023-07-21',img:'covers/get-up.jpg',bg:'#8da4b4',b2:'#6eb4da',fg:'#10222e',tr:[['New Jeans',''],['Super Shy','主打'],['ETA','主打'],['Cool With You','主打'],['Get Up',''],['ASAP','']],am:AM('Get Up')},
+  {id:'how-sweet',t:'How Sweet',k:'单曲专辑',d:'2024-05-24',img:'covers/how-sweet.jpg',bg:'#4d5254',b2:'#04ae8d',fg:'#fff',tr:[['How Sweet','主打'],['Bubble Gum','先发单曲']],am:AM('How Sweet')},
+  {id:'supernatural',t:'Supernatural',k:'日本单曲',d:'2024-06-21',img:'covers/supernatural.jpg',bg:'#59564f',b2:'#be4899',fg:'#fff',tr:[['Supernatural','主打'],['Right Now','']],am:AM('Supernatural')}
  ],
  art:{
   'new-jeans':(a,k)=>{let s='';for(let i=-10;i<20;i++)s+=`<path d="M${i*7} 0l40 100" stroke="#fff" stroke-width="1.6" opacity=".22"/>`;
@@ -60,8 +60,6 @@ window.SHELF={
   'get-up':a=>{const cl=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="0" cy="0" r="8"/><circle cx="9" cy="-4" r="10"/><circle cx="19" cy="1" r="7"/><rect x="-4" y="0" width="26" height="7" rx="3.5"/></g>`;let b='';
    for(let i=0;i<7;i++)b+=`<circle cx="${18+i*11}" cy="${90-(i*17)%34}" r="${2+i%3}" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>`;
    return `<rect width="100" height="100" fill="${a.bg}"/><circle cx="70" cy="70" r="40" fill="${a.b2}" opacity=".35"/>${cl(18,44,1.2)}${cl(58,30,.9)}${cl(60,62,1.4)}${b}`},
-  'gods':a=>{let s='';for(let i=0;i<24;i++){const t=i*Math.PI/12;s+=`<path d="M50 62 ${50+80*Math.cos(t-.05)} ${62+80*Math.sin(t-.05)} ${50+80*Math.cos(t+.05)} ${62+80*Math.sin(t+.05)}z" fill="${a.b2}" opacity="${i%2?.12:.3}"/>`}
-   return `<rect width="100" height="100" fill="${a.bg}"/>${s}<circle cx="50" cy="62" r="16" fill="${a.b2}"/><circle cx="50" cy="62" r="11" fill="none" stroke="${a.bg}" stroke-width="1.5"/><path d="M50 53l2.5 6.5 7 .5-5.4 4.4 1.8 6.8L50 67.4l-5.9 3.8 1.8-6.8-5.4-4.4 7-.5z" fill="${a.bg}"/>`},
   'how-sweet':(a,k)=>{const g=k.uid();
    return `<defs><radialGradient id="${g}" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffd3e6"/><stop offset="1" stop-color="${a.b2}"/></radialGradient></defs><rect width="100" height="100" fill="${a.bg}"/><path d="M0 74c14-6 22 6 34 0s20-8 32-2 24 4 34-2v30H0z" fill="#5a3a32"/><circle cx="58" cy="50" r="27" fill="url(#${g})"/><ellipse cx="49" cy="40" rx="7" ry="4" fill="#fff" opacity=".6" transform="rotate(-30 49 40)"/><circle cx="22" cy="30" r="5" fill="${a.b2}" opacity=".7"/><circle cx="30" cy="20" r="2.5" fill="${a.b2}" opacity=".5"/>`},
   'supernatural':a=>{let s='';for(let i=0;i<26;i++)s+=`<circle cx="${(i*37)%100}" cy="${(i*29)%100}" r="${i%4?.5:1}" fill="#fff" opacity=".8"/>`;

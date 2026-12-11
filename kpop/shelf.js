@@ -1,5 +1,6 @@
 /* Shared record-shelf logic. Each artist page sets window.SHELF before loading this file:
-   { artist, short, start, albums:[{id,t,k,d,bg,b2,fg,tr:[[title,tag]],am}], art:{[id]:(album,kit)=>svgInnerMarkup} } */
+   { artist, short, start, albums:[{id,t,k,d,bg,b2,fg,img,tr:[[title,tag]],am}], art:{[id]:(album,kit)=>svgInnerMarkup} }
+   img is a cover photo path; without it the album's drawn art from `art` is used. bg/b2/fg colour the spine and disc label. */
 {
 const S=window.SHELF,A=S.albums;
 const HP='M0 .3C0-.08.48-.12.5.22.52-.12 1-.08 1 .3 1 .62.62.8.5 1 .38.8 0 .62 0 .3z';
@@ -8,7 +9,7 @@ const kit={heart:(x,y,s,f,o='')=>`<path d="${HP}" transform="translate(${x-s/2} 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const yr=d=>d.replace(/-/g,'.');
 const $=id=>document.getElementById(id);
-const cover=a=>`<svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S.art[a.id](a,kit)}</svg><div class="ct" style="color:${a.fg}"><div><small>${esc(S.artist)}</small><strong>${esc(a.t)}</strong></div><span><b>${esc(a.k)}</b><b>${yr(a.d)}</b></span></div>`;
+const cover=a=>a.img?`<img class="art" src="${esc(a.img)}" alt="${esc(S.artist+' – '+a.t)}" decoding="async" draggable="false">`:`<svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S.art[a.id](a,kit)}</svg><div class="ct" style="color:${a.fg}"><div><small>${esc(S.artist)}</small><strong>${esc(a.t)}</strong></div><span><b>${esc(a.k)}</b><b>${yr(a.d)}</b></span></div>`;
 const spine=(a,c)=>`<div class="f side ${c}" style="background:${a.bg};color:${a.fg}"><i>${esc(S.short)}</i><b>${esc(a.t)}</b><s style="color:${a.b2}"></s></div>`;
 
 const stage=$('stage');
