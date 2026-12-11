@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Semi-solid-state battery aging · Oscar Kang</title>
+<meta name="description" content="Undergraduate thesis at Zhejiang University on aging of 12 Ah semi-solid-state batteries: test plan, methods and tools.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔋</text></svg>">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pill" href="../../" data-magnetic><span class="en">← Home</span><span class="zh">← 返回主页</span></a>
+    <div class="tools">
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false" data-magnetic><span>☀️</span></button>
+      <div class="lang" role="group" aria-label="Language" data-magnetic>
+        <button type="button" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+  <div class="bento">
+
+    <div class="tile p2 s4 hero" data-noreveal style="view-transition-name:vt-battery">
+      <div class="label"><span class="en">Undergraduate thesis · ZJU · Oct 2025 – Jun 2026</span><span class="zh">本科毕业论文 · 浙江大学 · 2025.10–2026.06</span></div>
+      <h1><span class="en">Aging of Semi-Solid-State Batteries</span><span class="zh">半固态电池老化特性实验研究</span></h1>
+      <div><span class="badge"><span class="en">Advisor: Prof. Rui Huang</span><span class="zh">指导教师：黄瑞教授</span></span></div>
+      <div class="nums"><b><span data-count="12">12</span> Ah</b><b><span class="en"><span data-count="9">9</span> conditions</span><span class="zh"><span data-count="9">9</span> 组工况</span></b><b>HPPC</b><b>EIS</b></div>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">Test plan</span><span class="zh">测试方案</span></div>
+      <h2><span class="en">3 temperatures × 3 rate combinations</span><span class="zh">3 个温度 × 3 种倍率组合</span></h2>
+      <div class="matrix"><div class="h"></div><div class="h"><span class="en">Rate A</span><span class="zh">倍率 A</span></div><div class="h"><span class="en">Rate B</span><span class="zh">倍率 B</span></div><div class="h"><span class="en">Rate C</span><span class="zh">倍率 C</span></div><div class="h"><span class="en">Temp 1</span><span class="zh">温度 1</span></div><div class="c">✓</div><div class="c">✓</div><div class="c">✓</div><div class="h"><span class="en">Temp 2</span><span class="zh">温度 2</span></div><div class="c">✓</div><div class="c">✓</div><div class="c">✓</div><div class="h"><span class="en">Temp 3</span><span class="zh">温度 3</span></div><div class="c">✓</div><div class="c">✓</div><div class="c">✓</div></div>
+      <p class="meta" style="margin-top:10px"><span class="en">Exact temperatures and charge/discharge rates to be added.</span><span class="zh">具体温度和充放电倍率待补充。</span></p>
+    </div>
+    <div class="tile s2">
+      <div class="label"><span class="en">What I did</span><span class="zh">我做了什么</span></div>
+      <ol class="steps">
+        <li><span><b><span class="en">Designed the cycling plan</span><span class="zh">设计循环工况</span></b><span class="en">Nine aging conditions across temperature and rate.</span><span class="zh">覆盖温度与倍率的 9 组老化工况。</span></span></li>
+        <li><span><b><span class="en">Tracked capacity and heat</span><span class="zh">跟踪容量与温升</span></b><span class="en">Capacity and discharge temperature-rise tests.</span><span class="zh">容量测试和放电温升测试。</span></span></li>
+        <li><span><b>HPPC → <span class="en">DC resistance</span><span class="zh">直流内阻</span></b><span class="en">Computed DC resistance from pulse tests.</span><span class="zh">依据 HPPC 脉冲计算直流内阻。</span></span></li>
+        <li><span><b>EIS → ZView</b><span class="en">Fitted impedance spectra to an equivalent circuit.</span><span class="zh">用 ZView 拟合等效电路。</span></span></li>
+        <li><span><b>Origin</b><span class="en">Analyzed capacity fade, impedance and temperature trends.</span><span class="zh">分析容量衰减、阻抗变化和温升趋势。</span></span></li>
+      </ol>
+    </div>
+    <div class="tile s2" style="padding:0;border:0;box-shadow:none;background:none">
+      <div class="pending"><div class="ico">🚧</div><strong><span class="en">Result curves</span><span class="zh">结果曲线</span></strong>
+      <p><span class="en">Capacity fade and impedance plots will go here.</span><span class="zh">这里之后会放容量衰减和阻抗变化曲线。</span></p></div>
+    </div>
+    <div class="tile s2" style="padding:0;border:0;box-shadow:none;background:none">
+      <div class="pending"><div class="ico">🚧</div><strong><span class="en">Lab photos</span><span class="zh">实验照片</span></strong>
+      <p><span class="en">Photos of the test bench will go here.</span><span class="zh">这里之后会放测试台架的照片。</span></p></div>
+    </div>
+    <div class="tile edu2 s4" data-href="../../zju/">
+      <div class="label"><span class="en">Part of</span><span class="zh">所属</span></div>
+      <h2>🎓 <span class="en">Zhejiang University · B.Eng. thesis</span><span class="zh">浙江大学 · 本科毕业论文</span></h2>
+      <a class="more" href="../../zju/" aria-label="Zhejiang University">→</a>
+    </div>
+  </div>
+  <footer><span class="en">© 2026 Junyi (Oscar) Kang</span><span class="zh">© 2026 康俊逸</span></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

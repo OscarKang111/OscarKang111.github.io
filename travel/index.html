@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Travel · Oscar Kang</title>
+<meta name="description" content="Cities Junyi (Oscar) Kang has visited. Travel notes in progress.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pill" href="../" data-magnetic><span class="en">← Home</span><span class="zh">← 返回主页</span></a>
+    <div class="tools">
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false" data-magnetic><span>☀️</span></button>
+      <div class="lang" role="group" aria-label="Language" data-magnetic>
+        <button type="button" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+  <div class="bento">
+
+    <div class="tile s4 hero" id="city" data-noreveal style="view-transition-name:vt-city"></div>
+    <div class="s4" id="city-pending">
+      <div class="pending"><div class="ico">🚧</div><strong><span class="en">Travel notes coming soon</span><span class="zh">此块等待开发</span></strong>
+      <p><span class="en">Photos and stories from this trip will go here.</span><span class="zh">这里之后会放这座城市的照片和游记。</span></p></div>
+    </div>
+    <div class="tile travel s4">
+      <div class="label"><span class="en">More places</span><span class="zh">其他城市</span></div>
+      <div class="places" id="more"></div>
+      <p class="meta" style="margin-top:12px"><a href="../#travel"><span class="en">← Back to the map</span><span class="zh">← 回到旅行地图</span></a></p>
+    </div>
+  </div>
+  <footer><span class="en">© 2026 Junyi (Oscar) Kang</span><span class="zh">© 2026 康俊逸</span></footer>
+</div>
+<script src="../assets/site.js"></script>
+<script>
+{
+const CITIES = {
+  "london": { en: "London", zh: "伦敦", cen: "United Kingdom", czh: "英国", e: "🇬🇧", c: "var(--sky)" },
+  "san-francisco": { en: "San Francisco", zh: "旧金山", cen: "United States", czh: "美国", e: "🌉", c: "var(--coral)" },
+  "las-vegas": { en: "Las Vegas", zh: "拉斯维加斯", cen: "United States", czh: "美国", e: "🎰", c: "var(--lilac)" },
+  "ho-chi-minh-city": { en: "Ho Chi Minh City", zh: "胡志明市", cen: "Vietnam", czh: "越南", e: "🛵", c: "var(--leaf)" },
+  "hanoi": { en: "Hanoi", zh: "河内", cen: "Vietnam", czh: "越南", e: "🍜", c: "var(--rose)" }
+};
+const OTHERS = [["../la/", "Los Angeles", "洛杉矶"], ["../ningbo/", "Ningbo (home)", "宁波（家乡）"]];
+const L = (en, zh) => `<span class="en">${en}</span><span class="zh">${zh}</span>`;
+const hero = document.getElementById("city"), more = document.getElementById("more");
+function render() {
+  const id = location.hash.slice(1), c = CITIES[id];
+  document.getElementById("city-pending").hidden = !c;
+  if (c) {
+    hero.style.background = c.c;
+    hero.innerHTML = `<div class="label">${L(c.cen, c.czh)}</div><h1>${c.e} ${L(c.en, c.zh)}</h1><p class="lead">${L("One of the cities pinned on my travel map.", "旅行地图上打卡过的城市之一。")}</p>`;
+    document.title = c.en + " · Oscar Kang";
+  } else {
+    hero.style.background = "var(--card)";
+    hero.innerHTML = `<div class="label">${L("Travel", "旅行")}</div><h1>✈️ ${L("Places I've been", "我去过的地方")}</h1><p class="lead">${L("Pick a city.", "选一座城市看看。")}</p>`;
+    document.title = "Travel · Oscar Kang";
+  }
+  more.innerHTML = Object.entries(CITIES).filter(([k]) => k !== id).map(([k, v]) => `<a href="#${k}">${v.e} ${L(v.en, v.zh)}</a>`).join("") +
+    OTHERS.map(([h, en, zh]) => `<a href="${h}">📍 ${L(en, zh)}</a>`).join("");
+  scrollTo({ top: 0 });
+}
+render();
+addEventListener("hashchange", () => document.startViewTransition ? document.startViewTransition(render) : render());
+}
+</script>
+</body>
+</html>
