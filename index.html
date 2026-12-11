@@ -114,7 +114,14 @@ p, li { font-size: 14.5px; color: var(--ink-soft); }
 .hobby { background: var(--coral); }
 .hobby ul { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
 .hobby li { display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.7); border: 1.5px solid var(--ink); border-radius: 12px; padding: 9px 12px; color: var(--ink); font-size: 14.5px; }
-.hobby li span:first-child { font-size: 20px; }
+.hobby li { padding: 0; overflow: hidden; transition: background .15s; }
+.hobby li a { display: flex; gap: 10px; align-items: center; width: 100%; padding: 9px 12px; text-decoration: none; min-height: 44px; }
+.hobby li a::after { content: "→"; margin-left: auto; font-weight: 700; transition: transform .15s; }
+.hobby li:hover { background: var(--white); }
+.hobby li:hover a::after { transform: translateX(3px); }
+.hobby li a > span:first-child { font-size: 20px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .travel { background: var(--white); }
 .map-box { margin-top: 12px; border: 2px solid var(--ink); border-radius: 16px; background: #dff1fb; height: 360px; position: relative; overflow: hidden; }
@@ -340,13 +347,13 @@ footer { text-align: center; color: var(--ink-mute); font-size: 13px; margin-top
     <div class="tile hobby s2">
       <div class="label"><span class="en">Off the clock</span><span class="zh">个人爱好</span></div>
       <ul>
-        <li><span>🎧</span><span><span class="en">K-pop on repeat</span><span class="zh">听 K-POP</span></span></li>
-        <li><span>📻</span><span><span class="en">Classic Cantopop and Mandopop hits</span><span class="zh">听港台金曲</span></span></li>
-        <li><span>✈️</span><span><span class="en">Traveling, with 6 cities pinned so far (plus home)</span><span class="zh">去旅行，目前打卡 6 座城市（不算家乡）</span></span></li>
+        <li><a href="kpop/"><span>🎧</span><span><span class="en">K-pop on repeat</span><span class="zh">听 K-POP</span></span></a></li>
+        <li><a href="cantopop/"><span>📻</span><span><span class="en">Classic Cantopop and Mandopop hits</span><span class="zh">听港台金曲</span></span></a></li>
+        <li><a href="#travel"><span>✈️</span><span><span class="en">Traveling, with 6 cities pinned so far (plus home)</span><span class="zh">去旅行，目前打卡 6 座城市（不算家乡）</span></span></a></li>
       </ul>
     </div>
 
-    <div class="tile travel s4">
+    <div class="tile travel s4" id="travel">
       <div class="label"><span class="en">Travel map</span><span class="zh">旅行地图</span></div>
       <h2><span class="en">Places I've been</span><span class="zh">我去过的地方</span></h2>
       <div class="map-box">

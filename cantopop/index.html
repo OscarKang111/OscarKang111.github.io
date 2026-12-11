@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantopop &amp; Mandopop · Oscar Kang</title>
+<meta name="description" content="Oscar Kang's favourite classic Cantopop and Mandopop artists.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Same chunky bento look as the homepage: outlined tiles, hard offset shadows, paper ground */
+:root{color-scheme:light;--paper:#f3efe6;--ink:#1a1a1a;--ink-soft:#4a4740;--ink-mute:#77736a;--white:#fff;--coral:#ff9b73;--font:"Space Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-text-size-adjust:100%}
+body.zh .en,body:not(.zh) .zh{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid #4d7cff;outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);background:var(--white);padding:7px 16px;font-weight:700;font-size:14px;text-decoration:none;min-height:40px}
+.pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:3px 3px 0 var(--ink);background:var(--white)}
+.lang button{border:0;background:transparent;font:700 14px var(--font);padding:7px 14px;cursor:pointer;color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.tile{border:2px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);padding:22px;background:var(--white);position:relative;overflow:hidden}
+.hero{background:var(--coral);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.label{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--ink-soft)}
+h1{font-size:clamp(36px,5vw,54px);line-height:1.02;letter-spacing:-1px;margin-top:10px;text-wrap:balance}
+.hero p{font-size:16px;margin-top:12px;max-width:460px}
+.stack{display:flex;align-items:flex-end}
+.stack span{width:58px;height:74px;border:2px solid var(--ink);border-radius:8px;margin-left:-18px;box-shadow:3px 3px 0 var(--ink)}
+.az{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 6px}
+.az a,.az span{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
+.az a{border:2px solid var(--ink);background:var(--white);box-shadow:2px 2px 0 var(--ink)}
+.az a:hover{background:var(--ink);color:var(--white)}
+.az span{color:#bdb8ad}
+.group{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;margin-top:26px;align-items:start}
+.letter{font-size:52px;font-weight:700;line-height:1;letter-spacing:-2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.sleeve{position:relative;width:96px;height:96px}
+.sleeve i{position:absolute;inset:6px -14px 6px 20px;border-radius:50%;background:repeating-radial-gradient(circle,#1b1620 0 1px,#2c2631 1px 2px);transition:transform .35s}
+.sleeve i::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--disc)}
+.sleeve b{position:absolute;inset:0;border:2px solid var(--ink);border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:30px}
+.card:hover .sleeve i{transform:translateX(16px) rotate(90deg)}
+.empty{display:flex;gap:24px;align-items:center;margin-top:22px}.empty h2{font-size:24px}.empty p{color:var(--ink-mute)}
+.card h2{font-size:24px;line-height:1.1}
+.card .ko{font-size:14px;color:var(--ink-soft)}
+.card .meta{font-size:13px;color:var(--ink-mute);margin-top:6px}
+.card .go{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;background:var(--ink);color:var(--white);border-radius:999px;padding:3px 12px}
+footer{text-align:center;color:var(--ink-mute);font-size:13px;margin-top:40px}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.stack{display:none}.group{grid-template-columns:minmax(0,1fr);gap:8px}.letter{font-size:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.sleeve i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pill" href="../"><span class="en">← Home</span><span class="zh">← 返回主页</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true">EN</button>
+      <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+
+  <div class="tile hero">
+    <div>
+      <div class="label"><span class="en">Off the clock · Classic hits</span><span class="zh">个人爱好 · 听港台金曲</span></div>
+      <h1><span class="en">Cantopop &amp; Mandopop classics</span><span class="zh">我常听的港台金曲</span></h1>
+      <p><span class="en">The record shelf for this corner is still being sorted. Artists will show up here, A to Z.</span><span class="zh">这一格唱片架还在整理中，之后歌手会按 A–Z 排在这里。</span></p>
+    </div>
+    <div class="stack" aria-hidden="true" id="stack"></div>
+  </div>
+
+  <div class="tile empty"><div class="sleeve" style="--bg:#ffd84d;--disc:#e8423f"><i></i><b>📻</b></div><div><h2><span class="en">Coming soon</span><span class="zh">敬请期待</span></h2><p><span class="en">No artists added yet.</span><span class="zh">还没有添加歌手。</span></p></div></div>
+
+  <footer><span class="en">© 2026 Junyi (Oscar) Kang</span><span class="zh">© 2026 康俊逸</span></footer>
+</div>
+
+<script>
+{
+document.getElementById('stack').innerHTML='<span style="background:#ffd84d"></span><span style="background:#9be1d6"></span><span style="background:#c7b8ff"></span>';
+function setLang(l){document.body.classList.toggle('zh',l==='zh');document.documentElement.lang=l==='zh'?'zh-CN':'en';
+ document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');document.getElementById('btn-zh').setAttribute('aria-pressed',l==='zh');
+ try{localStorage.setItem('jk-lang',l)}catch(e){}}
+document.getElementById('btn-en').onclick=()=>setLang('en');
+document.getElementById('btn-zh').onclick=()=>setLang('zh');
+let saved=null;try{saved=localStorage.getItem('jk-lang')}catch(e){}
+setLang(saved==='zh'?'zh':'en');
+}
+</script>
+</body>
+</html>
