@@ -234,6 +234,7 @@
       <ul>
         <li><a href="kpop/"><span>🎧</span><span><span class="en">K-pop on repeat</span><span class="zh">听 K-POP</span></span></a></li>
         <li><a href="cantopop/"><span>📻</span><span><span class="en">Classic Cantopop and Mandopop hits</span><span class="zh">听港台金曲</span></span></a></li>
+        <li><a href="western/"><span>🎙️</span><span><span class="en">Western pop favourites</span><span class="zh">听欧美流行</span></span></a></li>
         <li><a href="#travel"><span>✈️</span><span><span class="en">Traveling, with 6 cities pinned so far (plus home)</span><span class="zh">去旅行，目前打卡 6 座城市（不算家乡）</span></span></a></li>
       </ul>
     </div>
@@ -290,7 +291,13 @@ document.getElementById("copy-email").addEventListener("click", () => {
 const NS = "http://www.w3.org/2000/svg";
 const box = document.querySelector(".map-box");
 const tip = document.createElement("div"); tip.className = "pin-tip"; box.append(tip);
+function mergeTaiwan() {
+  /* Taiwan is part of China: merge its outline into China's so they highlight and label as one country */
+  const cn = document.querySelector('#map [data-code="CN"]'), tw = document.querySelector('#map [data-code="TW"]');
+  if (cn && tw) { cn.setAttribute("d", cn.getAttribute("d") + " " + tw.getAttribute("d")); tw.remove(); }
+}
 function drawRoutes() {
+  mergeTaiwan();
   const markers = [...document.querySelectorAll("#map .jvm-marker")];
   if (markers.length !== PLACES.length) return;
   const layer = markers[0].parentNode, svg = layer.parentNode;
@@ -325,6 +332,11 @@ function drawRoutes() {
   svg.append(pins);
 }
 
+const regionName = code => {
+  try { return new Intl.DisplayNames([lang() === "zh" ? "zh-CN" : "en"], { type: "region" }).of(code); }
+  catch (e) { return null; }
+};
+
 try {
   new jsVectorMap({
     selector: "#map",
@@ -335,7 +347,10 @@ try {
     markers: PLACES.map(p => ({ name: p.en, coords: p.coords })),
     markerStyle: { initial: { fill: "transparent", stroke: "transparent", strokeWidth: 0, r: 1 }, hover: { fill: "transparent" } },
     onMarkerTooltipShow(event) { event.preventDefault(); },
-    onRegionTooltipShow(event) { event.preventDefault(); }
+    onRegionTooltipShow(event, tooltip, code) {
+      const name = regionName(code);
+      if (name) tooltip.text(name); else event.preventDefault();
+    }
   });
   document.getElementById("map-fallback").hidden = true;
   let rt; const redraw = () => { clearTimeout(rt); rt = setTimeout(drawRoutes, 120); };
