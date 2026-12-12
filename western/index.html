@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Western pop · Oscar Kang</title>
+<meta name="description" content="Oscar Kang's favourite Western pop artists. Each artist opens a record shelf.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* page-only pieces on top of the shared site look */
+.khero{background:var(--coral);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.khero h1{font-size:clamp(36px,5vw,54px)}
+.khero p{font-size:16px;margin-top:12px;max-width:460px;color:var(--ink)}
+.stack{display:flex;align-items:flex-end;padding-left:18px}
+.stack span{width:58px;height:74px;border:2px solid var(--line);border-radius:8px;margin-left:-18px;box-shadow:3px 3px 0 var(--line);transition:transform .3s}
+.khero:hover .stack span:nth-child(odd){transform:translateY(-8px) rotate(-4deg)}
+.khero:hover .stack span:nth-child(even){transform:translateY(-4px) rotate(3deg)}
+.az{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 6px}
+.az a,.az span{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
+.az a{border:2px solid var(--line);background:var(--card);box-shadow:2px 2px 0 var(--line);transition:background .15s,color .15s}
+.az a:hover{background:var(--ink);color:var(--paper)}
+.az span{color:var(--ink-mute);opacity:.5}
+.group{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;margin-top:26px;align-items:start}
+.letter{font-size:52px;font-weight:700;line-height:1;letter-spacing:-2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;text-decoration:none}
+.sleeve{position:relative;width:96px;height:96px}
+.sleeve i{position:absolute;inset:6px -14px 6px 20px;border-radius:50%;background:repeating-radial-gradient(circle,#1b1620 0 1px,#2c2631 1px 2px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sleeve i::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--disc)}
+.sleeve b{position:absolute;inset:0;border:2px solid var(--line);border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:30px}
+.card:hover .sleeve i{transform:translateX(22px) rotate(140deg)}
+.card h2{font-size:24px;line-height:1.1;margin:0}
+.card .ko{font-size:14px;color:var(--ink-soft)}
+.card .meta{margin-top:6px}
+.card .go{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px}
+.empty{display:flex;gap:24px;align-items:center;margin-top:22px}.empty h2{font-size:24px}.empty p{color:var(--ink-mute)}
+footer{margin-top:40px}
+@media(max-width:600px){.khero{grid-template-columns:minmax(0,1fr)}.stack{display:none}.group{grid-template-columns:minmax(0,1fr);gap:8px}.letter{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="pill" href="../" data-magnetic><span class="en">← Home</span><span class="zh">← 返回主页</span></a>
+    <div class="tools">
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Dark mode" aria-pressed="false" data-magnetic><span>☀️</span></button>
+      <div class="lang" role="group" aria-label="Language" data-magnetic>
+        <button type="button" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tile khero" data-reveal>
+    <div>
+      <div class="label"><span class="en">Off the clock · Western pop</span><span class="zh">个人爱好 · 听欧美流行</span></div>
+      <h1><span class="en">My Western pop artists</span><span class="zh">我常听的欧美歌手</span></h1>
+      <p><span class="en">Sorted A to Z. Pick an artist to open their record shelf, then pull out a vinyl to see the tracklist.</span><span class="zh">按首字母 A–Z 排列。点进一位歌手，就能翻 TA 的唱片架，抽出黑胶看曲目。</span></p>
+    </div>
+    <div class="stack" aria-hidden="true" id="stack"></div>
+  </div>
+
+  <nav class="az" id="az" aria-label="A to Z"></nav>
+  <div id="list"></div>
+
+  <footer><span class="en">Album covers belong to their labels.</span><span class="zh">专辑封面版权归原唱片公司所有。</span></footer>
+</div>
+
+<script>
+{
+const ARTISTS=[
+ {n:'Bruno Mars',ko:'布鲁诺·马尔斯',href:'bruno-mars/',debut:2010,co:'Atlantic Records',count:5,bg:'var(--sun)',disc:'#8d181c',icon:'🎩'},
+ {n:'The Weeknd',ko:'威肯',href:'the-weeknd/',debut:2011,co:'XO / Republic',count:5,bg:'var(--coral)',disc:'#d00634',icon:'🌃'}
+].sort((a,b)=>(a.key||a.n).localeCompare(b.key||b.n,'en',{sensitivity:'base'}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groups={};ARTISTS.forEach(a=>{const L=(a.key||a.n)[0].toUpperCase();(groups[L]=groups[L]||[]).push(a)});
+document.getElementById('az').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(L=>groups[L]?`<a href="#letter-${L}">${L}</a>`:`<span aria-hidden="true">${L}</span>`).join('');
+document.getElementById('list').innerHTML=Object.keys(groups).sort().map(L=>`<section class="group" id="letter-${L}"><div class="letter">${L}</div><div class="cards">${groups[L].map(a=>`
+ <a class="tile card" data-reveal href="${esc(a.href)}" style="background:${a.bg}">
+  <div class="sleeve" style="--bg:${a.bg};--disc:${a.disc}"><i></i><b>${a.icon}</b></div>
+  <div><h2>${esc(a.n)}</h2><div class="ko">${esc(a.ko)}</div>
+  <div class="meta"><span class="en">Debuted ${a.debut} · ${esc(a.co)}</span><span class="zh">${a.debut} 年出道 · ${esc(a.co)}</span></div>
+  <span class="go"><span class="en">${a.count} releases on the shelf →</span><span class="zh">唱片架上 ${a.count} 张作品 →</span></span></div>
+ </a>`).join('')}</div></section>`).join('');
+document.getElementById('stack').innerHTML=ARTISTS.map(a=>`<span style="background:${a.bg}"></span>`).join('')+'<span style="background:var(--sun)"></span>';
+}
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

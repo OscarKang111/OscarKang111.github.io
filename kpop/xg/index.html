@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XG 唱片架 · Oscar Kang</title>
+<meta name="description" content="Oscar 的 XG 歌单：3D 唱片架，点封面抽出黑胶，打开查看曲目。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/shelf.css">
+</head>
+<body>
+<header>
+  <div class="brand"><a class="back" href="../">← K-POP</a>XG 唱片架</div>
+</header>
+<main>
+  <div class="stage" id="stage" aria-label="唱片架，用左右方向键切换专辑"><div class="floor"></div><div class="lip"></div></div>
+  <div class="caption">
+    <button class="nav" id="prev" aria-label="上一张">←</button>
+    <div id="cap" aria-live="polite"></div>
+    <button class="nav" id="next" aria-label="下一张">→</button>
+  </div>
+  <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
+</main>
+<footer><span>曲目信息整理自公开资料，如有出入以官方为准。专辑封面版权归原唱片公司所有，仅作粉丝收藏展示。</span><span>← → 切换 · Enter 打开</span></footer>
+
+<section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
+  <div class="dgrid">
+    <button class="back-btn" id="close">← 回到唱片架</button>
+    <div class="dtx">
+      <p class="k" id="dk"></p><p class="ar" id="dar"></p><h1 id="dt"></h1><p class="meta" id="dm"></p>
+      <ol id="dl"></ol>
+      <div class="acts"><button id="play">▶ 转动唱片</button><a id="am" href="#" target="_blank" rel="noopener">在 Apple Music 收听 ↗</a></div>
+    </div>
+    <div class="dart"><div class="ddisc"><div class="rot"><div class="spin"></div><div class="lab" id="dlab"></div></div></div><div class="dcov" id="dcov"></div></div>
+  </div>
+</section>
+
+<script>
+window.SHELF={
+ artist:"XG",short:"XG",start:5,
+ albums:[
+  {"id": "shooting-star", "t": "SHOOTING STAR", "k": "单曲", "d": "2023-01-25", "img": "covers/shooting-star.jpg", "bg": "#bed8f8", "b2": "#8dd5ff", "fg": "#1a1a1a", "tr": [["SHOOTING STAR", "主打"], ["LEFT RIGHT", ""]], "am": "https://music.apple.com/search?term=XG%20SHOOTING%20STAR"},
+  {"id": "new-dna", "t": "NEW DNA", "k": "第 1 张迷你专辑", "d": "2023-09-27", "img": "covers/new-dna.jpg", "bg": "#7db2a4", "b2": "#57a691", "fg": "#1a1a1a", "tr": [["HESONOO", ""], ["X-GENE", ""], ["GRL GVNG", "先发单曲"], ["TGIF", "单曲"], ["NEW DANCE", "单曲"], ["PUPPET SHOW", "单曲"]], "am": "https://music.apple.com/search?term=XG%20NEW%20DNA"},
+  {"id": "woke-up", "t": "WOKE UP", "k": "数字单曲", "d": "2024-05-21", "img": "covers/woke-up.jpg", "bg": "#826b5e", "b2": "#d2ab85", "fg": "#fff", "tr": [["WOKE UP", "主打"]], "am": "https://music.apple.com/search?term=XG%20WOKE%20UP"},
+  {"id": "awe", "t": "AWE", "k": "第 2 张迷你专辑", "d": "2024-11-08", "img": "covers/awe.jpg", "bg": "#0f0f0f", "b2": "#9a9a9a", "fg": "#fff", "tr": [["HOWL", ""], ["HOWLING", "主打"], ["Space Meeting Skit", ""], ["IYKYK", "先发单曲"], ["SOMETHING AIN'T RIGHT", "先发单曲"], ["IN THE RAIN", ""], ["WOKE UP REMIXX", ""], ["IS THIS LOVE", ""]], "am": "https://music.apple.com/search?term=XG%20AWE"},
+  {"id": "the-core", "t": "THE CORE - 核", "k": "第 1 张正规专辑", "d": "2026-01-23", "img": "covers/the-core.jpg", "bg": "#cdcdcc", "b2": "#3a3a3a", "fg": "#1a1a1a", "tr": [["XIGNAL (The Intro)", ""], ["GALA", "先发单曲"], ["ROCK THE BOAT", ""], ["TAKE MY BREATH", ""], ["NO GOOD", ""], ["HYPNOTIZE", "主打"], ["UP NOW", ""], ["O.R.B (Obviously Reads Bro)", ""], ["4 SEASONS", "先发单曲"], ["PS118", ""]], "am": "https://music.apple.com/search?term=XG%20THE%20CORE%20-%20%E6%A0%B8"},
+  {"id": "depends", "t": "DEPENDS", "k": "单曲", "d": "2026-11-06", "img": "covers/depends.jpg", "bg": "#a3a3a6", "b2": "#3c3c40", "fg": "#1a1a1a", "tr": [["DEPENDS", "主打"], ["S.A.D", ""]], "am": "https://music.apple.com/search?term=XG%20DEPENDS"}
+ ]
+};
+</script>
+<script src="../../assets/shelf.js"></script>
+</body>
+</html>

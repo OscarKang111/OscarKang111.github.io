@@ -73,10 +73,13 @@ footer{margin-top:40px}
 {
 const ARTISTS=[
  {n:'NewJeans',ko:'뉴진스',href:'newjeans/',debut:2022,co:'ADOR',count:6,bg:'var(--sky)',disc:'#2f5fa8',icon:'👖'},
- {n:'Hearts2Hearts',ko:'하츠투하츠',href:'hearts2hearts/',debut:2025,co:'SM Entertainment',count:6,bg:'var(--rose)',disc:'#ff4f8b',icon:'💞'}
-].sort((a,b)=>a.n.localeCompare(b.n,'en',{sensitivity:'base'}));
+ {n:'Hearts2Hearts',ko:'하츠투하츠',href:'hearts2hearts/',debut:2025,co:'SM Entertainment',count:6,bg:'var(--rose)',disc:'#ff4f8b',icon:'💞'},
+ {n:'BIGBANG',ko:'빅뱅',href:'bigbang/',debut:2006,co:'YG Entertainment',count:12,bg:'var(--sun)',disc:'#c51310',icon:'👑'},
+ {n:'IU',ko:'아이유',href:'iu/',debut:2008,co:'EDAM Entertainment',count:5,bg:'var(--lilac)',disc:'#8a5bd6',icon:'💜'},
+ {n:'XG',ko:'엑스지',href:'xg/',debut:2022,co:'XGALX',count:6,bg:'var(--mint)',disc:'#1f8a70',icon:'🐺'}
+].sort((a,b)=>(a.key||a.n).localeCompare(b.key||b.n,'en',{sensitivity:'base'}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const groups={};ARTISTS.forEach(a=>{const L=a.n[0].toUpperCase();(groups[L]=groups[L]||[]).push(a)});
+const groups={};ARTISTS.forEach(a=>{const L=(a.key||a.n)[0].toUpperCase();(groups[L]=groups[L]||[]).push(a)});
 document.getElementById('az').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(L=>groups[L]?`<a href="#letter-${L}">${L}</a>`:`<span aria-hidden="true">${L}</span>`).join('');
 document.getElementById('list').innerHTML=Object.keys(groups).sort().map(L=>`<section class="group" id="letter-${L}"><div class="letter">${L}</div><div class="cards">${groups[L].map(a=>`
  <a class="tile card" data-reveal href="${esc(a.href)}" style="background:${a.bg}">

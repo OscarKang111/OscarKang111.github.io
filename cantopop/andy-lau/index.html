@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刘德华 唱片架 · Oscar Kang</title>
+<meta name="description" content="Oscar 的 刘德华 歌单：3D 唱片架，点封面抽出黑胶，打开查看曲目。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/shelf.css">
+</head>
+<body>
+<header>
+  <div class="brand"><a class="back" href="../">← 港台金曲</a>刘德华 唱片架</div>
+</header>
+<main>
+  <div class="stage" id="stage" aria-label="唱片架，用左右方向键切换专辑"><div class="floor"></div><div class="lip"></div></div>
+  <div class="caption">
+    <button class="nav" id="prev" aria-label="上一张">←</button>
+    <div id="cap" aria-live="polite"></div>
+    <button class="nav" id="next" aria-label="下一张">→</button>
+  </div>
+  <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
+</main>
+<footer><span>曲目信息整理自公开资料，如有出入以官方为准。专辑封面版权归原唱片公司所有，仅作粉丝收藏展示。</span><span>← → 切换 · Enter 打开</span></footer>
+
+<section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
+  <div class="dgrid">
+    <button class="back-btn" id="close">← 回到唱片架</button>
+    <div class="dtx">
+      <p class="k" id="dk"></p><p class="ar" id="dar"></p><h1 id="dt"></h1><p class="meta" id="dm"></p>
+      <ol id="dl"></ol>
+      <div class="acts"><button id="play">▶ 转动唱片</button><a id="am" href="#" target="_blank" rel="noopener">在 Apple Music 收听 ↗</a></div>
+    </div>
+    <div class="dart"><div class="ddisc"><div class="rot"><div class="spin"></div><div class="lab" id="dlab"></div></div></div><div class="dcov" id="dcov"></div></div>
+  </div>
+</section>
+
+<script>
+window.SHELF={
+ artist:"刘德华",short:"华仔",start:2,
+ albums:[
+  {"id": "wang-qing-shui", "t": "忘情水", "k": "国语专辑", "d": "1994-04-30", "img": "covers/wang-qing-shui.jpg", "bg": "#3f3d3f", "b2": "#767376", "fg": "#fff", "tr": [["忘情水", "主打"], ["缠绵", ""], ["不该爱上你", ""], ["错怪", ""], ["心酸", ""], ["你是我的温柔", ""], ["痴", ""], ["最孤单的人是我", ""], ["峰回路转", ""], ["想要飞", ""]], "am": "https://music.apple.com/search?term=%E5%88%98%E5%BE%B7%E5%8D%8E%20%E5%BF%98%E6%83%85%E6%B0%B4"},
+  {"id": "mei-li-de-yi-tian", "t": "美丽的一天", "k": "国语专辑", "d": "2002-07-06", "img": "covers/mei-li-de-yi-tian.jpg", "bg": "#a19a8b", "b2": "#b07947", "fg": "#1a1a1a", "tr": [["黑蝙蝠中队", ""], ["练习", "主打"], ["肉麻情歌", ""], ["亲爱的妈妈", ""], ["永远是", ""], ["续集", ""], ["左岸", ""], ["结婚进行曲", ""], ["I Miss You", ""], ["A Better Day", ""], ["天生天养（粤）", ""]], "am": "https://music.apple.com/search?term=%E5%88%98%E5%BE%B7%E5%8D%8E%20%E7%BE%8E%E4%B8%BD%E7%9A%84%E4%B8%80%E5%A4%A9"},
+  {"id": "ji-xu-tan-qing", "t": "继续谈情", "k": "新曲 + 精选", "d": "2005-12-13", "img": "covers/ji-xu-tan-qing.jpg", "bg": "#beb09f", "b2": "#f4af73", "fg": "#1a1a1a", "tr": [["继续谈情（粤）", "主打"], ["下次不敢（国）", ""], ["天比高（粤）", ""], ["我得你（粤）", ""], ["原来我有爱（国）", ""], ["太想爱（国）", ""], ["自作自受（粤）", ""], ["无间道（独唱版）", ""], ["继续谈情…相聚篇", ""], ["我得你（Acapella Mix）", ""], ["那一天（国）", ""], ["继续谈情…分离篇", ""], ["恭喜发财（国）", ""]], "am": "https://music.apple.com/search?term=%E5%88%98%E5%BE%B7%E5%8D%8E%20%E7%BB%A7%E7%BB%AD%E8%B0%88%E6%83%85", "note": "2CD · 28 首曲目", "more": "第二张 CD 另收 15 首粤语精选"}
+ ]
+};
+</script>
+<script src="../../assets/shelf.js"></script>
+</body>
+</html>

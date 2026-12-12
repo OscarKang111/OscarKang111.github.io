@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIGBANG 唱片架 · Oscar Kang</title>
+<meta name="description" content="Oscar 的 BIGBANG 歌单：3D 唱片架，点封面抽出黑胶，打开查看曲目。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/shelf.css">
+</head>
+<body>
+<header>
+  <div class="brand"><a class="back" href="../">← K-POP</a>BIGBANG 唱片架</div>
+</header>
+<main>
+  <div class="stage" id="stage" aria-label="唱片架，用左右方向键切换专辑"><div class="floor"></div><div class="lip"></div></div>
+  <div class="caption">
+    <button class="nav" id="prev" aria-label="上一张">←</button>
+    <div id="cap" aria-live="polite"></div>
+    <button class="nav" id="next" aria-label="下一张">→</button>
+  </div>
+  <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
+</main>
+<footer><span>曲目信息整理自公开资料，如有出入以官方为准。专辑封面版权归原唱片公司所有，仅作粉丝收藏展示。</span><span>← → 切换 · Enter 打开</span></footer>
+
+<section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
+  <div class="dgrid">
+    <button class="back-btn" id="close">← 回到唱片架</button>
+    <div class="dtx">
+      <p class="k" id="dk"></p><p class="ar" id="dar"></p><h1 id="dt"></h1><p class="meta" id="dm"></p>
+      <ol id="dl"></ol>
+      <div class="acts"><button id="play">▶ 转动唱片</button><a id="am" href="#" target="_blank" rel="noopener">在 Apple Music 收听 ↗</a></div>
+    </div>
+    <div class="dart"><div class="ddisc"><div class="rot"><div class="spin"></div><div class="lab" id="dlab"></div></div></div><div class="dcov" id="dcov"></div></div>
+  </div>
+</section>
+
+<script>
+window.SHELF={
+ artist:"BIGBANG",short:"BB",start:11,
+ albums:[
+  {"id": "always", "t": "Always", "k": "第 1 张迷你专辑", "d": "2007-08-16", "img": "covers/always.jpg", "bg": "#7f8588", "b2": "#46494b", "fg": "#fff", "tr": [["We Are BIGBANG (Intro)", ""], ["거짓말 (Lies)", "主打"], ["없는 번호 (Wrong Number)", ""], ["아무렇지 않은 척 (T.O.P solo)", ""], ["Oh Ma Baby", ""], ["Always", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20Always"},
+  {"id": "heartbreaker", "t": "Heartbreaker", "k": "G-DRAGON 首张个人专辑", "d": "2009-08-18", "img": "covers/heartbreaker.jpg", "bg": "#ebebec", "b2": "#818182", "fg": "#1a1a1a", "tr": [["소년이여 (A Boy)", ""], ["Heartbreaker", "主打"], ["Breathe", ""], ["Butterfly (feat. 진정)", ""], ["Hello (feat. Dara)", ""], ["Gossip Man (feat. 김건모)", ""], ["Korean Dream (feat. 태양)", ""], ["The Leaders (feat. Teddy, CL)", ""], ["She's Gone (feat. Kush)", ""], ["1년 정거장 (1 Year Station)", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20Heartbreaker", "ar": "G-DRAGON"},
+  {"id": "special-edition", "t": "BIGBANG Special Edition", "k": "特别版（Tonight 改版）", "d": "2011-04-08", "img": "covers/special-edition.jpg", "bg": "#384c2b", "b2": "#75ce4d", "fg": "#fff", "tr": [["Love Song", "主打"], ["Stupid Liar", ""], ["Tonight", ""], ["High High (GD & T.O.P)", ""], ["Oh Yeah (GD & T.O.P feat. 박봄)", ""], ["Café", ""], ["I Need A Girl (태양 feat. G-DRAGON)", ""], ["Somebody To Love (Korean Ver.)", ""], ["어쩌라고 (What Can I Do, 승리)", ""], ["Baby Don't Cry (대성)", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20BIGBANG%20Special%20Edition"},
+  {"id": "alive", "t": "ALIVE", "k": "第 5 张迷你专辑", "d": "2012-02-29", "img": "covers/alive.jpg", "bg": "#7f8183", "b2": "#102a92", "fg": "#fff", "tr": [["Intro (Alive)", ""], ["BLUE", "主打"], ["사랑먼지 (Love Dust)", ""], ["BAD BOY", ""], ["재미없어 (Ain't No Fun)", ""], ["FANTASTIC BABY", ""], ["날개 (Wings, 대성)", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20ALIVE"},
+  {"id": "still-alive", "t": "STILL ALIVE", "k": "特别版", "d": "2012-06-03", "img": "covers/still-alive.jpg", "bg": "#ececec", "b2": "#828282", "fg": "#1a1a1a", "tr": [["Still Alive", ""], ["MONSTER", "主打"], ["Feeling (Korean Ver.)", ""], ["FANTASTIC BABY", ""], ["BAD BOY", ""], ["BLUE", ""], ["빙글빙글 (Bingle Bingle)", ""], ["Ego (Korean Ver.)", ""], ["사랑먼지 (Love Dust)", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20STILL%20ALIVE"},
+  {"id": "one-of-a-kind", "t": "One Of A Kind", "k": "G-DRAGON 迷你专辑", "d": "2012-09-15", "img": "covers/one-of-a-kind.jpg", "bg": "#231a1a", "b2": "#8a6a5a", "fg": "#fff", "tr": [["One Of A Kind", "先发单曲"], ["크레용 (Crayon)", "主打"], ["결국 (Without You)", ""], ["그XX (That XX)", "先发单曲"], ["Missing You (feat. 김윤아)", ""], ["Today (feat. 김종완)", ""], ["불 붙여봐라 (Light It Up)", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20One%20Of%20A%20Kind", "ar": "G-DRAGON"},
+  {"id": "coup-d-etat", "t": "COUP D'ETAT", "k": "G-DRAGON 第 2 张个人专辑", "d": "2013-09-05", "img": "covers/coup-d-etat.jpg", "bg": "#c51310", "b2": "#7a0808", "fg": "#fff", "tr": [["쿠데타 (Coup D'Etat)", "主打"], ["늴리리야 (Niliria)", ""], ["R.O.D.", ""], ["Black", "先发单曲"], ["니가 뭔데 (Who You?)", "先发单曲"], ["세상을 흔들어 (Shake The World)", ""], ["미치GO (GO)", ""], ["삐딱하게 (Crooked)", "主打"], ["늴리리야 (G-Dragon ver.)", ""], ["Runaway", ""], ["너무 좋아 (I Love It)", ""], ["You Do", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20COUP%20D%27ETAT", "ar": "G-DRAGON"},
+  {"id": "made", "t": "MADE", "k": "第 3 张正规专辑", "d": "2016-12-13", "img": "covers/made.jpg", "bg": "#585858", "b2": "#c9c9c9", "fg": "#fff", "tr": [["에라 모르겠다 (FXXK IT)", "主打"], ["LAST DANCE", "主打"], ["GIRLFRIEND", ""], ["우리 사랑하지 말아요 (LET'S NOT FALL IN LOVE)", ""], ["LOSER", ""], ["BAE BAE", ""], ["뱅뱅뱅 (BANG BANG BANG)", ""], ["맨정신 (SOBER)", ""], ["IF YOU", ""], ["쩔어 (ZUTTER)", ""], ["WE LIKE 2 PARTY", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20MADE"},
+  {"id": "kwon-ji-yong", "t": "权志龙 KWON JI YONG", "k": "G-DRAGON 迷你专辑（USB）", "d": "2017-06-08", "img": "covers/kwon-ji-yong.jpg", "bg": "#f2edef", "b2": "#4e1819", "fg": "#1a1a1a", "tr": [["Middle Fingers-Up (Intro. 권지용)", ""], ["개소리 (Bullshit)", ""], ["Super Star", ""], ["무제 (Untitled, 2014)", "主打"], ["신곡 (Divina Commedia)", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20%E6%9D%83%E5%BF%97%E9%BE%99%20KWON%20JI%20YONG", "ar": "G-DRAGON"},
+  {"id": "still-life", "t": "Still Life", "k": "数字单曲", "d": "2022-04-05", "img": "covers/still-life.jpg", "bg": "#b0a8a1", "b2": "#f9b589", "fg": "#1a1a1a", "tr": [["봄여름가을겨울 (Still Life)", "主打"]], "am": "https://music.apple.com/search?term=BIGBANG%20Still%20Life"},
+  {"id": "down-to-earth", "t": "Down to Earth", "k": "太阳 迷你专辑", "d": "2023-04-25", "img": "covers/down-to-earth.jpg", "bg": "#797150", "b2": "#6f4e0c", "fg": "#fff", "tr": [["VIBE (feat. Jimin of BTS)", "先发单曲"], ["Shoong! (feat. LISA of BLACKPINK)", ""], ["나의 마음에 (Seed)", "主打"], ["나는 (Reason)", ""], ["Inspiration (feat. Beenzino)", ""], ["Nightfall (feat. Bryan Chase)", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20Down%20to%20Earth", "ar": "TAEYANG"},
+  {"id": "ubermensch", "t": "Übermensch", "k": "G-DRAGON 第 3 张个人专辑", "d": "2025-02-25", "img": "covers/ubermensch.jpg", "bg": "#985f46", "b2": "#b46d4d", "fg": "#fff", "tr": [["HOME SWEET HOME (feat. 태양, 대성)", "先发单曲"], ["POWER", "先发单曲"], ["TOO BAD (feat. Anderson .Paak)", "主打"], ["DRAMA", "主打"], ["IBELONGIIU", ""], ["TAKE ME", ""], ["보나마나 (BONAMANA)", ""], ["GYRO-DROP", ""]], "am": "https://music.apple.com/search?term=BIGBANG%20%C3%9Cbermensch", "ar": "G-DRAGON"}
+ ]
+};
+</script>
+<script src="../../assets/shelf.js"></script>
+</body>
+</html>

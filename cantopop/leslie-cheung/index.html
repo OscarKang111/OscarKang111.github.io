@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>张国荣 唱片架 · Oscar Kang</title>
+<meta name="description" content="Oscar 的 张国荣 歌单：3D 唱片架，点封面抽出黑胶，打开查看曲目。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/shelf.css">
+</head>
+<body>
+<header>
+  <div class="brand"><a class="back" href="../">← 港台金曲</a>张国荣 唱片架</div>
+</header>
+<main>
+  <div class="stage" id="stage" aria-label="唱片架，用左右方向键切换专辑"><div class="floor"></div><div class="lip"></div></div>
+  <div class="caption">
+    <button class="nav" id="prev" aria-label="上一张">←</button>
+    <div id="cap" aria-live="polite"></div>
+    <button class="nav" id="next" aria-label="下一张">→</button>
+  </div>
+  <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
+</main>
+<footer><span>曲目信息整理自公开资料，如有出入以官方为准。专辑封面版权归原唱片公司所有，仅作粉丝收藏展示。</span><span>← → 切换 · Enter 打开</span></footer>
+
+<section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
+  <div class="dgrid">
+    <button class="back-btn" id="close">← 回到唱片架</button>
+    <div class="dtx">
+      <p class="k" id="dk"></p><p class="ar" id="dar"></p><h1 id="dt"></h1><p class="meta" id="dm"></p>
+      <ol id="dl"></ol>
+      <div class="acts"><button id="play">▶ 转动唱片</button><a id="am" href="#" target="_blank" rel="noopener">在 Apple Music 收听 ↗</a></div>
+    </div>
+    <div class="dart"><div class="ddisc"><div class="rot"><div class="spin"></div><div class="lab" id="dlab"></div></div></div><div class="dcov" id="dcov"></div></div>
+  </div>
+</section>
+
+<script>
+window.SHELF={
+ artist:"张国荣",short:"哥哥",start:2,
+ albums:[
+  {"id": "feng-ji-xu-chui", "t": "风继续吹", "k": "粤语专辑", "d": "1983-01", "img": "covers/feng-ji-xu-chui.jpg", "bg": "#7c5b45", "b2": "#52352f", "fg": "#fff", "tr": [["风继续吹", "主打"], ["那一记耳光", ""], ["共你别离", ""], ["缘份有几多", ""], ["流浪", ""], ["让我飞", ""], ["不管你是谁", ""], ["难以再说对不起", ""], ["人生的鼓手", ""], ["默默向上游", ""], ["我要逆风去", ""]], "am": "https://music.apple.com/search?term=%E5%BC%A0%E5%9B%BD%E8%8D%A3%20%E9%A3%8E%E7%BB%A7%E7%BB%AD%E5%90%B9", "note": "12 首曲目", "more": "原碟另有一段插曲片段，未列出"},
+  {"id": "leslie-1986", "t": "张国荣（爱火）", "k": "粤语专辑", "d": "1986-10-01", "img": "covers/leslie-1986.jpg", "bg": "#663c39", "b2": "#522b2b", "fg": "#fff", "tr": [["迷惑我", ""], ["情到浓时", ""], ["隐身人", ""], ["当年情", "主打"], ["爱的抉择", ""], ["有谁共鸣", ""], ["烈火边缘", ""], ["爱火", ""], ["Crazy Rock", ""], ["Miracle（与麦洁文）", ""]], "am": "https://music.apple.com/search?term=%E5%BC%A0%E5%9B%BD%E8%8D%A3%20%E5%BC%A0%E5%9B%BD%E8%8D%A3%EF%BC%88%E7%88%B1%E7%81%AB%EF%BC%89", "more": "CD 版在开头加收《爱慕》"},
+  {"id": "four-seasons", "t": "Four Seasons", "k": "4CD 精选", "d": "2011-04-01", "img": "covers/four-seasons.jpg", "bg": "#473431", "b2": "#6c1617", "fg": "#fff", "tr": [["I Like Dreaming", ""], ["追族", ""], ["Monica", ""], ["H2O", ""], ["不羁的风", ""], ["为你钟情", ""], ["默默向上游", ""], ["无心睡眠", ""], ["倩女幽魂", ""], ["沉默是金", ""], ["风再起时", ""], ["当爱已成往事", ""], ["有心人", ""], ["这些年来", ""], ["春夏秋冬", ""], ["月亮代表我的心", ""], ["春光乍泄", ""], ["红蝴蝶", ""]], "am": "https://music.apple.com/search?term=%E5%BC%A0%E5%9B%BD%E8%8D%A3%20Four%20Seasons", "note": "4CD · 68 首曲目", "more": "春、夏、秋、冬四张 CD 共 68 首，这里只列部分"}
+ ]
+};
+</script>
+<script src="../../assets/shelf.js"></script>
+</body>
+</html>

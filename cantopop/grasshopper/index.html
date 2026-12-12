@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>草蜢 唱片架 · Oscar Kang</title>
+<meta name="description" content="Oscar 的 草蜢 歌单：3D 唱片架，点封面抽出黑胶，打开查看曲目。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/shelf.css">
+</head>
+<body>
+<header>
+  <div class="brand"><a class="back" href="../">← 港台金曲</a>草蜢 唱片架</div>
+</header>
+<main>
+  <div class="stage" id="stage" aria-label="唱片架，用左右方向键切换专辑"><div class="floor"></div><div class="lip"></div></div>
+  <div class="caption">
+    <button class="nav" id="prev" aria-label="上一张">←</button>
+    <div id="cap" aria-live="polite"></div>
+    <button class="nav" id="next" aria-label="下一张">→</button>
+  </div>
+  <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
+</main>
+<footer><span>曲目信息整理自公开资料，如有出入以官方为准。专辑封面版权归原唱片公司所有，仅作粉丝收藏展示。</span><span>← → 切换 · Enter 打开</span></footer>
+
+<section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
+  <div class="dgrid">
+    <button class="back-btn" id="close">← 回到唱片架</button>
+    <div class="dtx">
+      <p class="k" id="dk"></p><p class="ar" id="dar"></p><h1 id="dt"></h1><p class="meta" id="dm"></p>
+      <ol id="dl"></ol>
+      <div class="acts"><button id="play">▶ 转动唱片</button><a id="am" href="#" target="_blank" rel="noopener">在 Apple Music 收听 ↗</a></div>
+    </div>
+    <div class="dart"><div class="ddisc"><div class="rot"><div class="spin"></div><div class="lab" id="dlab"></div></div></div><div class="dcov" id="dcov"></div></div>
+  </div>
+</section>
+
+<script>
+window.SHELF={
+ artist:"草蜢",short:"草蜢",start:1,
+ albums:[
+  {"id": "grasshopper", "t": "草蜢", "k": "首张粤语专辑", "d": "1988-02-26", "img": "covers/grasshopper.jpg", "bg": "#a84e62", "b2": "#ec496d", "fg": "#fff", "tr": [["飞跃千个梦", ""], ["怕甚么", ""], ["夜枭", ""], ["舞娘", ""], ["暂停．开始过", ""], ["超时空恋人", ""], ["白夜", ""], ["儿童不宜", ""], ["失恋之后", ""], ["夜语", ""]], "am": "https://music.apple.com/search?term=%E8%8D%89%E8%9C%A2%20%E8%8D%89%E8%9C%A2"},
+  {"id": "grasshopper-iv", "t": "Grasshopper IV", "k": "粤语专辑", "d": "1990-03-01", "img": "covers/grasshopper-iv.jpg", "bg": "#625a43", "b2": "#b19153", "fg": "#fff", "tr": [["满身火烫的女人", ""], ["划时代飞纵", ""], ["一对一", ""], ["不应不懂", ""], ["流泪的背影", ""], ["半点心", ""], ["捉鬼敢死队", ""], ["对不起", ""], ["看海的日子", ""], ["深渊", ""], ["心中的歌", ""]], "am": "https://music.apple.com/search?term=%E8%8D%89%E8%9C%A2%20Grasshopper%20IV"}
+ ]
+};
+</script>
+<script src="../../assets/shelf.js"></script>
+</body>
+</html>

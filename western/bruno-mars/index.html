@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Mars 唱片架 · Oscar Kang</title>
+<meta name="description" content="Oscar 的 Bruno Mars 歌单：3D 唱片架，点封面抽出黑胶，打开查看曲目。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎩</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/shelf.css">
+</head>
+<body>
+<header>
+  <div class="brand"><a class="back" href="../">← 欧美</a>Bruno Mars 唱片架</div>
+</header>
+<main>
+  <div class="stage" id="stage" aria-label="唱片架，用左右方向键切换专辑"><div class="floor"></div><div class="lip"></div></div>
+  <div class="caption">
+    <button class="nav" id="prev" aria-label="上一张">←</button>
+    <div id="cap" aria-live="polite"></div>
+    <button class="nav" id="next" aria-label="下一张">→</button>
+  </div>
+  <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
+</main>
+<footer><span>曲目信息整理自公开资料，如有出入以官方为准。专辑封面版权归原唱片公司所有，仅作粉丝收藏展示。</span><span>← → 切换 · Enter 打开</span></footer>
+
+<section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
+  <div class="dgrid">
+    <button class="back-btn" id="close">← 回到唱片架</button>
+    <div class="dtx">
+      <p class="k" id="dk"></p><p class="ar" id="dar"></p><h1 id="dt"></h1><p class="meta" id="dm"></p>
+      <ol id="dl"></ol>
+      <div class="acts"><button id="play">▶ 转动唱片</button><a id="am" href="#" target="_blank" rel="noopener">在 Apple Music 收听 ↗</a></div>
+    </div>
+    <div class="dart"><div class="ddisc"><div class="rot"><div class="spin"></div><div class="lab" id="dlab"></div></div></div><div class="dcov" id="dcov"></div></div>
+  </div>
+</section>
+
+<script>
+window.SHELF={
+ artist:"Bruno Mars",short:"BM",start:4,
+ albums:[
+  {"id": "24k-magic", "t": "24K Magic", "k": "第 3 张录音室专辑", "d": "2016-11-18", "img": "covers/24k-magic.jpg", "bg": "#b49c96", "b2": "#8d181c", "fg": "#1a1a1a", "tr": [["24K Magic", "主打"], ["Chunky", ""], ["Perm", ""], ["That's What I Like", "单曲"], ["Versace on the Floor", "单曲"], ["Straight Up & Down", ""], ["Calling All My Lovelies", ""], ["Finesse", "单曲"], ["Too Good to Say Goodbye", ""]], "am": "https://music.apple.com/search?term=Bruno%20Mars%2024K%20Magic"},
+  {"id": "silk-sonic", "t": "An Evening with Silk Sonic", "k": "Silk Sonic 专辑", "d": "2021-11-12", "img": "covers/silk-sonic.jpg", "bg": "#a68059", "b2": "#c39b67", "fg": "#fff", "tr": [["Silk Sonic Intro", ""], ["Leave the Door Open", "先发单曲"], ["Fly as Me", ""], ["After Last Night", ""], ["Smokin Out the Window", "单曲"], ["Put On a Smile", ""], ["777", ""], ["Skate", "单曲"], ["Blast Off", ""]], "am": "https://music.apple.com/search?term=Bruno%20Mars%20An%20Evening%20with%20Silk%20Sonic", "ar": "Silk Sonic（Bruno Mars & Anderson .Paak）"},
+  {"id": "die-with-a-smile", "t": "Die With A Smile", "k": "合作单曲", "d": "2024-08-16", "img": "covers/die-with-a-smile.jpg", "bg": "#2b4a65", "b2": "#053551", "fg": "#fff", "tr": [["Die With A Smile", "主打"]], "am": "https://music.apple.com/search?term=Bruno%20Mars%20Die%20With%20A%20Smile", "ar": "Lady Gaga & Bruno Mars"},
+  {"id": "apt", "t": "APT.", "k": "合作单曲", "d": "2024-10-18", "img": "covers/apt.jpg", "bg": "#c05672", "b2": "#f3688d", "fg": "#fff", "tr": [["APT.", "主打"]], "am": "https://music.apple.com/search?term=Bruno%20Mars%20APT.", "ar": "ROSÉ & Bruno Mars"},
+  {"id": "the-romantic", "t": "The Romantic", "k": "第 4 张录音室专辑", "d": "2026-02-27", "img": "covers/the-romantic.jpg", "bg": "#c8c8c8", "b2": "#8a6a3c", "fg": "#1a1a1a", "tr": [["Risk It All", ""], ["Cha Cha Cha", ""], ["I Just Might", "主打单曲"], ["God Was Showing Off", ""], ["Why You Wanna Fight?", ""], ["On My Soul", ""], ["Something Serious", ""], ["Nothing Left", ""], ["Dance With Me", ""]], "am": "https://music.apple.com/search?term=Bruno%20Mars%20The%20Romantic"}
+ ]
+};
+</script>
+<script src="../../assets/shelf.js"></script>
+</body>
+</html>

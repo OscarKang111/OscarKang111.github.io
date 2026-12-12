@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IU 唱片架 · Oscar Kang</title>
+<meta name="description" content="Oscar 的 IU 歌单：3D 唱片架，点封面抽出黑胶，打开查看曲目。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/shelf.css">
+</head>
+<body>
+<header>
+  <div class="brand"><a class="back" href="../">← K-POP</a>IU 唱片架</div>
+</header>
+<main>
+  <div class="stage" id="stage" aria-label="唱片架，用左右方向键切换专辑"><div class="floor"></div><div class="lip"></div></div>
+  <div class="caption">
+    <button class="nav" id="prev" aria-label="上一张">←</button>
+    <div id="cap" aria-live="polite"></div>
+    <button class="nav" id="next" aria-label="下一张">→</button>
+  </div>
+  <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
+</main>
+<footer><span>曲目信息整理自公开资料，如有出入以官方为准。专辑封面版权归原唱片公司所有，仅作粉丝收藏展示。</span><span>← → 切换 · Enter 打开</span></footer>
+
+<section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
+  <div class="dgrid">
+    <button class="back-btn" id="close">← 回到唱片架</button>
+    <div class="dtx">
+      <p class="k" id="dk"></p><p class="ar" id="dar"></p><h1 id="dt"></h1><p class="meta" id="dm"></p>
+      <ol id="dl"></ol>
+      <div class="acts"><button id="play">▶ 转动唱片</button><a id="am" href="#" target="_blank" rel="noopener">在 Apple Music 收听 ↗</a></div>
+    </div>
+    <div class="dart"><div class="ddisc"><div class="rot"><div class="spin"></div><div class="lab" id="dlab"></div></div></div><div class="dcov" id="dcov"></div></div>
+  </div>
+</section>
+
+<script>
+window.SHELF={
+ artist:"IU",short:"IU",start:4,
+ albums:[
+  {"id": "palette", "t": "Palette", "k": "第 4 张正规专辑", "d": "2017-04-21", "img": "covers/palette.jpg", "bg": "#c8bab9", "b2": "#553a33", "fg": "#1a1a1a", "tr": [["이 지금 (dlwlrma)", ""], ["팔레트 (Palette, feat. G-DRAGON)", "主打"], ["이런 엔딩 (Ending Scene)", ""], ["사랑이 잘 (with 오혁)", "先发单曲"], ["잼잼 (Jam Jam)", ""], ["Black Out", ""], ["마침표 (Full Stop)", ""], ["밤편지 (Through the Night)", "先发单曲"], ["그렇게 사랑은 (Love Alone)", ""], ["이름에게 (Dear Name)", ""]], "am": "https://music.apple.com/search?term=IU%20Palette"},
+  {"id": "lilac", "t": "LILAC", "k": "第 5 张正规专辑", "d": "2021-03-25", "img": "covers/lilac.jpg", "bg": "#928085", "b2": "#57292e", "fg": "#fff", "tr": [["라일락 (LILAC)", "主打"], ["Flu", ""], ["Coin", ""], ["봄 안녕 봄 (Hi spring Bye)", ""], ["Celebrity", "先发单曲"], ["돌림노래 (Troll, feat. DEAN)", ""], ["빈 컵 (Empty Cup)", ""], ["아이와 나의 바다 (My sea)", ""], ["어푸 (Ah puh)", ""], ["에필로그 (Epilogue)", ""]], "am": "https://music.apple.com/search?term=IU%20LILAC"},
+  {"id": "love-wins-all", "t": "Love wins all", "k": "数字单曲", "d": "2024-01-24", "img": "covers/love-wins-all.jpg", "bg": "#4f454e", "b2": "#ca7c9a", "fg": "#fff", "tr": [["Love wins all", "主打"]], "am": "https://music.apple.com/search?term=IU%20Love%20wins%20all"},
+  {"id": "the-winning", "t": "The Winning", "k": "迷你专辑", "d": "2024-02-20", "img": "covers/the-winning.jpg", "bg": "#c68371", "b2": "#ba534a", "fg": "#fff", "tr": [["Shopper", "主打"], ["홀씨 (Holssi)", "主打"], ["Shh.. (feat. 혜인, 조원선)", ""], ["Love wins all", "先发单曲"], ["관객이 될게 (I stan U)", ""]], "am": "https://music.apple.com/search?term=IU%20The%20Winning"},
+  {"id": "unknown-planet", "t": "Unknown Planet", "k": "数字单曲", "d": "2026-09-10", "img": "covers/unknown-planet.jpg", "bg": "#7f716b", "b2": "#c88f78", "fg": "#fff", "tr": [["Unknown Planet", "主打"], ["Dear My Crazy Soulmate", "主打"]], "am": "https://music.apple.com/search?term=IU%20Unknown%20Planet"}
+ ]
+};
+</script>
+<script src="../../assets/shelf.js"></script>
+</body>
+</html>

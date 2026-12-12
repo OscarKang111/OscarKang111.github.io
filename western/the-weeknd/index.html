@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weeknd 唱片架 · Oscar Kang</title>
+<meta name="description" content="Oscar 的 The Weeknd 歌单：3D 唱片架，点封面抽出黑胶，打开查看曲目。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌃</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/shelf.css">
+</head>
+<body>
+<header>
+  <div class="brand"><a class="back" href="../">← 欧美</a>The Weeknd 唱片架</div>
+</header>
+<main>
+  <div class="stage" id="stage" aria-label="唱片架，用左右方向键切换专辑"><div class="floor"></div><div class="lip"></div></div>
+  <div class="caption">
+    <button class="nav" id="prev" aria-label="上一张">←</button>
+    <div id="cap" aria-live="polite"></div>
+    <button class="nav" id="next" aria-label="下一张">→</button>
+  </div>
+  <div class="tl" id="tl"><div class="ticks" id="ticks"></div></div>
+</main>
+<footer><span>曲目信息整理自公开资料，如有出入以官方为准。专辑封面版权归原唱片公司所有，仅作粉丝收藏展示。</span><span>← → 切换 · Enter 打开</span></footer>
+
+<section class="det" id="det" aria-modal="true" role="dialog" aria-labelledby="dt">
+  <div class="dgrid">
+    <button class="back-btn" id="close">← 回到唱片架</button>
+    <div class="dtx">
+      <p class="k" id="dk"></p><p class="ar" id="dar"></p><h1 id="dt"></h1><p class="meta" id="dm"></p>
+      <ol id="dl"></ol>
+      <div class="acts"><button id="play">▶ 转动唱片</button><a id="am" href="#" target="_blank" rel="noopener">在 Apple Music 收听 ↗</a></div>
+    </div>
+    <div class="dart"><div class="ddisc"><div class="rot"><div class="spin"></div><div class="lab" id="dlab"></div></div></div><div class="dcov" id="dcov"></div></div>
+  </div>
+</section>
+
+<script>
+window.SHELF={
+ artist:"The Weeknd",short:"TW",start:4,
+ albums:[
+  {"id": "starboy", "t": "Starboy", "k": "第 3 张录音室专辑", "d": "2016-11-25", "img": "covers/starboy.jpg", "bg": "#591d25", "b2": "#d00634", "fg": "#fff", "tr": [["Starboy", "主打"], ["Party Monster", "单曲"], ["False Alarm", ""], ["Reminder", ""], ["Rockin’", ""], ["Secrets", ""], ["True Colors", ""], ["Stargirl Interlude", ""], ["Sidewalks", ""], ["Six Feet Under", ""], ["Love to Lay", ""], ["A Lonely Night", ""], ["Attention", ""], ["Ordinary Life", ""], ["Nothing Without You", ""], ["All I Know", ""], ["Die for You", ""], ["I Feel It Coming", "单曲"]], "am": "https://music.apple.com/search?term=The%20Weeknd%20Starboy"},
+  {"id": "blinding-lights", "t": "Blinding Lights", "k": "单曲", "d": "2019-11-29", "img": "covers/blinding-lights.jpg", "bg": "#8e4d19", "b2": "#c97513", "fg": "#fff", "tr": [["Blinding Lights", "主打"]], "am": "https://music.apple.com/search?term=The%20Weeknd%20Blinding%20Lights"},
+  {"id": "after-hours", "t": "After Hours", "k": "第 4 张录音室专辑", "d": "2020-03-20", "img": "covers/after-hours.jpg", "bg": "#423b2e", "b2": "#512c15", "fg": "#fff", "tr": [["Alone Again", ""], ["Too Late", ""], ["Hardest to Love", ""], ["Scared to Live", ""], ["Snowchild", ""], ["Escape from LA", ""], ["Heartless", "先发单曲"], ["Faith", ""], ["Blinding Lights", "先发单曲"], ["In Your Eyes", "单曲"], ["Save Your Tears", "单曲"], ["Repeat After Me (Interlude)", ""], ["After Hours", ""], ["Until I Bleed Out", ""]], "am": "https://music.apple.com/search?term=The%20Weeknd%20After%20Hours"},
+  {"id": "dawn-fm", "t": "Dawn FM", "k": "第 5 张录音室专辑", "d": "2022-01-07", "img": "covers/dawn-fm.jpg", "bg": "#0e181e", "b2": "#0d394d", "fg": "#fff", "tr": [["Dawn FM", ""], ["Gasoline", ""], ["How Do I Make You Love Me?", ""], ["Take My Breath", "先发单曲"], ["Sacrifice", "单曲"], ["A Tale by Quincy", ""], ["Out of Time", "单曲"], ["Here We Go… Again", ""], ["Best Friends", ""], ["Is There Someone Else?", ""], ["Starry Eyes", ""], ["Every Angel Is Terrifying", ""], ["Don't Break My Heart", ""], ["I Heard You're Married", ""], ["Less Than Zero", ""], ["Phantom Regret by Jim", ""]], "am": "https://music.apple.com/search?term=The%20Weeknd%20Dawn%20FM"},
+  {"id": "hurry-up-tomorrow", "t": "Hurry Up Tomorrow", "k": "第 6 张录音室专辑", "d": "2025-01-31", "img": "covers/hurry-up-tomorrow.jpg", "bg": "#332015", "b2": "#502b16", "fg": "#fff", "tr": [["Wake Me Up", ""], ["Cry for Me", "单曲"], ["I Can't Fucking Sing", ""], ["São Paulo", "先发单曲"], ["Until We're Skin & Bones", ""], ["Baptized in Fear", ""], ["Open Hearts", ""], ["Opening Night", ""], ["Reflections Laughing", ""], ["Enjoy the Show", ""], ["Given Up on Me", ""], ["I Can't Wait to Get There", ""], ["Timeless", "先发单曲"], ["Niagara Falls", ""], ["Take Me Back to LA", ""], ["Big Sleep", ""], ["Give Me Mercy", ""], ["Drive", ""], ["The Abyss", ""], ["Red Terror", ""], ["Without a Warning", ""], ["Hurry Up Tomorrow", ""]], "am": "https://music.apple.com/search?term=The%20Weeknd%20Hurry%20Up%20Tomorrow"}
+ ]
+};
+</script>
+<script src="../../assets/shelf.js"></script>
+</body>
+</html>

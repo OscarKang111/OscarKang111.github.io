@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cantopop &amp; Mandopop · Oscar Kang</title>
-<meta name="description" content="Oscar Kang's favourite classic Cantopop and Mandopop artists.">
+<meta name="description" content="Oscar Kang's favourite classic Cantopop and Mandopop artists. Each artist opens a record shelf.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('jk-theme')==='dark'?'dark':'light'}catch(e){}</script>
@@ -58,19 +58,37 @@ footer{margin-top:40px}
     <div>
       <div class="label"><span class="en">Off the clock · Classic hits</span><span class="zh">个人爱好 · 听港台金曲</span></div>
       <h1><span class="en">Cantopop &amp; Mandopop classics</span><span class="zh">我常听的港台金曲</span></h1>
-      <p><span class="en">The record shelf for this corner is still being sorted. Artists will show up here, A to Z.</span><span class="zh">这一格唱片架还在整理中，之后歌手会按 A–Z 排在这里。</span></p>
+      <p><span class="en">Sorted A to Z. Pick an artist to open their record shelf, then pull out a vinyl to see the tracklist.</span><span class="zh">按拼音首字母 A–Z 排列。点进一位歌手，就能翻 TA 的唱片架，抽出黑胶看曲目。</span></p>
     </div>
     <div class="stack" aria-hidden="true" id="stack"></div>
   </div>
 
-  <div class="tile empty" data-reveal><div class="sleeve" style="--bg:var(--sun);--disc:#e8423f"><i></i><b>📻</b></div><div><h2><span class="en">Coming soon</span><span class="zh">敬请期待</span></h2><p><span class="en">No artists added yet.</span><span class="zh">还没有添加歌手。</span></p></div></div>
+  <nav class="az" id="az" aria-label="A to Z"></nav>
+  <div id="list"></div>
 
-  <footer><span class="en">© 2026 Junyi (Oscar) Kang</span><span class="zh">© 2026 康俊逸</span></footer>
+  <footer><span class="en">Album covers belong to their labels.</span><span class="zh">专辑封面版权归原唱片公司所有。</span></footer>
 </div>
 
 <script>
 {
-document.getElementById('stack').innerHTML='<span style="background:var(--sun)"></span><span style="background:var(--mint)"></span><span style="background:var(--lilac)"></span>';
+const ARTISTS=[
+ {n:'张国荣',key:'Zhang Guorong',ko:'Leslie Cheung',href:'leslie-cheung/',debut:1977,co:'香港',count:3,bg:'var(--coral)',disc:'#8c1c24',icon:'🌹'},
+ {n:'刘德华',key:'Liu Dehua',ko:'Andy Lau',href:'andy-lau/',debut:1985,co:'香港',count:3,bg:'var(--sky)',disc:'#2f5fa8',icon:'💧'},
+ {n:'邓丽君',key:'Deng Lijun',ko:'Teresa Teng',href:'teresa-teng/',debut:1967,co:'台湾',count:2,bg:'var(--rose)',disc:'#b12369',icon:'🌙'},
+ {n:'陈百强',key:'Chen Baiqiang',ko:'Danny Chan',href:'danny-chan/',debut:1979,co:'香港',count:2,bg:'var(--sun)',disc:'#8e64ca',icon:'🎹'},
+ {n:'草蜢',key:'Cao Meng',ko:'Grasshopper',href:'grasshopper/',debut:1985,co:'香港',count:2,bg:'var(--mint)',disc:'#3b8a4f',icon:'🦗'}
+].sort((a,b)=>(a.key||a.n).localeCompare(b.key||b.n,'en',{sensitivity:'base'}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const groups={};ARTISTS.forEach(a=>{const L=(a.key||a.n)[0].toUpperCase();(groups[L]=groups[L]||[]).push(a)});
+document.getElementById('az').innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(L=>groups[L]?`<a href="#letter-${L}">${L}</a>`:`<span aria-hidden="true">${L}</span>`).join('');
+document.getElementById('list').innerHTML=Object.keys(groups).sort().map(L=>`<section class="group" id="letter-${L}"><div class="letter">${L}</div><div class="cards">${groups[L].map(a=>`
+ <a class="tile card" data-reveal href="${esc(a.href)}" style="background:${a.bg}">
+  <div class="sleeve" style="--bg:${a.bg};--disc:${a.disc}"><i></i><b>${a.icon}</b></div>
+  <div><h2>${esc(a.n)}</h2><div class="ko">${esc(a.ko)}</div>
+  <div class="meta"><span class="en">Debuted ${a.debut} · ${esc(a.co)}</span><span class="zh">${a.debut} 年出道 · ${esc(a.co)}</span></div>
+  <span class="go"><span class="en">${a.count} releases on the shelf →</span><span class="zh">唱片架上 ${a.count} 张作品 →</span></span></div>
+ </a>`).join('')}</div></section>`).join('');
+document.getElementById('stack').innerHTML=ARTISTS.map(a=>`<span style="background:${a.bg}"></span>`).join('')+'<span style="background:var(--sun)"></span>';
 }
 </script>
 <script src="../assets/site.js"></script>
